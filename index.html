@@ -213,3 +213,20 @@ addCart=function(id,qty,go){qty=qty||1;if(cartCount()+qty>CART_MAX){cartLimitMsg
 var _chQty=chQty;
 chQty=function(id,d){if(d>0&&cartCount()+d>CART_MAX){cartLimitMsg();return}_chQty(id,d)};
 </script>
+
+<script>
+/* Supabase Auth + own-orders sync: profile status/delivery read from database (RLS: only own email) */
+function sbAuth(email,pass){function signin(){return fetch(SB_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:pass})}).then(function(r){return r.json()})}
+ return signin().then(function(d){if(d.access_token)return d;return fetch(SB_URL+'/auth/v1/signup',{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:pass})}).then(function(r){return r.json()}).then(function(d2){if(d2.access_token)return d2;return signin()})}).then(function(d){if(d&&d.access_token){localStorage.setItem('sm_sb_token',d.access_token);localStorage.setItem('sm_sb_email',email);syncOrders()}else console.warn('Supabase auth failed',d)}).catch(function(e){console.warn('Supabase auth offline',e)})}
+var _lastSync=0;
+function syncOrders(){var token=localStorage.getItem('sm_sb_token');var u=me();if(!token||!u)return;if(Date.now()-_lastSync<3000)return;_lastSync=Date.now();
+ fetch(SB_URL+'/rest/v1/orders?select=*&order=created_at.desc',{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+token}}).then(function(r){return r.ok?r.json():[]}).then(function(rows){if(!Array.isArray(rows))return;var local=orders();var changed=false;
+ rows.forEach(function(o){var f=local.find(function(x){return x.id===o.id});var mapped={id:o.id,email:o.user_email,date:new Date(o.created_at).toLocaleString(),items:o.items,total:o.total,advance:o.advance,method:o.method,sender:o.sender_number,trxid:o.trxid,contactEmail:o.contact_email,contact:o.contact_number,note:o.note,status:o.status,deliveryLink:o.delivery_link||''};
+ if(f){if(f.status!==mapped.status||f.deliveryLink!==mapped.deliveryLink){f.status=mapped.status;f.deliveryLink=mapped.deliveryLink;changed=true}}else{local.unshift(mapped);changed=true}});
+ if(changed){setOrders(local);if((location.hash||'').includes('profile'))render()}}).catch(function(e){console.warn('Order sync failed',e)})}
+var _reg2=doRegister;doRegister=function(e){var em=document.getElementById('email').value.trim().toLowerCase();var pw=document.getElementById('pass').value;var r=_reg2(e);if(session()===em)sbAuth(em,pw);return r};
+var _login2=doLogin;doLogin=function(e){var em=document.getElementById('email').value.trim().toLowerCase();var pw=document.getElementById('pass').value;var r=_login2(e);if(session()===em)sbAuth(em,pw);return r};
+var _logout=logout;logout=function(){localStorage.removeItem('sm_sb_token');localStorage.removeItem('sm_sb_email');_logout()};
+var _render=render;render=function(){_render();if((location.hash||'').includes('profile'))setTimeout(syncOrders,50)};
+if((location.hash||'').includes('profile'))syncOrders();
+</script>
