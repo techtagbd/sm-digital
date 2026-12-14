@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>হাতের ইশারায় আঁকা | SM Digital</title>
+<meta name="description" content="ক্যামেরার সামনে হাত নাড়িয়ে, আঙুলে চিমটি দিয়ে আকাশে ছবি আঁকুন — সম্পূর্ণ বাংলায়, ফ্রি।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b16; --bg2:#0c1326; --card:rgba(255,255,255,.06); --card2:rgba(255,255,255,.1);
+  --text:#f2f5ff; --muted:#9fb0d0; --accent:#22d3ee; --accent2:#a78bfa; --accent3:#34d399;
+  --danger:#fb7185; --border:rgba(255,255,255,.12); --radius:16px;
+}
+body.light{
+  --bg:#eef2fb; --bg2:#e2e9fa; --card:rgba(255,255,255,.75); --card2:#ffffff;
+  --text:#14203c; --muted:#5a6b8c; --border:rgba(20,32,60,.14);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Hind Siliguri',system-ui,sans-serif; background:var(--bg); color:var(--text);
+  min-height:100dvh; overflow-x:hidden; transition:background .4s,color .4s;
+}
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(160deg,var(--bg),var(--bg2))}
+.aurora span{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 14s ease-in-out infinite alternate}
+.aurora span:nth-child(1){width:340px;height:340px;background:#0ea5e9;top:-120px;left:-80px}
+.aurora span:nth-child(2){width:300px;height:300px;background:#8b5cf6;top:30%;right:-120px;animation-delay:-4s}
+.aurora span:nth-child(3){width:260px;height:260px;background:#059669;bottom:-120px;left:25%;animation-delay:-8s}
+body.light .aurora span{opacity:.3}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(50px,40px) scale(1.15)}}
+.wrap{max-width:880px;margin:0 auto;padding:10px 12px 28px}
+header{display:flex;align-items:center;gap:10px;padding:8px 2px 10px}
+.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:22px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 6px 20px rgba(34,211,238,.4);
+  animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg)}}
+h1{font-size:20px;margin:0;line-height:1.15}
+h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:12.5px;color:var(--muted);margin:1px 0 0}
+.head-btns{margin-left:auto;display:flex;gap:6px}
+.icon-btn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:11px;
+  width:38px;height:38px;font-size:17px;cursor:pointer;backdrop-filter:blur(8px)}
+.icon-btn:active{transform:scale(.93)}
+.stage{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--border);
+  background:#0a0f1e;aspect-ratio:4/3.4;max-height:62dvh;width:100%;
+  box-shadow:0 18px 50px rgba(0,0,0,.45)}
+@media(min-width:640px){.stage{aspect-ratio:16/10}}
+.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage video{object-fit:cover}
+.stage video.mirror{transform:scaleX(-1)}
+#ink{touch-action:none;cursor:crosshair}
+#checker{position:absolute;inset:0;display:none;
+  background:repeating-conic-gradient(#cfd6e4 0% 25%,#ffffff 0% 50%) 0 0/26px 26px}
+.status{position:absolute;top:10px;left:10px;z-index:5;display:flex;align-items:center;gap:7px;
+  background:rgba(5,10,22,.68);color:#eaf2ff;border:1px solid rgba(255,255,255,.18);
+  padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;backdrop-filter:blur(6px)}
+.dot{width:9px;height:9px;border-radius:50%;background:#fbbf24;box-shadow:0 0 10px #fbbf24;animation:pulse 1.2s infinite}
+.dot.on{background:#34d399;box-shadow:0 0 10px #34d399}
+.dot.draw{background:#22d3ee;box-shadow:0 0 12px #22d3ee}
+.dot.off{background:#fb7185;box-shadow:0 0 10px #fb7185;animation:none}
+@keyframes pulse{50%{opacity:.45}}
+.placeholder{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:8px;text-align:center;padding:20px;color:#dbe7ff;pointer-events:none}
+.placeholder .big{font-size:56px;animation:wave 1.6s ease-in-out infinite;transform-origin:70% 80%}
+@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(16deg)}75%{transform:rotate(-10deg)}}
+.placeholder p{margin:0;font-size:15px;max-width:340px;line-height:1.5}
+.placeholder small{color:#93a7cc;font-size:12.5px}
+.hidden{display:none!important}
+.toolbar{margin-top:10px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:10px;backdrop-filter:blur(10px)}
+.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.row+.row{margin-top:9px}
+.lbl{font-size:12px;color:var(--muted);font-weight:600;min-width:52px}
+.swatch{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.35);cursor:pointer;
+  transition:transform .15s;padding:0}
+.swatch:active{transform:scale(.88)}
+.swatch.sel{border-color:#fff;transform:scale(1.18);box-shadow:0 0 0 2px var(--accent),0 4px 14px rgba(0,0,0,.4)}
+input[type=color]{width:32px;height:32px;border:none;border-radius:50%;padding:0;background:none;cursor:pointer}
+input[type=range]{flex:1;accent-color:var(--accent);min-width:90px}
+.brush-preview{width:34px;height:34px;display:grid;place-items:center}
+#brushDot{border-radius:50%;background:var(--accent);transition:all .15s}
+.btn{border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:12px;
+  padding:8px 13px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:transform .12s}
+.btn:active{transform:scale(.95)}
+.btn.sel{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06121f;border-color:transparent}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06121f;border:none;
+  font-size:15px;padding:12px 18px;border-radius:14px;box-shadow:0 8px 24px rgba(34,211,238,.35)}
+.btn.primary:disabled{opacity:.55;box-shadow:none}
+.btn.danger{color:var(--danger)}
+.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.actions .btn{flex:1;min-width:100px;padding:12px 8px;font-size:14px}
+select{font-family:inherit;font-size:13.5px;font-weight:600;color:var(--text);background:var(--card2);
+  border:1px solid var(--border);border-radius:12px;padding:9px 10px;cursor:pointer}
+body.light select{background:#fff}
+.guide{margin-top:14px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;backdrop-filter:blur(10px)}
+.guide h2{margin:0 0 10px;font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
+.step{background:var(--card2);border:1px solid var(--border);border-radius:13px;padding:11px;font-size:13.5px;line-height:1.5}
+.step b{display:flex;align-items:center;gap:7px;margin-bottom:3px;font-size:14px}
+.num{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;color:#06121f;
+  background:linear-gradient(135deg,var(--accent),var(--accent3));flex:none}
+.privacy{margin-top:12px;font-size:13px;color:var(--muted);line-height:1.6;background:var(--card);
+  border:1px dashed var(--border);border-radius:var(--radius);padding:11px 14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);z-index:50;
+  background:rgba(6,14,28,.92);color:#eaf2ff;border:1px solid rgba(255,255,255,.2);padding:11px 18px;
+  border-radius:999px;font-size:14px;font-weight:600;transition:transform .35s cubic-bezier(.2,1.4,.4,1);
+  max-width:92vw;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.5)}
+.toast.show{transform:translate(-50%,0)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:16px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="aurora"><span></span><span></span><span></span></div>
+<div class="wrap">
+  <header>
+    <div class="logo">✋</div>
+    <div>
+      <h1>হাতের ইশারায় <span class="grad">আঁকা</span></h1>
+      <p class="sub">ক্যামেরার সামনে চিমটি দিলেই আকাশে ছবি আঁকা হবে!</p>
+    </div>
+    <div class="head-btns">
+      <button class="icon-btn" id="mirrorBtn" title="মিরর অন/অফ">🪞</button>
+      <button class="icon-btn" id="themeBtn" title="ডার্ক/লাইট থিম">🌙</button>
+    </div>
+  </header>
+
+  <div class="stage" id="stage">
+    <div id="checker"></div>
+    <video id="cam" playsinline muted class="mirror"></video>
+    <canvas id="ink"></canvas>
+    <div class="status"><span class="dot off" id="statusDot"></span><span id="statusText">ক্যামেরা বন্ধ — আঙুল/মাউস দিয়েও আঁকা যাবে</span></div>
+    <div class="placeholder" id="placeholder">
+      <div class="big">🖐️</div>
+      <p><b>ক্যামেরা চালু করুন</b>, হাত দেখান, তারপর বুড়ো আঙুল আর তর্জনীতে <b>চিমটি</b> দিয়ে আঁকুন!</p>
+      <small>ক্যামেরা ছাড়াও স্ক্রিনে আঙুল বা মাউস টেনে আঁকা যায়</small>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn primary" id="camBtn">📷 ক্যামেরা চালু করো</button>
+    <button class="btn" id="undoBtn">↩️ আগেরটা মোছো</button>
+    <button class="btn danger" id="clearBtn">🗑️ সব মুছো</button>
+  </div>
+
+  <div class="toolbar">
+    <div class="row">
+      <span class="lbl">🎨 রঙ</span>
+      <span id="swatches" class="row" style="gap:7px"></span>
+      <input type="color" id="customColor" value="#22d3ee" title="নিজের রঙ বেছে নাও">
+    </div>
+    <div class="row">
+      <span class="lbl">🖌️ ব্রাশ</span>
+      <input type="range" id="brushSize" min="2" max="40" value="8">
+      <div class="brush-preview"><div id="brushDot"></div></div>
+      <button class="btn" id="eraserBtn">🧽 ইরেজার</button>
+    </div>
+    <div class="row">
+      <span class="lbl">✨ মোড</span>
+      <button class="btn sel" data-mode="normal">সাধারণ</button>
+      <button class="btn" data-mode="neon">💡 নিয়ন গ্লো</button>
+      <button class="btn" data-mode="rainbow">🌈 রেইনবো</button>
+    </div>
+    <div class="row">
+      <span class="lbl">🖼️ পটভূমি</span>
+      <button class="btn sel" data-bg="camera">ক্যামেরা</button>
+      <button class="btn" data-bg="white">সাদা</button>
+      <button class="btn" data-bg="black">কালো</button>
+      <button class="btn" data-bg="transparent">স্বচ্ছ</button>
+    </div>
+    <div class="row">
+      <span class="lbl">💾 সেভ</span>
+      <select id="saveBg">
+        <option value="auto">যেমন দেখছি তেমনই</option>
+        <option value="camera">ক্যামেরার ছবিসহ</option>
+        <option value="white">সাদা পটভূমিতে</option>
+        <option value="black">কালো পটভূমিতে</option>
+        <option value="transparent">স্বচ্ছ (PNG)</option>
+      </select>
+      <button class="btn primary" id="downloadBtn" style="flex:1;padding:10px">⬇️ ছবি ডাউনলোড</button>
+    </div>
+  </div>
+
+  <section class="guide">
+    <h2>📖 কীভাবে আঁকবে?</h2>
+    <div class="steps">
+      <div class="step"><b><span class="num">১</span> ক্যামেরা চালু করো</b>উপরের «ক্যামেরা চালু করো» বোতামে চাপ দিয়ে অনুমতি দাও।</div>
+      <div class="step"><b><span class="num">২</span> হাত দেখাও</b>ক্যামেরার সামনে একটা হাত তোলো, যেন পুরো হাতটা দেখা যায়।</div>
+      <div class="step"><b><span class="num">৩</span> চিমটি দাও</b>বুড়ো আঙুল আর তর্জনী কাছাকাছি আনলেই আঁকা শুরু হবে।</div>
+      <div class="step"><b><span class="num">৪</span> আঁকো ও সেভ করো</b>চিমটি ধরে হাত নাড়াও, ছাড়লেই থামবে। শেষে ডাউনলোড বোতামে ছবি সেভ করো।</div>
+    </div>
+  </section>
+
+  <div class="privacy">🔒 <b>প্রাইভেসি:</b> ক্যামেরার ভিডিও শুধু তোমার ডিভাইসেই থাকে — হাত চেনার কাজটাও ব্রাউজারেই হয়, কোনো ভিডিও বা ছবি কোথাও পাঠানো বা সেভ করা হয় না।</div>
+  <footer>SM Digital • হাতের ইশারায় আঁকা ✋🎨</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const stage=$('stage'),video=$('cam'),canvas=$('ink'),ctx=canvas.getContext('2d');
+const ink=document.createElement('canvas'),ictx=ink.getContext('2d');
+const COLORS=['#22d3ee','#a78bfa','#f472b6','#fb7185','#fbbf24','#34d399','#60a5fa','#ffffff','#f97316','#a3e635'];
+let color='#22d3ee',brush=8,mode='normal',bg='camera',eraser=false,mirror=true;
+let strokes=[],current=null,hue=0;
+let camOn=false,handSeen=false,pinching=false,smooth=null,lastPoint=null,hands=null,stream=null,rafId=null,sending=false;
+
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600);}
+function setStatus(text,cls){$('statusText').textContent=text;$('statusDot').className='dot '+(cls||'');}
+
+/* ---------- canvas sizing ---------- */
+function resize(){
+  const r=stage.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+  const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
+  if(canvas.width===w&&canvas.height===h)return;
+  canvas.width=w;canvas.height=h;ink.width=w;ink.height=h;
+  redrawInk();paint();
+}
+new ResizeObserver(resize).observe(stage);
+
+/* ---------- drawing model ---------- */
+function strokeStyle(s,seg){
+  if(s.mode==='rainbow')return 'hsl('+seg.hue+',95%,62%)';
+  return s.color;
+}
+function drawSeg(c,s,a,b){
+  c.save();
+  c.lineCap='round';c.lineJoin='round';c.lineWidth=s.size;
+  if(s.erase){c.globalCompositeOperation='destination-out';c.strokeStyle='rgba(0,0,0,1)';}
+  else{
+    c.strokeStyle=strokeStyle(s,b);
+    if(s.mode==='neon'){c.shadowColor=strokeStyle(s,b);c.shadowBlur=s.size*2.2;}
+  }
+  c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();
+  c.restore();
+}
+function redrawInk(){
+  ictx.clearRect(0,0,ink.width,ink.height);
+  for(const s of strokes){
+    if(s.points.length===1)drawSeg(ictx,s,s.points[0],{x:s.points[0].x+.01,y:s.points[0].y+.01,hue:s.points[0].hue});
+    for(let i=1;i<s.points.length;i++)drawSeg(ictx,s,s.points[i-1],s.points[i]);
+  }
+}
+function paint(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  if(bg==='white'){ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);}
+  else if(bg==='black'){ctx.fillStyle='#05070d';ctx.fillRect(0,0,canvas.width,canvas.height);}
+  ctx.drawImage(ink,0,0);
+  if(smooth&&camOn){
+    const r=(pinching?brush*.9:brush*.6)+6;
+    ctx.save();
+    ctx.beginPath();ctx.arc(smooth.x,smooth.y,r,0,Math.PI*2);
+    ctx.strokeStyle=pinching?'#22d3ee':'rgba(255,255,255,.85)';ctx.lineWidth=2.5;
+    ctx.shadowColor=pinching?'#22d3ee':'#ffffff';ctx.shadowBlur=pinching?18:8;ctx.stroke();
+    ctx.beginPath();ctx.arc(smooth.x,smooth.y,3,0,Math.PI*2);
+    ctx.fillStyle=eraser?'#fb7185':(mode==='rainbow'?'hsl('+hue+',95%,62%)':color);ctx.fill();
+    ctx.restore();
+  }
+}
+function beginStroke(p){
+  hue=(hue+4)%360;
+  current={color,size:brush*(canvas.width/stage.getBoundingClientRect().width),mode,erase:eraser,
+    points:[{x:p.x,y:p.y,hue}]};
+  strokes.push(current);
+  drawSeg(ictx,current,current.points[0],{x:p.x+.01,y:p.y+.01,hue});
+  paint();
+}
+function extendStroke(p){
+  if(!current)return;
+  hue=(hue+4)%360;
+  const pt={x:p.x,y:p.y,hue},prev=current.points[current.points.length-1];
+  if(Math.hypot(pt.x-prev.x,pt.y-prev.y)<1.5)return;
+  current.points.push(pt);drawSeg(ictx,current,prev,pt);paint();
+}
+function endStroke(){current=null;}
+
+/* ---------- pointer fallback ---------- */
+function pointerPos(e){
+  const r=canvas.getBoundingClientRect();
+  return{x:(e.clientX-r.left)/r.width*canvas.width,y:(e.clientY-r.top)/r.height*canvas.height};
+}
+let pointerDown=false;
+canvas.addEventListener('pointerdown',e=>{pointerDown=true;canvas.setPointerCapture(e.pointerId);
+  beginStroke(pointerPos(e));});
+canvas.addEventListener('pointermove',e=>{if(pointerDown)extendStroke(pointerPos(e));});
+['pointerup','pointercancel'].forEach(ev=>canvas.addEventListener(ev,()=>{pointerDown=false;endStroke();}));
+
+/* ---------- hand tracking ---------- */
+async function startCamera(){
+  if(camOn){stopCamera();return;}
+  const btn=$('camBtn');btn.disabled=true;btn.textContent='⏳ ক্যামেরা খুলছি…';
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}},audio:false});
+  }catch(err){
+    btn.disabled=false;btn.textContent='📷 ক্যামেরা চালু করো';
+    setStatus('ক্যামেরার অনুমতি পাইনি — আঙুল/মাউস দিয়ে আঁকো','off');
+    toast('ক্যামেরার অনুমতি দাও, নাহলে আঙুল দিয়েই আঁকা যাবে 🙂');
+    return;
+  }
+  video.srcObject=stream;
+  await video.play().catch(()=>{});
+  camOn=true;
+  $('placeholder').classList.add('hidden');
+  btn.disabled=false;btn.textContent='⏹️ ক্যামেরা বন্ধ করো';
+  setStatus('হাত খুঁজছি… ক্যামেরার সামনে হাত তোলো','');
+  if(typeof Hands==='undefined'){
+    setStatus('হাত-চেনার লাইব্রেরি লোড হয়নি — আঙুল/মাউস দিয়ে আঁকো','off');
+    toast('নেট ধীর — আঙুল দিয়েই আঁকা যাবে');
+    return;
+  }
+  if(!hands){
+    hands=new Hands({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/hands/'+f});
+    hands.setOptions({maxNumHands:1,modelComplexity:1,minDetectionConfidence:.6,minTrackingConfidence:.6});
+    hands.onResults(onHand);
+  }
+  loop();
+}
+async function loop(){
+  if(!camOn)return;
+  if(!sending&&video.readyState>=2){
+    sending=true;
+    try{await hands.send({image:video});}catch(e){}
+    sending=false;
+  }
+  rafId=requestAnimationFrame(loop);
+}
+function stopCamera(){
+  camOn=false;handSeen=false;pinching=false;smooth=null;endStroke();
+  if(rafId)cancelAnimationFrame(rafId);
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  stream=null;video.srcObject=null;
+  $('placeholder').classList.remove('hidden');
+  $('camBtn').textContent='📷 ক্যামেরা চালু করো';
+  setStatus('ক্যামেরা বন্ধ — আঙুল/মাউস দিয়েও আঁকা যাবে','off');
+  paint();
+}
+function onHand(res){
+  const lm=res.multiHandLandmarks&&res.multiHandLandmarks[0];
+  if(!lm){
+    if(handSeen){handSeen=false;pinching=false;endStroke();}
+    smooth=null;
+    if(camOn)setStatus('হাত খুঁজছি… ক্যামেরার সামনে হাত তোলো','');
+    paint();return;
+  }
+  handSeen=true;
+  const thumb=lm[4],index=lm[8],wrist=lm[0],mid=lm[9];
+  const scale=Math.hypot(mid.x-wrist.x,mid.y-wrist.y)||.2;
+  const pinchDist=Math.hypot(thumb.x-index.x,thumb.y-index.y)/scale;
+  let nx=(thumb.x+index.x)/2,ny=(thumb.y+index.y)/2;
+  if(mirror)nx=1-nx;
+  const target={x:nx*canvas.width,y:ny*canvas.height};
+  if(!smooth)smooth={...target};
+  smooth.x+=(target.x-smooth.x)*.45;
+  smooth.y+=(target.y-smooth.y)*.45;
+  const wasPinching=pinching;
+  if(!pinching&&pinchDist<.38)pinching=true;
+  else if(pinching&&pinchDist>.52)pinching=false;
+  if(pinching&&!wasPinching){beginStroke(smooth);setStatus('✏️ আঁকছো! চিমটি ছাড়লেই থামবে','draw');}
+  else if(pinching){extendStroke(smooth);}
+  else if(wasPinching){endStroke();setStatus('হাত পেয়েছি — চিমটি দিলেই আঁকা শুরু','on');}
+  else setStatus('হাত পেয়েছি — চিমটি দিলেই আঁকা শুরু','on');
+  paint();
+}
+$('camBtn').addEventListener('click',startCamera);
+
+/* ---------- toolbar ---------- */
+const sw=$('swatches');
+COLORS.forEach(c=>{
+  const b=document.createElement('button');
+  b.className='swatch'+(c===color?' sel':'');b.style.background=c;b.title=c;
+  b.addEventListener('click',()=>{color=c;eraser=false;$('eraserBtn').classList.remove('sel');
+    document.querySelectorAll('.swatch').forEach(s=>s.classList.toggle('sel',s===b));updateBrushDot();});
+  sw.appendChild(b);
+});
+$('customColor').addEventListener('input',e=>{color=e.target.value;eraser=false;
+  $('eraserBtn').classList.remove('sel');
+  document.querySelectorAll('.swatch').forEach(s=>s.classList.remove('sel'));updateBrushDot();});
+function updateBrushDot(){
+  const d=$('brushDot'),s=Math.max(4,Math.min(30,brush));
+  d.style.width=s+'px';d.style.height=s+'px';
+  d.style.background=eraser?'#fb7185':(mode==='rainbow'?'linear-gradient(135deg,#f00,#ff0,#0f0,#00f)':color);
+}
+$('brushSize').addEventListener('input',e=>{brush=+e.target.value;updateBrushDot();});
+$('eraserBtn').addEventListener('click',()=>{eraser=!eraser;
+  $('eraserBtn').classList.toggle('sel',eraser);updateBrushDot();
+  toast(eraser?'🧽 ইরেজার চালু':'🖌️ ব্রাশ চালু');});
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
+  mode=b.dataset.mode;
+  document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('sel',x===b));
+  updateBrushDot();
+}));
+document.querySelectorAll('[data-bg]').forEach(b=>b.addEventListener('click',()=>{
+  bg=b.dataset.bg;
+  document.querySelectorAll('[data-bg]').forEach(x=>x.classList.toggle('sel',x===b));
+  video.style.visibility=(bg==='camera')?'visible':'hidden';
+  $('checker').style.display=(bg==='transparent')?'block':'none';
+  paint();
+}));
+$('undoBtn').addEventListener('click',()=>{
+  if(!strokes.length){toast('মোছার মতো কিছু নেই');return;}
+  strokes.pop();redrawInk();paint();toast('↩️ শেষ আঁকাটা মুছে গেছে');
+});
+$('clearBtn').addEventListener('click',()=>{
+  if(!strokes.length){toast('ক্যানভাস আগেই খালি');return;}
+  strokes=[];redrawInk();paint();toast('🗑️ সব মুছে গেছে — নতুন করে আঁকো!');
+});
+
+/* ---------- download ---------- */
+$('downloadBtn').addEventListener('click',()=>{
+  let choice=$('saveBg').value;
+  if(choice==='auto')choice=bg;
+  if(choice==='camera'&&!camOn){choice='white';toast('ক্যামেরা বন্ধ, তাই সাদা পটভূমিতে সেভ হচ্ছে');}
+  const out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height;
+  const o=out.getContext('2d');
+  if(choice==='white'){o.fillStyle='#ffffff';o.fillRect(0,0,out.width,out.height);}
+  else if(choice==='black'){o.fillStyle='#05070d';o.fillRect(0,0,out.width,out.height);}
+  else if(choice==='camera'&&video.videoWidth){
+    o.save();
+    if(mirror){o.translate(out.width,0);o.scale(-1,1);}
+    const vr=video.videoWidth/video.videoHeight,cr=out.width/out.height;
+    let dw,dh,dx,dy;
+    if(vr>cr){dh=out.height;dw=dh*vr;dx=(out.width-dw)/2;dy=0;}
+    else{dw=out.width;dh=dw/vr;dx=0;dy=(out.height-dh)/2;}
+    o.drawImage(video,dx,dy,dw,dh);
+    o.restore();
+  }
+  o.drawImage(ink,0,0);
+  const a=document.createElement('a');
+  a.download='hater-isharay-aka-'+Date.now()+'.png';
+  a.href=out.toDataURL('image/png');
+  a.click();
+  toast('⬇️ ছবি ডাউনলোড হচ্ছে!');
+});
+
+/* ---------- settings ---------- */
+$('themeBtn').addEventListener('click',()=>{
+  const light=document.body.classList.toggle('light');
+  $('themeBtn').textContent=light?'☀️':'🌙';
+  try{localStorage.setItem('handdraw-theme',light?'light':'dark');}catch(e){}
+});
+$('mirrorBtn').addEventListener('click',()=>{
+  mirror=!mirror;
+  video.classList.toggle('mirror',mirror);
+  toast(mirror?'🪞 মিরর চালু':'🪞 মিরর বন্ধ');
+});
+try{if(localStorage.getItem('handdraw-theme')==='light'){
+  document.body.classList.add('light');$('themeBtn').textContent='☀️';}}catch(e){}
+
+updateBrushDot();
+resize();
+</script>
+</body>
+</html>

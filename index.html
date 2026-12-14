@@ -2,458 +2,450 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>হাতের ইশারায় আঁকা | SM Digital</title>
-<meta name="description" content="ক্যামেরার সামনে হাত নাড়িয়ে, আঙুলে চিমটি দিয়ে আকাশে ছবি আঁকুন — সম্পূর্ণ বাংলায়, ফ্রি।">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SM DIGITAL — ডিজিটাল সার্ভিস শপ | মাত্র ৪৯৳ থেকে শুরু</title>
+<meta name="description" content="SM DIGITAL — হ্যাশট্যাগ, লোগো, রিল, AI অ্যাড ভিডিও, Blogger সেটআপসহ ৮টি ডিজিটাল সার্ভিস মাত্র ৪৯৳ থেকে। অর্ধেক পেমেন্টে কাজ শুরু, বাকি ডেলিভারির পর।">
+<meta property="og:title" content="SM DIGITAL — ডিজিটাল সার্ভিস শপ">
+<meta property="og:description" content="মাত্র ৪৯৳ থেকে লোগো, রিল, হ্যাশট্যাগ, AI অ্যাড ভিডিও। অর্ধেক পেমেন্টে শুরু করুন।">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#04150c">
 <style>
 :root{
-  --bg:#070b16; --bg2:#0c1326; --card:rgba(255,255,255,.06); --card2:rgba(255,255,255,.1);
-  --text:#f2f5ff; --muted:#9fb0d0; --accent:#22d3ee; --accent2:#a78bfa; --accent3:#34d399;
-  --danger:#fb7185; --border:rgba(255,255,255,.12); --radius:16px;
+  --bg:#04150c;--bg2:#07231a;--card:#0a2e20;--card2:#0d3828;
+  --text:#f2fff7;--muted:#a9d8bf;--line:rgba(120,255,190,.16);
+  --green:#00c853;--green2:#00e676;--red:#f42a41;--red2:#ff5252;--gold:#ffd54f;
+  --shadow:0 10px 30px rgba(0,0,0,.45);--radius:16px;
 }
 body.light{
-  --bg:#eef2fb; --bg2:#e2e9fa; --card:rgba(255,255,255,.75); --card2:#ffffff;
-  --text:#14203c; --muted:#5a6b8c; --border:rgba(20,32,60,.14);
+  --bg:#f4fbf6;--bg2:#e6f5ec;--card:#ffffff;--card2:#f0faf3;
+  --text:#0a2418;--muted:#3d6b52;--line:rgba(0,110,60,.18);
+  --shadow:0 10px 26px rgba(0,80,45,.14);
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
-body{
-  font-family:'Hind Siliguri',system-ui,sans-serif; background:var(--bg); color:var(--text);
-  min-height:100dvh; overflow-x:hidden; transition:background .4s,color .4s;
-}
-.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(160deg,var(--bg),var(--bg2))}
-.aurora span{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 14s ease-in-out infinite alternate}
-.aurora span:nth-child(1){width:340px;height:340px;background:#0ea5e9;top:-120px;left:-80px}
-.aurora span:nth-child(2){width:300px;height:300px;background:#8b5cf6;top:30%;right:-120px;animation-delay:-4s}
-.aurora span:nth-child(3){width:260px;height:260px;background:#059669;bottom:-120px;left:25%;animation-delay:-8s}
-body.light .aurora span{opacity:.3}
-@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(50px,40px) scale(1.15)}}
-.wrap{max-width:880px;margin:0 auto;padding:10px 12px 28px}
-header{display:flex;align-items:center;gap:10px;padding:8px 2px 10px}
-.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:22px;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 6px 20px rgba(34,211,238,.4);
-  animation:bob 3s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg)}}
-h1{font-size:20px;margin:0;line-height:1.15}
-h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{font-size:12.5px;color:var(--muted);margin:1px 0 0}
-.head-btns{margin-left:auto;display:flex;gap:6px}
-.icon-btn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:11px;
-  width:38px;height:38px;font-size:17px;cursor:pointer;backdrop-filter:blur(8px)}
-.icon-btn:active{transform:scale(.93)}
-.stage{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--border);
-  background:#0a0f1e;aspect-ratio:4/3.4;max-height:62dvh;width:100%;
-  box-shadow:0 18px 50px rgba(0,0,0,.45)}
-@media(min-width:640px){.stage{aspect-ratio:16/10}}
-.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%}
-.stage video{object-fit:cover}
-.stage video.mirror{transform:scaleX(-1)}
-#ink{touch-action:none;cursor:crosshair}
-#checker{position:absolute;inset:0;display:none;
-  background:repeating-conic-gradient(#cfd6e4 0% 25%,#ffffff 0% 50%) 0 0/26px 26px}
-.status{position:absolute;top:10px;left:10px;z-index:5;display:flex;align-items:center;gap:7px;
-  background:rgba(5,10,22,.68);color:#eaf2ff;border:1px solid rgba(255,255,255,.18);
-  padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;backdrop-filter:blur(6px)}
-.dot{width:9px;height:9px;border-radius:50%;background:#fbbf24;box-shadow:0 0 10px #fbbf24;animation:pulse 1.2s infinite}
-.dot.on{background:#34d399;box-shadow:0 0 10px #34d399}
-.dot.draw{background:#22d3ee;box-shadow:0 0 12px #22d3ee}
-.dot.off{background:#fb7185;box-shadow:0 0 10px #fb7185;animation:none}
-@keyframes pulse{50%{opacity:.45}}
-.placeholder{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;
-  justify-content:center;gap:8px;text-align:center;padding:20px;color:#dbe7ff;pointer-events:none}
-.placeholder .big{font-size:56px;animation:wave 1.6s ease-in-out infinite;transform-origin:70% 80%}
-@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(16deg)}75%{transform:rotate(-10deg)}}
-.placeholder p{margin:0;font-size:15px;max-width:340px;line-height:1.5}
-.placeholder small{color:#93a7cc;font-size:12.5px}
-.hidden{display:none!important}
-.toolbar{margin-top:10px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
-  padding:10px;backdrop-filter:blur(10px)}
-.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.row+.row{margin-top:9px}
-.lbl{font-size:12px;color:var(--muted);font-weight:600;min-width:52px}
-.swatch{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.35);cursor:pointer;
-  transition:transform .15s;padding:0}
-.swatch:active{transform:scale(.88)}
-.swatch.sel{border-color:#fff;transform:scale(1.18);box-shadow:0 0 0 2px var(--accent),0 4px 14px rgba(0,0,0,.4)}
-input[type=color]{width:32px;height:32px;border:none;border-radius:50%;padding:0;background:none;cursor:pointer}
-input[type=range]{flex:1;accent-color:var(--accent);min-width:90px}
-.brush-preview{width:34px;height:34px;display:grid;place-items:center}
-#brushDot{border-radius:50%;background:var(--accent);transition:all .15s}
-.btn{border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:12px;
-  padding:8px 13px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:transform .12s}
-.btn:active{transform:scale(.95)}
-.btn.sel{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06121f;border-color:transparent}
-.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06121f;border:none;
-  font-size:15px;padding:12px 18px;border-radius:14px;box-shadow:0 8px 24px rgba(34,211,238,.35)}
-.btn.primary:disabled{opacity:.55;box-shadow:none}
-.btn.danger{color:var(--danger)}
-.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.actions .btn{flex:1;min-width:100px;padding:12px 8px;font-size:14px}
-select{font-family:inherit;font-size:13.5px;font-weight:600;color:var(--text);background:var(--card2);
-  border:1px solid var(--border);border-radius:12px;padding:9px 10px;cursor:pointer}
-body.light select{background:#fff}
-.guide{margin-top:14px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;backdrop-filter:blur(10px)}
-.guide h2{margin:0 0 10px;font-size:16px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
-.step{background:var(--card2);border:1px solid var(--border);border-radius:13px;padding:11px;font-size:13.5px;line-height:1.5}
-.step b{display:flex;align-items:center;gap:7px;margin-bottom:3px;font-size:14px}
-.num{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;color:#06121f;
-  background:linear-gradient(135deg,var(--accent),var(--accent3));flex:none}
-.privacy{margin-top:12px;font-size:13px;color:var(--muted);line-height:1.6;background:var(--card);
-  border:1px dashed var(--border);border-radius:var(--radius);padding:11px 14px}
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);z-index:50;
-  background:rgba(6,14,28,.92);color:#eaf2ff;border:1px solid rgba(255,255,255,.2);padding:11px 18px;
-  border-radius:999px;font-size:14px;font-weight:600;transition:transform .35s cubic-bezier(.2,1.4,.4,1);
-  max-width:92vw;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.5)}
-.toast.show{transform:translate(-50%,0)}
-footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:16px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.55;overflow-x:hidden;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+/* animated background */
+.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;z-index:-1;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+.orb.g{width:340px;height:340px;background:#006a4e;top:-90px;left:-90px}
+.orb.r{width:260px;height:260px;background:#8f1220;top:34%;right:-110px;animation-delay:-6s}
+.orb.g2{width:280px;height:280px;background:#005c33;bottom:-110px;left:32%;animation-delay:-3s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(46px,36px) scale(1.14)}}
+@media (prefers-reduced-motion:reduce){.orb,.ticker-track,.float-anim{animation:none!important}html{scroll-behavior:auto}}
+/* header */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:10px;padding:10px 0}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:.4px}
+.logo-badge{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 42% 42%,var(--red) 0 34%,var(--green) 36% 100%);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:900;box-shadow:0 0 0 3px var(--line),var(--shadow);flex:none}
+.logo small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:1.6px}
+.nav-links{margin-left:auto;display:flex;gap:4px;align-items:center}
+.nav-links a{padding:7px 10px;border-radius:99px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.nav-links a:hover{color:var(--text);background:var(--card)}
+@media(max-width:640px){.nav-links a.hide-s{display:none}}
+.icon-btn{background:var(--card);border:1px solid var(--line);color:var(--text);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px;flex:none}
+.btn{display:inline-flex;align-items:center;gap:7px;justify-content:center;padding:11px 18px;border-radius:99px;font-weight:800;font-size:14.5px;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn-red{background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;box-shadow:0 8px 22px rgba(244,42,65,.4)}
+.btn-green{background:linear-gradient(135deg,var(--green2),var(--green));color:#03240f;box-shadow:0 8px 22px rgba(0,200,83,.35)}
+.btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.btn-sm{padding:8px 14px;font-size:13.5px}
+/* ticker */
+.ticker{background:linear-gradient(90deg,#006a4e,#00a651 55%,#b3122a);color:#fff;overflow:hidden;white-space:nowrap;font-size:13px;font-weight:700;padding:6px 0}
+.ticker-track{display:inline-block;animation:tick 26s linear infinite}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* hero */
+.hero{padding:34px 0 20px;text-align:center;position:relative}
+.hero .flag{width:74px;height:74px;margin:0 auto 14px;border-radius:50%;background:radial-gradient(circle at 44% 50%,var(--red) 0 36%,#006a4e 38% 100%);box-shadow:0 0 0 6px var(--line),0 14px 34px rgba(0,0,0,.4);animation:floaty 3.4s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero h1{font-size:clamp(30px,7vw,50px);line-height:1.15;font-weight:900}
+.hero h1 .grad{background:linear-gradient(92deg,var(--green2),#7dffc4 45%,var(--red2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.tag{color:var(--muted);max-width:560px;margin:10px auto 18px;font-size:15.5px}
+.hero-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:640px;margin:24px auto 4px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 8px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:clamp(19px,4.6vw,27px);color:var(--green2)}
+body.light .stat b{color:#00803c}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:600}
+/* sections */
+section{padding:26px 0 8px}
+.sec-head{text-align:center;margin-bottom:16px}
+.sec-head h2{font-size:clamp(21px,5vw,29px);font-weight:900}
+.sec-head p{color:var(--muted);font-size:14px;margin-top:3px}
+.sec-head .bar{width:64px;height:4px;border-radius:99px;margin:10px auto 0;background:linear-gradient(90deg,var(--green),var(--red))}
+/* search + filter */
+.tools{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:10px 16px}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:14.5px;min-width:0}
+.search input::placeholder{color:var(--muted)}
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 15px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.chip.on{background:linear-gradient(135deg,var(--green2),var(--green));color:#03240f;border-color:transparent}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:9px}}
+.card{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px;transition:transform .18s,border-color .18s;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--green),var(--red));opacity:.85}
+.card:hover{transform:translateY(-4px);border-color:rgba(0,230,118,.45)}
+.card .ic{font-size:30px;line-height:1}
+.card h3{font-size:16px;font-weight:800;line-height:1.3}
+.card .desc{font-size:13px;color:var(--muted);flex:1}
+.badge{align-self:flex-start;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:rgba(0,200,83,.16);color:var(--green2);border:1px solid rgba(0,200,83,.35)}
+body.light .badge{color:#007a38}
+.price-row{display:flex;align-items:baseline;gap:6px}
+.price{font-size:23px;font-weight:900;color:var(--gold)}
+body.light .price{color:#b3122a}
+.price-row small{color:var(--muted);font-size:12px;font-weight:600}
+.card .btn{width:100%}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:26px 10px;font-weight:600}
+/* bundles */
+.bundle{border:1.5px solid rgba(255,213,79,.4)}
+.bundle .save{position:absolute;top:12px;right:12px;background:var(--red);color:#fff;font-size:11px;font-weight:900;padding:4px 10px;border-radius:99px;box-shadow:0 6px 16px rgba(244,42,65,.45)}
+.bundle ul{list-style:none;font-size:13px;color:var(--muted);flex:1}
+.bundle ul li{padding:2.5px 0}
+.bundle ul li::before{content:"✓ ";color:var(--green2);font-weight:900}
+.old{text-decoration:line-through;color:var(--muted);font-size:14px;font-weight:700}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 13px;text-align:center;box-shadow:var(--shadow)}
+.step .n{width:40px;height:40px;margin:0 auto 9px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:17px;color:#fff;background:linear-gradient(135deg,var(--green),#006a4e);box-shadow:0 8px 18px rgba(0,200,83,.35)}
+.step:nth-child(even) .n{background:linear-gradient(135deg,var(--red2),var(--red));box-shadow:0 8px 18px rgba(244,42,65,.35)}
+.step h3{font-size:14.5px;margin-bottom:4px}
+.step p{font-size:12.5px;color:var(--muted)}
+.center{text-align:center;margin-top:16px}
+/* payment */
+.pay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.pay{border-radius:var(--radius);padding:18px 16px;color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.pay.bkash{background:linear-gradient(140deg,#e2136e,#a30d4f)}
+.pay.nagad{background:linear-gradient(140deg,#f6921e,#d93a1e)}
+.pay h3{font-size:19px;font-weight:900}
+.pay .num{font-size:clamp(21px,5.4vw,27px);font-weight:900;letter-spacing:1px;margin:6px 0 12px;font-variant-numeric:tabular-nums}
+.pay .btn{background:#fff;color:#222;width:100%}
+.note{background:var(--card);border:1px dashed rgba(255,213,79,.55);border-radius:var(--radius);padding:14px 16px;margin-top:12px;font-size:13.5px;color:var(--muted)}
+.note b{color:var(--gold)}
+body.light .note b{color:#b3122a}
+/* why / tools / links */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:11px}
+.why .card::before{display:none}
+.link-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.link-card{display:flex;gap:13px;align-items:center;background:linear-gradient(150deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:17px 15px;box-shadow:var(--shadow);transition:transform .18s}
+.link-card:hover{transform:translateY(-3px)}
+.link-card .ic{font-size:34px;flex:none}
+.link-card h3{font-size:15.5px}
+.link-card p{font-size:12.5px;color:var(--muted)}
+.link-card .go{margin-left:auto;font-size:19px;color:var(--green2);flex:none}
+/* faq */
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:9px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:0;color:var(--text);font:inherit;font-weight:800;font-size:14.5px;padding:15px 16px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.faq-q .arr{color:var(--green2);transition:transform .25s;flex:none}
+.faq-item.open .arr{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a p{padding:0 16px 15px;color:var(--muted);font-size:13.5px}
+/* footer */
+footer{margin-top:38px;border-top:1px solid var(--line);background:var(--bg2);padding:28px 0 96px;text-align:center}
+footer .logo{justify-content:center}
+footer p{color:var(--muted);font-size:13px;margin-top:9px}
+footer .f-links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+/* floating */
+.float-tg{position:fixed;right:16px;bottom:18px;z-index:60;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#2aabee,#229ed9);color:#fff;font-weight:800;font-size:14px;padding:13px 18px;border-radius:99px;box-shadow:0 12px 28px rgba(34,158,217,.5);animation:floaty 3s ease-in-out infinite}
+.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);background:#0c2e1f;color:#d9ffe9;border:1px solid rgba(0,230,118,.5);padding:11px 20px;border-radius:99px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:70;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s,transform .55s}
+.reveal.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
-<div class="aurora"><span></span><span></span><span></span></div>
-<div class="wrap">
-  <header>
-    <div class="logo">✋</div>
-    <div>
-      <h1>হাতের ইশারায় <span class="grad">আঁকা</span></h1>
-      <p class="sub">ক্যামেরার সামনে চিমটি দিলেই আকাশে ছবি আঁকা হবে!</p>
-    </div>
-    <div class="head-btns">
-      <button class="icon-btn" id="mirrorBtn" title="মিরর অন/অফ">🪞</button>
-      <button class="icon-btn" id="themeBtn" title="ডার্ক/লাইট থিম">🌙</button>
-    </div>
-  </header>
+<div class="orb g"></div><div class="orb r"></div><div class="orb g2"></div>
 
-  <div class="stage" id="stage">
-    <div id="checker"></div>
-    <video id="cam" playsinline muted class="mirror"></video>
-    <canvas id="ink"></canvas>
-    <div class="status"><span class="dot off" id="statusDot"></span><span id="statusText">ক্যামেরা বন্ধ — আঙুল/মাউস দিয়েও আঁকা যাবে</span></div>
-    <div class="placeholder" id="placeholder">
-      <div class="big">🖐️</div>
-      <p><b>ক্যামেরা চালু করুন</b>, হাত দেখান, তারপর বুড়ো আঙুল আর তর্জনীতে <b>চিমটি</b> দিয়ে আঁকুন!</p>
-      <small>ক্যামেরা ছাড়াও স্ক্রিনে আঙুল বা মাউস টেনে আঁকা যায়</small>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-badge">SM</span><span>SM DIGITAL<small>DIGITAL SERVICE SHOP</small></span></a>
+    <nav class="nav-links">
+      <a href="#services" class="hide-s">সার্ভিস</a>
+      <a href="#bundles" class="hide-s">প্যাকেজ</a>
+      <a href="#payment" class="hide-s">পেমেন্ট</a>
+      <a href="#faq" class="hide-s">জিজ্ঞাসা</a>
+      <button class="icon-btn" id="themeBtn" aria-label="থিম বদলান">🌙</button>
+      <a class="btn btn-red btn-sm" href="https://docs.google.com/forms/d/e/1FAIpQLSc_dDFbzC2plCIbTd0skL_w6rn9Gwgb6gQZVCZ2m9UDC925vw/viewform" target="_blank" rel="noopener">🛒 অর্ডার করুন</a>
+    </nav>
+  </div>
+  <div class="ticker"><div class="ticker-track" id="ticker"></div></div>
+</header>
+
+<main class="wrap" id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="flag"></div>
+    <h1>SM <span class="grad">DIGITAL</span></h1>
+    <p class="tag">আপনার ব্যবসার ডিজিটাল কাজ এখন এক ঠিকানায় — লোগো, রিল, হ্যাশট্যাগ, AI অ্যাড ভিডিও থেকে ওয়েবসাইট সেটআপ পর্যন্ত। কম দামে, যত্ন করে, সময়মতো ডেলিভারি।</p>
+    <div class="hero-cta">
+      <a class="btn btn-red" href="#services">🛒 সার্ভিস দেখুন</a>
+      <a class="btn btn-ghost" href="https://youtube.com/shorts/rY6ktblZPlo" target="_blank" rel="noopener">🎬 কীভাবে অর্ডার করবেন — ভিডিও</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>৮টি</b><span>ডিজিটাল সার্ভিস</span></div>
+      <div class="stat"><b>৪৯৳</b><span>থেকে শুরু</span></div>
+      <div class="stat"><b>অর্ধেক</b><span>পেমেন্টে কাজ শুরু</span></div>
     </div>
   </div>
 
-  <div class="actions">
-    <button class="btn primary" id="camBtn">📷 ক্যামেরা চালু করো</button>
-    <button class="btn" id="undoBtn">↩️ আগেরটা মোছো</button>
-    <button class="btn danger" id="clearBtn">🗑️ সব মুছো</button>
-  </div>
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="sec-head reveal"><h2>আমাদের সার্ভিসসমূহ</h2><p>পছন্দের সার্ভিসে "অর্ডার করুন" চাপুন, ফর্ম পূরণ করুন — ব্যস!</p><div class="bar"></div></div>
+    <div class="tools">
+      <label class="search">🔍 <input id="search" type="search" placeholder="সার্ভিস খুঁজুন… যেমন: লোগো, রিল, হ্যাশট্যাগ"></label>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="grid" id="serviceGrid"></div>
+  </section>
 
-  <div class="toolbar">
-    <div class="row">
-      <span class="lbl">🎨 রঙ</span>
-      <span id="swatches" class="row" style="gap:7px"></span>
-      <input type="color" id="customColor" value="#22d3ee" title="নিজের রঙ বেছে নাও">
-    </div>
-    <div class="row">
-      <span class="lbl">🖌️ ব্রাশ</span>
-      <input type="range" id="brushSize" min="2" max="40" value="8">
-      <div class="brush-preview"><div id="brushDot"></div></div>
-      <button class="btn" id="eraserBtn">🧽 ইরেজার</button>
-    </div>
-    <div class="row">
-      <span class="lbl">✨ মোড</span>
-      <button class="btn sel" data-mode="normal">সাধারণ</button>
-      <button class="btn" data-mode="neon">💡 নিয়ন গ্লো</button>
-      <button class="btn" data-mode="rainbow">🌈 রেইনবো</button>
-    </div>
-    <div class="row">
-      <span class="lbl">🖼️ পটভূমি</span>
-      <button class="btn sel" data-bg="camera">ক্যামেরা</button>
-      <button class="btn" data-bg="white">সাদা</button>
-      <button class="btn" data-bg="black">কালো</button>
-      <button class="btn" data-bg="transparent">স্বচ্ছ</button>
-    </div>
-    <div class="row">
-      <span class="lbl">💾 সেভ</span>
-      <select id="saveBg">
-        <option value="auto">যেমন দেখছি তেমনই</option>
-        <option value="camera">ক্যামেরার ছবিসহ</option>
-        <option value="white">সাদা পটভূমিতে</option>
-        <option value="black">কালো পটভূমিতে</option>
-        <option value="transparent">স্বচ্ছ (PNG)</option>
-      </select>
-      <button class="btn primary" id="downloadBtn" style="flex:1;padding:10px">⬇️ ছবি ডাউনলোড</button>
-    </div>
-  </div>
+  <!-- BUNDLES -->
+  <section id="bundles">
+    <div class="sec-head reveal"><h2>🎁 প্যাকেজ অফার</h2><p>একসাথে নিলে সাশ্রয় বেশি — দাম হিসাব করে দেখানো হয়েছে</p><div class="bar"></div></div>
+    <div class="grid" id="bundleGrid"></div>
+  </section>
 
-  <section class="guide">
-    <h2>📖 কীভাবে আঁকবে?</h2>
+  <!-- HOW TO ORDER -->
+  <section id="how">
+    <div class="sec-head reveal"><h2>কীভাবে অর্ডার করবেন?</h2><p>মাত্র ৪টি সহজ ধাপে</p><div class="bar"></div></div>
     <div class="steps">
-      <div class="step"><b><span class="num">১</span> ক্যামেরা চালু করো</b>উপরের «ক্যামেরা চালু করো» বোতামে চাপ দিয়ে অনুমতি দাও।</div>
-      <div class="step"><b><span class="num">২</span> হাত দেখাও</b>ক্যামেরার সামনে একটা হাত তোলো, যেন পুরো হাতটা দেখা যায়।</div>
-      <div class="step"><b><span class="num">৩</span> চিমটি দাও</b>বুড়ো আঙুল আর তর্জনী কাছাকাছি আনলেই আঁকা শুরু হবে।</div>
-      <div class="step"><b><span class="num">৪</span> আঁকো ও সেভ করো</b>চিমটি ধরে হাত নাড়াও, ছাড়লেই থামবে। শেষে ডাউনলোড বোতামে ছবি সেভ করো।</div>
+      <div class="step reveal"><div class="n">১</div><h3>সার্ভিস বাছুন</h3><p>পছন্দের সার্ভিসের "অর্ডার করুন" বোতামে চাপুন</p></div>
+      <div class="step reveal"><div class="n">২</div><h3>ফর্ম পূরণ করুন</h3><p>নাম, যোগাযোগ আর কী চান লিখে পাঠান</p></div>
+      <div class="step reveal"><div class="n">৩</div><h3>অর্ধেক পেমেন্ট</h3><p>bKash/Nagad-এ অর্ধেক পাঠিয়ে TrxID জানান</p></div>
+      <div class="step reveal"><div class="n">৪</div><h3>ডেলিভারি নিন</h3><p>কাজ শেষে বাকি অর্ধেক দিয়ে ফাইল বুঝে নিন</p></div>
+    </div>
+    <div class="center">
+      <a class="btn btn-green" href="https://youtube.com/shorts/rY6ktblZPlo" target="_blank" rel="noopener">🎬 ভিডিওতে দেখে নিন কীভাবে অর্ডার করবেন</a>
     </div>
   </section>
 
-  <div class="privacy">🔒 <b>প্রাইভেসি:</b> ক্যামেরার ভিডিও শুধু তোমার ডিভাইসেই থাকে — হাত চেনার কাজটাও ব্রাউজারেই হয়, কোনো ভিডিও বা ছবি কোথাও পাঠানো বা সেভ করা হয় না।</div>
-  <footer>SM Digital • হাতের ইশারায় আঁকা ✋🎨</footer>
-</div>
+  <!-- PAYMENT -->
+  <section id="payment">
+    <div class="sec-head reveal"><h2>💳 পেমেন্ট</h2><p>অর্ধেক পেমেন্ট আগে, বাকি অর্ধেক ডেলিভারির পর</p><div class="bar"></div></div>
+    <div class="pay-grid">
+      <div class="pay bkash reveal">
+        <h3>💗 bKash</h3>
+        <div class="num">01567471920</div>
+        <button class="btn copy-btn" data-copy="01567471920">📋 নম্বর কপি করুন</button>
+      </div>
+      <div class="pay nagad reveal">
+        <h3>🧡 Nagad</h3>
+        <div class="num">01330166146</div>
+        <button class="btn copy-btn" data-copy="01330166146">📋 নম্বর কপি করুন</button>
+      </div>
+    </div>
+    <div class="note reveal">📌 <b>নিয়ম:</b> উপরের নম্বরে <b>Send Money</b> করে অর্ধেক পেমেন্ট পাঠান, তারপর <b>TrxID</b> টা অর্ডার ফর্মে বা Telegram-এ জানান। পেমেন্ট নিশ্চিত হলেই কাজ শুরু হবে।<br>🔒 <b>সতর্কতা:</b> আমরা কখনো আপনার PIN, OTP বা পাসওয়ার্ড চাইবো না। কেউ চাইলে দেবেন না।</div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why">
+    <div class="sec-head reveal"><h2>কেন আমাদের থেকে নেবেন?</h2><p>সোজা কথা, বাড়িয়ে বলা নয়</p><div class="bar"></div></div>
+    <div class="why">
+      <div class="card reveal"><div class="ic">💰</div><h3>কম দামে শুরু</h3><p class="desc">মাত্র ৪৯৳ থেকে সার্ভিস। ছোট ব্যবসা ও নতুনদের কথা ভেবেই দাম রাখা হয়েছে।</p></div>
+      <div class="card reveal"><div class="ic">🤝</div><h3>অর্ধেক পেমেন্টে শুরু</h3><p class="desc">পুরো টাকা আগে দিতে হয় না। অর্ধেক দিয়ে কাজ শুরু, বাকিটা ডেলিভারির পর।</p></div>
+      <div class="card reveal"><div class="ic">💬</div><h3>বাংলায় সহজ যোগাযোগ</h3><p class="desc">Telegram-এ সরাসরি কথা বলুন। কী চান বুঝিয়ে বললেই আমরা সেভাবে বানিয়ে দেবো।</p></div>
+      <div class="card reveal"><div class="ic">🎨</div><h3>পছন্দ না হলে ঠিক করে দেবো</h3><p class="desc">ডিজাইনে ছোটখাটো বদল চাইলে জানান, যুক্তিসংগত রিভিশন করে দেওয়া হবে।</p></div>
+    </div>
+  </section>
+
+  <!-- FREE TOOLS -->
+  <section id="tools">
+    <div class="sec-head reveal"><h2>🆓 ফ্রি টুলস</h2><p>আমাদের বানানো মজার ও কাজের ফ্রি টুল, ব্যবহার করে দেখুন</p><div class="bar"></div></div>
+    <div class="link-cards">
+      <a class="link-card reveal" href="draw.html"><span class="ic">✋</span><span><h3>হাতের ইশারায় আঁকা</h3><p>ক্যামেরার সামনে হাত নাড়িয়ে ছবি আঁকুন, সম্পূর্ণ ফ্রি</p></span><span class="go">→</span></a>
+      <a class="link-card reveal" href="stack.html"><span class="ic">🚀</span><span><h3>ফ্রি টেক স্ট্যাক</h3><p>$0 খরচে ওয়েবসাইট লঞ্চের ১১টি ফ্রি সার্ভিসের গাইড</p></span><span class="go">→</span></a>
+    </div>
+  </section>
+
+  <!-- BLOG / YOUTUBE -->
+  <section id="media">
+    <div class="sec-head reveal"><h2>📚 টিপস ও ভিডিও</h2><p>প্রতিদিনের টেক টিপস আর ইসলামিক রিমাইন্ডার</p><div class="bar"></div></div>
+    <div class="link-cards">
+      <a class="link-card reveal" href="https://techtagbd.blogspot.com/" target="_blank" rel="noopener"><span class="ic">📝</span><span><h3>আমাদের ব্লগ</h3><p>বাংলায় সহজ টেক টিপস ও গাইড পড়ুন</p></span><span class="go">→</span></a>
+      <a class="link-card reveal" href="https://www.youtube.com/@NoorMohalBD" target="_blank" rel="noopener"><span class="ic">▶️</span><span><h3>আমাদের YouTube চ্যানেল</h3><p>প্রতিদিন ছোট ভিডিও — ইসলামিক, টেক ও পড়াশোনা</p></span><span class="go">→</span></a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="sec-head reveal"><h2>সাধারণ জিজ্ঞাসা</h2><p>আরও কিছু জানতে চাইলে Telegram-এ মেসেজ করুন</p><div class="bar"></div></div>
+    <div id="faqList"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="logo-badge">SM</span><span>SM DIGITAL</span></a>
+    <p>ডিজিটাল সার্ভিস শপ — লোগো, রিল, হ্যাশট্যাগ, AI অ্যাড ভিডিও, ওয়েবসাইট সেটআপ</p>
+    <div class="f-links">
+      <a class="btn btn-ghost btn-sm" href="https://t.me/museaihelper_bot" target="_blank" rel="noopener">✈️ Telegram: @museaihelper_bot</a>
+      <a class="btn btn-ghost btn-sm" href="mailto:qarisaidiahmed2@gmail.com">✉️ qarisaidiahmed2@gmail.com</a>
+      <a class="btn btn-red btn-sm" href="https://docs.google.com/forms/d/e/1FAIpQLSc_dDFbzC2plCIbTd0skL_w6rn9Gwgb6gQZVCZ2m9UDC925vw/viewform" target="_blank" rel="noopener">🛒 অর্ডার ফর্ম</a>
+    </div>
+    <p style="margin-top:16px">© SM DIGITAL — সর্বস্বত্ব সংরক্ষিত</p>
+  </div>
+</footer>
+
+<a class="float-tg" href="https://t.me/museaihelper_bot" target="_blank" rel="noopener">✈️ Telegram-এ অর্ডার করুন</a>
 <div class="toast" id="toast"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
 <script>
-'use strict';
-const $=id=>document.getElementById(id);
-const stage=$('stage'),video=$('cam'),canvas=$('ink'),ctx=canvas.getContext('2d');
-const ink=document.createElement('canvas'),ictx=ink.getContext('2d');
-const COLORS=['#22d3ee','#a78bfa','#f472b6','#fb7185','#fbbf24','#34d399','#60a5fa','#ffffff','#f97316','#a3e635'];
-let color='#22d3ee',brush=8,mode='normal',bg='camera',eraser=false,mirror=true;
-let strokes=[],current=null,hue=0;
-let camOn=false,handSeen=false,pinching=false,smooth=null,lastPoint=null,hands=null,stream=null,rafId=null,sending=false;
+var ORDER_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSc_dDFbzC2plCIbTd0skL_w6rn9Gwgb6gQZVCZ2m9UDC925vw/viewform";
+var BN = function(n){ return String(n).replace(/\d/g, function(d){ return "০১২৩৪৫৬৭৮৯"[d]; }); };
 
-function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');
-  clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600);}
-function setStatus(text,cls){$('statusText').textContent=text;$('statusDot').className='dot '+(cls||'');}
+var services = [
+  {icon:"🏷️", name:"হ্যাশট্যাগ / SEO", cat:"সোশ্যাল", price:49, unit:"", desc:"আপনার পোস্ট বা ভিডিওর জন্য সঠিক হ্যাশট্যাগ ও SEO টাইটেল, যাতে বেশি মানুষের কাছে পৌঁছায়।"},
+  {icon:"✍️", name:"ক্যাপশন / বায়ো লেখা", cat:"সোশ্যাল", price:49, unit:"", desc:"পেজ, প্রোফাইল বা পণ্যের জন্য আকর্ষণীয় বাংলা ক্যাপশন ও বায়ো লিখে দেওয়া হবে।"},
+  {icon:"🎨", name:"লোগো / কভার ডিজাইন", cat:"ডিজাইন", price:99, unit:"", desc:"দোকান, পেজ বা চ্যানেলের জন্য প্রিমিয়াম লোগো ও কভার ফটো ডিজাইন।"},
+  {icon:"🖼️", name:"পণ্যের ছবি প্রিমিয়াম এডিট", cat:"ডিজাইন", price:99, unit:"", desc:"সাধারণ পণ্যের ছবিকে বিক্রিযোগ্য প্রিমিয়াম ছবিতে রূপ দেওয়া হবে।"},
+  {icon:"🎬", name:"রিল / পোস্ট তৈরি", cat:"ভিডিও", price:149, unit:"", desc:"বাংলা ভয়েসওভার, বড় হেডলাইন ও সাবটাইটেলসহ আকর্ষণীয় রিল বা পোস্ট তৈরি।"},
+  {icon:"🤖", name:"AI অ্যাড ভিডিও", cat:"ভিডিও", price:249, unit:"", desc:"আপনার পণ্য বা সার্ভিসের জন্য AI দিয়ে তৈরি বিজ্ঞাপন ভিডিও।"},
+  {icon:"🌐", name:"Blogger ওয়েবসাইট সেটআপ", cat:"ওয়েব", price:299, unit:"", desc:"আপনার ব্যবসার জন্য সম্পূর্ণ Blogger ওয়েবসাইট সাজিয়ে দেওয়া হবে।"},
+  {icon:"📦", name:"মাসিক সোশ্যাল প্যাকেজ", cat:"সোশ্যাল", price:1499, unit:"/মাস", desc:"পুরো মাস জুড়ে নিয়মিত পোস্ট, ক্যাপশন ও হ্যাশট্যাগ সাপোর্ট এক প্যাকেজে।"}
+];
 
-/* ---------- canvas sizing ---------- */
-function resize(){
-  const r=stage.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
-  const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
-  if(canvas.width===w&&canvas.height===h)return;
-  canvas.width=w;canvas.height=h;ink.width=w;ink.height=h;
-  redrawInk();paint();
-}
-new ResizeObserver(resize).observe(stage);
+var bundles = [
+  {icon:"🌱", name:"স্টার্টার প্যাক", items:["হ্যাশট্যাগ / SEO — ৪৯৳","ক্যাপশন / বায়ো লেখা — ৪৯৳","লোগো / কভার ডিজাইন — ৯৯৳"], old:197, price:149},
+  {icon:"🚀", name:"গ্রোথ প্যাক", items:["লোগো / কভার ডিজাইন — ৯৯৳","রিল / পোস্ট তৈরি — ১৪৯৳","AI অ্যাড ভিডিও — ২৪৯৳"], old:497, price:399},
+  {icon:"👑", name:"বিজনেস প্যাক", items:["Blogger ওয়েবসাইট সেটআপ — ২৯৯৳","লোগো / কভার ডিজাইন — ৯৯৳","মাসিক সোশ্যাল প্যাকেজ — ১,৪৯৯৳"], old:1897, price:1699}
+];
 
-/* ---------- drawing model ---------- */
-function strokeStyle(s,seg){
-  if(s.mode==='rainbow')return 'hsl('+seg.hue+',95%,62%)';
-  return s.color;
-}
-function drawSeg(c,s,a,b){
-  c.save();
-  c.lineCap='round';c.lineJoin='round';c.lineWidth=s.size;
-  if(s.erase){c.globalCompositeOperation='destination-out';c.strokeStyle='rgba(0,0,0,1)';}
-  else{
-    c.strokeStyle=strokeStyle(s,b);
-    if(s.mode==='neon'){c.shadowColor=strokeStyle(s,b);c.shadowBlur=s.size*2.2;}
-  }
-  c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();
-  c.restore();
-}
-function redrawInk(){
-  ictx.clearRect(0,0,ink.width,ink.height);
-  for(const s of strokes){
-    if(s.points.length===1)drawSeg(ictx,s,s.points[0],{x:s.points[0].x+.01,y:s.points[0].y+.01,hue:s.points[0].hue});
-    for(let i=1;i<s.points.length;i++)drawSeg(ictx,s,s.points[i-1],s.points[i]);
-  }
-}
-function paint(){
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  if(bg==='white'){ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);}
-  else if(bg==='black'){ctx.fillStyle='#05070d';ctx.fillRect(0,0,canvas.width,canvas.height);}
-  ctx.drawImage(ink,0,0);
-  if(smooth&&camOn){
-    const r=(pinching?brush*.9:brush*.6)+6;
-    ctx.save();
-    ctx.beginPath();ctx.arc(smooth.x,smooth.y,r,0,Math.PI*2);
-    ctx.strokeStyle=pinching?'#22d3ee':'rgba(255,255,255,.85)';ctx.lineWidth=2.5;
-    ctx.shadowColor=pinching?'#22d3ee':'#ffffff';ctx.shadowBlur=pinching?18:8;ctx.stroke();
-    ctx.beginPath();ctx.arc(smooth.x,smooth.y,3,0,Math.PI*2);
-    ctx.fillStyle=eraser?'#fb7185':(mode==='rainbow'?'hsl('+hue+',95%,62%)':color);ctx.fill();
-    ctx.restore();
-  }
-}
-function beginStroke(p){
-  hue=(hue+4)%360;
-  current={color,size:brush*(canvas.width/stage.getBoundingClientRect().width),mode,erase:eraser,
-    points:[{x:p.x,y:p.y,hue}]};
-  strokes.push(current);
-  drawSeg(ictx,current,current.points[0],{x:p.x+.01,y:p.y+.01,hue});
-  paint();
-}
-function extendStroke(p){
-  if(!current)return;
-  hue=(hue+4)%360;
-  const pt={x:p.x,y:p.y,hue},prev=current.points[current.points.length-1];
-  if(Math.hypot(pt.x-prev.x,pt.y-prev.y)<1.5)return;
-  current.points.push(pt);drawSeg(ictx,current,prev,pt);paint();
-}
-function endStroke(){current=null;}
+var faqs = [
+  {q:"পেমেন্ট কীভাবে করবো?", a:"bKash (01567471920) বা Nagad (01330166146) নম্বরে Send Money করে অর্ধেক পেমেন্ট পাঠান। তারপর TrxID টা অর্ডার ফর্মে বা Telegram-এ জানান। বাকি অর্ধেক ডেলিভারির পর দিলেই হবে। আমরা কখনো PIN বা OTP চাই না।"},
+  {q:"ডেলিভারি পেতে কত সময় লাগবে?", a:"সাধারণত ছোট কাজ (হ্যাশট্যাগ, ক্যাপশন, লোগো) ১ দিনের মধ্যে, রিল ও AI অ্যাড ভিডিওতে ১–২ দিন, ওয়েবসাইট সেটআপে ২–৩ দিন সময় লাগতে পারে। কাজের চাপ অনুযায়ী অর্ডারের সময় জানিয়ে দেওয়া হবে।"},
+  {q:"ডিজাইন পছন্দ না হলে কী হবে?", a:"ছোটখাটো বদল (রঙ, লেখা, সাইজ) জানালে ঠিক করে দেওয়া হবে। অর্ডারের সময় কী চান পরিষ্কার করে বললে প্রথমবারেই পছন্দমতো হওয়ার সম্ভাবনা বেশি।"},
+  {q:"অর্ডার করার পর কীভাবে যোগাযোগ থাকবে?", a:"Telegram-এ (@museaihelper_bot) সরাসরি কথা হবে। কাজের অগ্রগতি ও ডেলিভারি সেখানেই জানানো হবে। ইমেইলেও যোগাযোগ করতে পারেন: qarisaidiahmed2@gmail.com"},
+  {q:"আমার অ্যাকাউন্টের পাসওয়ার্ড লাগবে কি?", a:"না। আমরা কখনো আপনার পাসওয়ার্ড চাই না। ওয়েবসাইট সেটআপের ক্ষেত্রে অ্যাডমিন ইনভাইটেশন বা আপনি নিজে লগইন করে দেওয়ার মাধ্যমেই কাজ করা হয়।"}
+];
 
-/* ---------- pointer fallback ---------- */
-function pointerPos(e){
-  const r=canvas.getBoundingClientRect();
-  return{x:(e.clientX-r.left)/r.width*canvas.width,y:(e.clientY-r.top)/r.height*canvas.height};
-}
-let pointerDown=false;
-canvas.addEventListener('pointerdown',e=>{pointerDown=true;canvas.setPointerCapture(e.pointerId);
-  beginStroke(pointerPos(e));});
-canvas.addEventListener('pointermove',e=>{if(pointerDown)extendStroke(pointerPos(e));});
-['pointerup','pointercancel'].forEach(ev=>canvas.addEventListener(ev,()=>{pointerDown=false;endStroke();}));
+/* ticker */
+(function(){
+  var items = ["🇧🇩 SM DIGITAL","মাত্র ৪৯৳ থেকে সার্ভিস শুরু","অর্ধেক পেমেন্টে কাজ শুরু","লোগো মাত্র ৯৯৳","রিল মাত্র ১৪৯৳","AI অ্যাড ভিডিও ২৪৯৳","প্যাকেজে বাড়তি সাশ্রয়","Telegram-এ সরাসরি অর্ডার করুন"];
+  var html = items.concat(items).map(function(t){ return "<span style='padding:0 18px'>✦ " + t + "</span>"; }).join("");
+  document.getElementById("ticker").innerHTML = html;
+})();
 
-/* ---------- hand tracking ---------- */
-async function startCamera(){
-  if(camOn){stopCamera();return;}
-  const btn=$('camBtn');btn.disabled=true;btn.textContent='⏳ ক্যামেরা খুলছি…';
-  try{
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}},audio:false});
-  }catch(err){
-    btn.disabled=false;btn.textContent='📷 ক্যামেরা চালু করো';
-    setStatus('ক্যামেরার অনুমতি পাইনি — আঙুল/মাউস দিয়ে আঁকো','off');
-    toast('ক্যামেরার অনুমতি দাও, নাহলে আঙুল দিয়েই আঁকা যাবে 🙂');
+/* services render + filter */
+var cats = ["সব"].concat(services.map(function(s){return s.cat;}).filter(function(c,i,a){return a.indexOf(c)===i;}));
+var activeCat = "সব";
+var chipsEl = document.getElementById("chips");
+cats.forEach(function(c){
+  var b = document.createElement("button");
+  b.className = "chip" + (c === activeCat ? " on" : "");
+  b.textContent = c;
+  b.onclick = function(){
+    activeCat = c;
+    chipsEl.querySelectorAll(".chip").forEach(function(x){ x.classList.toggle("on", x.textContent === c); });
+    renderServices();
+  };
+  chipsEl.appendChild(b);
+});
+
+function renderServices(){
+  var q = document.getElementById("search").value.trim().toLowerCase();
+  var grid = document.getElementById("serviceGrid");
+  var list = services.filter(function(s){
+    return (activeCat === "সব" || s.cat === activeCat) &&
+           (!q || (s.name + " " + s.desc + " " + s.cat).toLowerCase().indexOf(q) !== -1);
+  });
+  if (!list.length){
+    grid.innerHTML = "<div class='empty'>😔 এই নামে কোনো সার্ভিস পাওয়া যায়নি। অন্য শব্দে খুঁজুন বা Telegram-এ জিজ্ঞেস করুন।</div>";
     return;
   }
-  video.srcObject=stream;
-  await video.play().catch(()=>{});
-  camOn=true;
-  $('placeholder').classList.add('hidden');
-  btn.disabled=false;btn.textContent='⏹️ ক্যামেরা বন্ধ করো';
-  setStatus('হাত খুঁজছি… ক্যামেরার সামনে হাত তোলো','');
-  if(typeof Hands==='undefined'){
-    setStatus('হাত-চেনার লাইব্রেরি লোড হয়নি — আঙুল/মাউস দিয়ে আঁকো','off');
-    toast('নেট ধীর — আঙুল দিয়েই আঁকা যাবে');
-    return;
-  }
-  if(!hands){
-    hands=new Hands({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/hands/'+f});
-    hands.setOptions({maxNumHands:1,modelComplexity:1,minDetectionConfidence:.6,minTrackingConfidence:.6});
-    hands.onResults(onHand);
-  }
-  loop();
+  grid.innerHTML = list.map(function(s){
+    return "<article class='card reveal in'>" +
+      "<div class='ic'>" + s.icon + "</div>" +
+      "<span class='badge'>" + s.cat + "</span>" +
+      "<h3>" + s.name + "</h3>" +
+      "<p class='desc'>" + s.desc + "</p>" +
+      "<div class='price-row'><span class='price'>" + BN(s.price.toLocaleString("en-IN")) + "৳</span>" +
+      (s.unit ? "<small>" + s.unit + "</small>" : "") + "</div>" +
+      "<a class='btn btn-red btn-sm' href='" + ORDER_FORM + "' target='_blank' rel='noopener'>🛒 অর্ডার করুন</a>" +
+      "</article>";
+  }).join("");
 }
-async function loop(){
-  if(!camOn)return;
-  if(!sending&&video.readyState>=2){
-    sending=true;
-    try{await hands.send({image:video});}catch(e){}
-    sending=false;
-  }
-  rafId=requestAnimationFrame(loop);
-}
-function stopCamera(){
-  camOn=false;handSeen=false;pinching=false;smooth=null;endStroke();
-  if(rafId)cancelAnimationFrame(rafId);
-  if(stream)stream.getTracks().forEach(t=>t.stop());
-  stream=null;video.srcObject=null;
-  $('placeholder').classList.remove('hidden');
-  $('camBtn').textContent='📷 ক্যামেরা চালু করো';
-  setStatus('ক্যামেরা বন্ধ — আঙুল/মাউস দিয়েও আঁকা যাবে','off');
-  paint();
-}
-function onHand(res){
-  const lm=res.multiHandLandmarks&&res.multiHandLandmarks[0];
-  if(!lm){
-    if(handSeen){handSeen=false;pinching=false;endStroke();}
-    smooth=null;
-    if(camOn)setStatus('হাত খুঁজছি… ক্যামেরার সামনে হাত তোলো','');
-    paint();return;
-  }
-  handSeen=true;
-  const thumb=lm[4],index=lm[8],wrist=lm[0],mid=lm[9];
-  const scale=Math.hypot(mid.x-wrist.x,mid.y-wrist.y)||.2;
-  const pinchDist=Math.hypot(thumb.x-index.x,thumb.y-index.y)/scale;
-  let nx=(thumb.x+index.x)/2,ny=(thumb.y+index.y)/2;
-  if(mirror)nx=1-nx;
-  const target={x:nx*canvas.width,y:ny*canvas.height};
-  if(!smooth)smooth={...target};
-  smooth.x+=(target.x-smooth.x)*.45;
-  smooth.y+=(target.y-smooth.y)*.45;
-  const wasPinching=pinching;
-  if(!pinching&&pinchDist<.38)pinching=true;
-  else if(pinching&&pinchDist>.52)pinching=false;
-  if(pinching&&!wasPinching){beginStroke(smooth);setStatus('✏️ আঁকছো! চিমটি ছাড়লেই থামবে','draw');}
-  else if(pinching){extendStroke(smooth);}
-  else if(wasPinching){endStroke();setStatus('হাত পেয়েছি — চিমটি দিলেই আঁকা শুরু','on');}
-  else setStatus('হাত পেয়েছি — চিমটি দিলেই আঁকা শুরু','on');
-  paint();
-}
-$('camBtn').addEventListener('click',startCamera);
+document.getElementById("search").addEventListener("input", renderServices);
+renderServices();
 
-/* ---------- toolbar ---------- */
-const sw=$('swatches');
-COLORS.forEach(c=>{
-  const b=document.createElement('button');
-  b.className='swatch'+(c===color?' sel':'');b.style.background=c;b.title=c;
-  b.addEventListener('click',()=>{color=c;eraser=false;$('eraserBtn').classList.remove('sel');
-    document.querySelectorAll('.swatch').forEach(s=>s.classList.toggle('sel',s===b));updateBrushDot();});
-  sw.appendChild(b);
-});
-$('customColor').addEventListener('input',e=>{color=e.target.value;eraser=false;
-  $('eraserBtn').classList.remove('sel');
-  document.querySelectorAll('.swatch').forEach(s=>s.classList.remove('sel'));updateBrushDot();});
-function updateBrushDot(){
-  const d=$('brushDot'),s=Math.max(4,Math.min(30,brush));
-  d.style.width=s+'px';d.style.height=s+'px';
-  d.style.background=eraser?'#fb7185':(mode==='rainbow'?'linear-gradient(135deg,#f00,#ff0,#0f0,#00f)':color);
-}
-$('brushSize').addEventListener('input',e=>{brush=+e.target.value;updateBrushDot();});
-$('eraserBtn').addEventListener('click',()=>{eraser=!eraser;
-  $('eraserBtn').classList.toggle('sel',eraser);updateBrushDot();
-  toast(eraser?'🧽 ইরেজার চালু':'🖌️ ব্রাশ চালু');});
-document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
-  mode=b.dataset.mode;
-  document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('sel',x===b));
-  updateBrushDot();
-}));
-document.querySelectorAll('[data-bg]').forEach(b=>b.addEventListener('click',()=>{
-  bg=b.dataset.bg;
-  document.querySelectorAll('[data-bg]').forEach(x=>x.classList.toggle('sel',x===b));
-  video.style.visibility=(bg==='camera')?'visible':'hidden';
-  $('checker').style.display=(bg==='transparent')?'block':'none';
-  paint();
-}));
-$('undoBtn').addEventListener('click',()=>{
-  if(!strokes.length){toast('মোছার মতো কিছু নেই');return;}
-  strokes.pop();redrawInk();paint();toast('↩️ শেষ আঁকাটা মুছে গেছে');
-});
-$('clearBtn').addEventListener('click',()=>{
-  if(!strokes.length){toast('ক্যানভাস আগেই খালি');return;}
-  strokes=[];redrawInk();paint();toast('🗑️ সব মুছে গেছে — নতুন করে আঁকো!');
+/* bundles */
+document.getElementById("bundleGrid").innerHTML = bundles.map(function(b){
+  var save = b.old - b.price;
+  return "<article class='card bundle reveal'>" +
+    "<span class='save'>সাশ্রয় " + BN(save) + "৳</span>" +
+    "<div class='ic'>" + b.icon + "</div>" +
+    "<h3>" + b.name + "</h3>" +
+    "<ul>" + b.items.map(function(i){ return "<li>" + i + "</li>"; }).join("") + "</ul>" +
+    "<div class='price-row'><span class='old'>" + BN(b.old.toLocaleString("en-IN")) + "৳</span>" +
+    "<span class='price'>" + BN(b.price.toLocaleString("en-IN")) + "৳</span></div>" +
+    "<a class='btn btn-green btn-sm' href='" + ORDER_FORM + "' target='_blank' rel='noopener'>🎁 প্যাকেজটি অর্ডার করুন</a>" +
+    "</article>";
+}).join("");
+
+/* faq */
+document.getElementById("faqList").innerHTML = faqs.map(function(f){
+  return "<div class='faq-item reveal'><button class='faq-q'>" + f.q + "<span class='arr'>▾</span></button>" +
+         "<div class='faq-a'><p>" + f.a + "</p></div></div>";
+}).join("");
+document.querySelectorAll(".faq-item").forEach(function(item){
+  var q = item.querySelector(".faq-q"), a = item.querySelector(".faq-a");
+  q.onclick = function(){
+    var open = item.classList.contains("open");
+    document.querySelectorAll(".faq-item.open").forEach(function(x){
+      x.classList.remove("open"); x.querySelector(".faq-a").style.maxHeight = "0px";
+    });
+    if (!open){ item.classList.add("open"); a.style.maxHeight = a.scrollHeight + "px"; }
+  };
 });
 
-/* ---------- download ---------- */
-$('downloadBtn').addEventListener('click',()=>{
-  let choice=$('saveBg').value;
-  if(choice==='auto')choice=bg;
-  if(choice==='camera'&&!camOn){choice='white';toast('ক্যামেরা বন্ধ, তাই সাদা পটভূমিতে সেভ হচ্ছে');}
-  const out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height;
-  const o=out.getContext('2d');
-  if(choice==='white'){o.fillStyle='#ffffff';o.fillRect(0,0,out.width,out.height);}
-  else if(choice==='black'){o.fillStyle='#05070d';o.fillRect(0,0,out.width,out.height);}
-  else if(choice==='camera'&&video.videoWidth){
-    o.save();
-    if(mirror){o.translate(out.width,0);o.scale(-1,1);}
-    const vr=video.videoWidth/video.videoHeight,cr=out.width/out.height;
-    let dw,dh,dx,dy;
-    if(vr>cr){dh=out.height;dw=dh*vr;dx=(out.width-dw)/2;dy=0;}
-    else{dw=out.width;dh=dw/vr;dx=0;dy=(out.height-dh)/2;}
-    o.drawImage(video,dx,dy,dw,dh);
-    o.restore();
-  }
-  o.drawImage(ink,0,0);
-  const a=document.createElement('a');
-  a.download='hater-isharay-aka-'+Date.now()+'.png';
-  a.href=out.toDataURL('image/png');
-  a.click();
-  toast('⬇️ ছবি ডাউনলোড হচ্ছে!');
+/* copy payment number */
+var toast = document.getElementById("toast"), toastTimer;
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2600);
+}
+document.querySelectorAll(".copy-btn").forEach(function(btn){
+  btn.onclick = function(){
+    var num = btn.getAttribute("data-copy");
+    function done(){ showToast("✅ নম্বর কপি হয়েছে: " + num); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(num).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = num; document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ showToast("নম্বরটি লিখে নিন: " + num); }
+      document.body.removeChild(ta);
+    }
+  };
 });
 
-/* ---------- settings ---------- */
-$('themeBtn').addEventListener('click',()=>{
-  const light=document.body.classList.toggle('light');
-  $('themeBtn').textContent=light?'☀️':'🌙';
-  try{localStorage.setItem('handdraw-theme',light?'light':'dark');}catch(e){}
-});
-$('mirrorBtn').addEventListener('click',()=>{
-  mirror=!mirror;
-  video.classList.toggle('mirror',mirror);
-  toast(mirror?'🪞 মিরর চালু':'🪞 মিরর বন্ধ');
-});
-try{if(localStorage.getItem('handdraw-theme')==='light'){
-  document.body.classList.add('light');$('themeBtn').textContent='☀️';}}catch(e){}
+/* theme toggle */
+var themeBtn = document.getElementById("themeBtn");
+try {
+  if (localStorage.getItem("sm-theme") === "light"){ document.body.classList.add("light"); themeBtn.textContent = "☀️"; }
+} catch(e){}
+themeBtn.onclick = function(){
+  var light = document.body.classList.toggle("light");
+  themeBtn.textContent = light ? "☀️" : "🌙";
+  try { localStorage.setItem("sm-theme", light ? "light" : "dark"); } catch(e){}
+};
 
-updateBrushDot();
-resize();
+/* reveal on scroll */
+if ("IntersectionObserver" in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, {threshold: .12});
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+} else {
+  document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+}
 </script>
 </body>
 </html>

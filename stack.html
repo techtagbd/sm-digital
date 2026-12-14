@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ফ্রি টেক স্ট্যাক — $0-তে প্রজেক্ট লঞ্চ করো</title>
+<meta name="description" content="ডোমেইন, হোস্টিং, ডাটাবেস, লগইন, ইমেইলসহ ১১টি ফ্রি সার্ভিস দিয়ে শূন্য খরচে নিজের প্রজেক্ট লঞ্চ করার বাংলা গাইড ও চেকলিস্ট।">
+<style>
+:root{
+  --bg:#070b16;--bg2:#0b1224;--card:#101a33;--card2:#0d162c;--text:#eef2ff;--muted:#9fb0d8;
+  --line:#22335f;--accent:#22c55e;--accent2:#38bdf8;--gold:#fbbf24;--red:#f87171;
+  --shadow:0 18px 45px rgba(0,0,0,.45);--radius:18px;
+}
+html[data-theme="light"]{
+  --bg:#f3f6ff;--bg2:#e8eeff;--card:#ffffff;--card2:#f7f9ff;--text:#12203f;--muted:#52648c;
+  --line:#d5def5;--shadow:0 16px 38px rgba(50,80,160,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;transition:background .3s,color .3s}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 70px;position:relative;z-index:1}
+/* অরোরা ব্যাকগ্রাউন্ড */
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aurora span{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:drift 16s ease-in-out infinite alternate}
+.aurora span:nth-child(1){width:420px;height:420px;background:#14532d;top:-140px;left:-120px}
+.aurora span:nth-child(2){width:380px;height:380px;background:#0c4a6e;top:10%;right:-140px;animation-delay:-5s}
+.aurora span:nth-child(3){width:320px;height:320px;background:#3b0764;bottom:-120px;left:30%;animation-delay:-10s}
+html[data-theme="light"] .aurora span{opacity:.28}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,40px) scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.aurora span{animation:none}*{transition:none!important}}
+/* হেডার */
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.head-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.logo{font-weight:800;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.logo .dot{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04150a;font-weight:900;box-shadow:0 6px 18px rgba(34,197,94,.45)}
+.head-in nav{margin-left:auto;display:flex;gap:14px;font-size:.92rem}
+.head-in nav a{color:var(--muted);text-decoration:none;font-weight:600}
+.head-in nav a:hover{color:var(--text)}
+@media(max-width:640px){.head-in nav{display:none}}
+.icon-btn{margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-size:.9rem;font-weight:700}
+.head-in nav + .icon-btn{margin-left:0}
+.icon-btn:hover{border-color:var(--accent)}
+/* হিরো */
+.hero{text-align:center;padding:52px 6px 30px;animation:rise .7s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.badge-zero{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(34,197,94,.2),rgba(56,189,248,.2));border:1px solid var(--accent);color:var(--accent);font-weight:800;border-radius:999px;padding:6px 16px;font-size:.95rem}
+.hero h1{font-size:clamp(1.9rem,6vw,3.2rem);line-height:1.25;margin:18px 0 10px;font-weight:900}
+.hero h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:640px;margin:0 auto;font-size:1.02rem}
+.hero-stats{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 22px;min-width:140px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:1.7rem;line-height:1.2}
+.stat span{color:var(--muted);font-size:.88rem;font-weight:600}
+.stat .green{color:var(--accent)} .stat .blue{color:var(--accent2)} .stat .gold{color:var(--gold)}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.btn{border:none;cursor:pointer;font:inherit;font-weight:800;border-radius:999px;padding:11px 22px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#16a34a);color:#04150a;box-shadow:0 10px 26px rgba(34,197,94,.4)}
+.btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--line)}
+/* সেকশন */
+section{margin-top:46px;animation:rise .7s ease both}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head h2{font-size:clamp(1.35rem,4vw,1.8rem);font-weight:900}
+.sec-head .tag{color:var(--accent);font-weight:800;font-size:.9rem}
+.sec-sub{color:var(--muted);margin-bottom:18px;max-width:700px}
+/* প্রগ্রেস */
+.progress-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.progress-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.progress-top b{font-size:1.15rem}
+.progress-top .pct{font-size:1.9rem;font-weight:900;color:var(--accent)}
+.bar{height:16px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;margin:12px 0 8px}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .6s cubic-bezier(.22,1,.36,1)}
+.progress-msg{color:var(--muted);font-size:.95rem}
+.reset-btn{margin-top:10px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:.88rem;font-weight:700}
+.reset-btn:hover{color:var(--red);border-color:var(--red)}
+/* সার্চ ও ফিল্টার */
+.tools{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+.search{width:100%;padding:13px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:1rem;outline:none}
+.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(34,197,94,.25)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:7px 15px;cursor:pointer;font:inherit;font-size:.9rem;font-weight:700;transition:all .15s}
+.chip:hover{color:var(--text);border-color:var(--accent2)}
+.chip.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04150a;border-color:transparent}
+/* কার্ড */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);transition:transform .2s,border-color .2s;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:.85}
+.card:hover{transform:translateY(-4px);border-color:var(--accent2)}
+.card.done{border-color:var(--accent)}
+.card.done::before{background:var(--accent)}
+.card-top{display:flex;align-items:center;gap:12px}
+.avatar{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:1.25rem;color:#fff;flex:none;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.card h3{font-size:1.18rem;line-height:1.3}
+.cat-badge{display:inline-block;font-size:.78rem;font-weight:800;color:var(--accent2);border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:2px 10px}
+.card p{color:var(--muted);font-size:.96rem;flex:1}
+.card .free-line{font-size:.88rem;color:var(--accent);font-weight:700}
+.card-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.visit{flex:1;text-align:center;background:linear-gradient(135deg,var(--accent2),#0284c7);color:#fff;font-weight:800;text-decoration:none;border-radius:12px;padding:10px 12px;transition:transform .15s}
+.visit:hover{transform:translateY(-2px)}
+.done-label{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;font-size:.94rem;border:1px solid var(--line);border-radius:12px;padding:9px 13px;background:var(--bg2);user-select:none}
+.done-label input{width:19px;height:19px;accent-color:var(--accent);cursor:pointer}
+.card.done .done-label{border-color:var(--accent);color:var(--accent)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:44px 10px;border:1px dashed var(--line);border-radius:var(--radius)}
+/* ধাপ */
+.steps{list-style:none;counter-reset:step;display:grid;gap:12px}
+.steps li{counter-increment:step;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px 16px 70px;position:relative;box-shadow:var(--shadow)}
+.steps li::before{content:counter(step,"০");position:absolute;left:16px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#04150a;background:linear-gradient(135deg,var(--gold),var(--accent))}
+.steps b{display:block;font-size:1.02rem}
+.steps span{color:var(--muted);font-size:.94rem}
+/* তুলনা টেবিল */
+.table-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:.96rem}
+th{background:var(--bg2);font-weight:800}
+td.paid{color:var(--red);font-weight:700;white-space:nowrap}
+td.free{color:var(--accent);font-weight:800;white-space:nowrap}
+tr.total td{font-weight:900;font-size:1.05rem;border-bottom:none;background:var(--bg2)}
+.note{color:var(--muted);font-size:.9rem;margin-top:10px}
+/* সৎ নোট */
+.honest{background:linear-gradient(135deg,rgba(251,191,36,.12),rgba(248,113,113,.08));border:1px solid var(--gold);border-radius:var(--radius);padding:20px}
+.honest h3{margin-bottom:6px}
+.honest p{color:var(--muted)}
+.honest ul{margin:10px 0 0 20px;color:var(--muted)}
+.honest li{margin:4px 0}
+/* FAQ */
+.faq{display:grid;gap:10px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px;box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;font-weight:800;padding:13px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--accent);font-weight:900}
+.faq details[open] summary::after{content:"－"}
+.faq details p{color:var(--muted);padding:0 0 15px}
+footer{text-align:center;color:var(--muted);margin-top:56px;font-size:.92rem}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--accent);color:#04150a;font-weight:800;border-radius:999px;padding:11px 22px;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.22,1,.36,1);z-index:50;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<header>
+  <div class="head-in">
+    <div class="logo"><span class="dot">০</span> ফ্রি টেক স্ট্যাক</div>
+    <nav>
+      <a href="#services">সার্ভিস</a>
+      <a href="#guide">গাইড</a>
+      <a href="#compare">খরচ তুলনা</a>
+      <a href="#faq">জিজ্ঞাসা</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="থিম বদলাও">🌙 ডার্ক</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- হিরো -->
+  <div class="hero">
+    <span class="badge-zero">💸 মোট খরচ: ০৳ &nbsp;•&nbsp; $0 স্ট্যাক</span>
+    <h1><span class="grad">$0-তে</span> তোমার প্রজেক্ট<br>লঞ্চ করো 🚀</h1>
+    <p>ডোমেইন থেকে হোস্টিং, ডাটাবেস থেকে লগইন — একটা ওয়েবসাইট বা অ্যাপ চালু করতে যা যা লাগে, তার প্রায় সবই এখন ফ্রি প্ল্যানে পাওয়া যায়। নিচের ১১টি সার্ভিস সাজিয়ে দিলাম, একটা একটা করে সেটআপ করে টিক দাও।</p>
+    <div class="hero-stats">
+      <div class="stat"><b class="blue" id="statTotal">১১টি</b><span>ফ্রি সার্ভিস</span></div>
+      <div class="stat"><b class="green">০৳</b><span>মাসিক খরচ</span></div>
+      <div class="stat"><b class="gold" id="statDone">০টি</b><span>তোমার সেটআপ হয়েছে</span></div>
+    </div>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="#services">সার্ভিসগুলো দেখো ↓</a>
+      <button class="btn btn-ghost" id="copyBtn" type="button">📋 পুরো লিস্ট কপি করো</button>
+      <button class="btn btn-ghost" id="shareBtn" type="button">🔗 শেয়ার করো</button>
+    </div>
+  </div>
+
+  <!-- প্রগ্রেস -->
+  <section aria-label="লঞ্চ চেকলিস্ট">
+    <div class="progress-card">
+      <div class="progress-top">
+        <b>🎯 তোমার লঞ্চ চেকলিস্ট</b>
+        <span class="pct" id="pctText">০%</span>
+      </div>
+      <div class="bar" role="progressbar" aria-label="সেটআপ অগ্রগতি" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barWrap"><i id="barFill"></i></div>
+      <p class="progress-msg" id="progressMsg">শুরু করো — প্রথম সার্ভিসটা সেটআপ করে কার্ডে “হয়ে গেছে” টিক দাও। অগ্রগতি এই ডিভাইসেই সেভ থাকবে।</p>
+      <button class="reset-btn" id="resetBtn" type="button">↺ চেকলিস্ট রিসেট করো</button>
+    </div>
+  </section>
+
+  <!-- সার্ভিস -->
+  <section id="services">
+    <div class="sec-head"><span class="tag">স্ট্যাক</span><h2>১১টি ফ্রি সার্ভিস</h2></div>
+    <p class="sec-sub">প্রতিটি কার্ডে কাজের বর্ণনা, অফিসিয়াল সাইটের লিংক আর “হয়ে গেছে” টিক দেওয়ার জায়গা আছে। সার্চ বা ক্যাটাগরি দিয়ে ছেঁকে নাও।</p>
+    <div class="tools">
+      <input class="search" id="searchInput" type="search" placeholder="🔍 সার্ভিস খোঁজো — যেমন: ডাটাবেস, ইমেইল, Vercel…" aria-label="সার্ভিস খোঁজো">
+      <div class="filters" id="filters" role="group" aria-label="ক্যাটাগরি ফিল্টার"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- গাইড -->
+  <section id="guide">
+    <div class="sec-head"><span class="tag">গাইড</span><h2>কোনটার পর কোনটা সেটআপ করবে?</h2></div>
+    <p class="sec-sub">এই ক্রমে এগোলে একটার সাথে আরেকটা জোড়া লাগাতে সুবিধা হবে। সব একদিনে করতে হবে না — প্রজেক্টের দরকার অনুযায়ী বেছে নাও।</p>
+    <ol class="steps" id="steps"></ol>
+  </section>
+
+  <!-- খরচ তুলনা -->
+  <section id="compare">
+    <div class="sec-head"><span class="tag">হিসাব</span><h2>পেইড স্ট্যাক বনাম এই ফ্রি স্ট্যাক</h2></div>
+    <p class="sec-sub">আলাদা আলাদা পেইড সার্ভিস কিনলে মাসে মোটামুটি কত পড়ত, আর এই স্ট্যাকে কত পড়ছে — আনুমানিক হিসাব।</p>
+    <div class="table-card">
+      <table>
+        <thead><tr><th>যা লাগবে</th><th>পেইড হলে (আনুমানিক/মাস)</th><th>এই স্ট্যাকে</th></tr></thead>
+        <tbody id="compareBody"></tbody>
+      </table>
+    </div>
+    <p class="note">⚠️ উপরের পেইড দামগুলো আনুমানিক — সার্ভিস ও প্ল্যানভেদে কম-বেশি হয়। ফ্রি প্ল্যানের সীমার ভিতরে থাকলে এই স্ট্যাকের খরচ সত্যিই ০৳।</p>
+  </section>
+
+  <!-- সৎ নোট -->
+  <section>
+    <div class="honest">
+      <h3>🤝 সৎ কথা — ফ্রি মানেই সীমাহীন নয়</h3>
+      <p>প্রতিটি ফ্রি প্ল্যানেরই ব্যবহারের সীমা থাকে। ছোট প্রজেক্ট, শেখা আর শুরু করার জন্য এগুলো যথেষ্ট, কিন্তু প্রজেক্ট বড় হলে কোনো কোনোটায় পেইড প্ল্যান লাগতে পারে।</p>
+      <ul>
+        <li>ফ্রি প্ল্যানে সাধারণত ব্যান্ডউইথ, ডাটাবেসের জায়গা, ইমেইল পাঠানোর সংখ্যা বা ব্যবহারকারীর সংখ্যায় সীমা থাকে।</li>
+        <li>কিছু সার্ভিসে ফ্রি প্ল্যানে প্রজেক্ট কিছুদিন ব্যবহার না করলে ঘুমিয়ে (pause) যেতে পারে।</li>
+        <li>ফ্রি ডোমেইনের এক্সটেনশন (.com-এর বদলে অন্যরকম) সবার কাছে পেশাদার নাও লাগতে পারে — পরে চাইলে নিজের ডোমেইন কিনে জুড়ে দেওয়া যায়।</li>
+        <li>শর্ত ও সীমা বদলাতে পারে, তাই সাইন আপের আগে প্রতিটি সাইটের ফ্রি প্ল্যানের বিবরণ নিজে দেখে নাও।</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="sec-head"><span class="tag">জিজ্ঞাসা</span><h2>সাধারণ প্রশ্ন</h2></div>
+    <div class="faq">
+      <details>
+        <summary>সত্যিই কি পুরোটা ফ্রি? কার্ড লাগবে না তো?</summary>
+        <p>এই ১১টি সার্ভিসেরই ফ্রি প্ল্যান আছে এবং সাধারণত শুরু করতে ক্রেডিট কার্ড লাগে না। তবে প্রতিটির ফ্রি সীমা আলাদা — সীমা পার হলে হয় সার্ভিস থেমে যাবে, নয়তো পেইড প্ল্যানে যেতে বলবে। তাই “আনলিমিটেড ফ্রি” ভেবে বসে থেকো না, সীমাগুলো জেনে ব্যবহার করো।</p>
+      </details>
+      <details>
+        <summary>আমার প্রজেক্টের জন্য সবগুলোই কি লাগবে?</summary>
+        <p>না। সাধারণ ওয়েবসাইটের জন্য GitHub + Vercel + ডোমেইনই যথেষ্ট হতে পারে। লগইন লাগলে Clerk, ডাটা রাখতে Supabase, ছবি/ফাইল রাখতে R2, ইমেইল পাঠাতে Resend — দরকার অনুযায়ী যোগ করো। PostHog, Sentry আর UptimeRobot হলো নজরদারির জন্য, পরে যোগ করলেও চলে।</p>
+      </details>
+      <details>
+        <summary>কোনটা দিয়ে শুরু করব?</summary>
+        <p>উপরের ধাপে ধাপে গাইডটা অনুসরণ করো: প্রথমে GitHub-এ কোড রাখো, তারপর Vercel-এ সাইট লাইভ করো, এরপর ডোমেইন আর Cloudflare জুড়ে দাও। বাকিগুলো প্রজেক্ট বাড়ার সাথে সাথে যোগ করো।</p>
+      </details>
+      <details>
+        <summary>প্রজেক্ট বড় হয়ে গেলে কী হবে?</summary>
+        <p>তখন যে সার্ভিসটার সীমা আগে শেষ হবে, শুধু সেটার পেইড প্ল্যান নিলেই চলবে — পুরো স্ট্যাক একসাথে কিনতে হবে না। ভালো দিক হলো, ততদিনে প্রজেক্ট থেকে আয় শুরু হওয়ার সম্ভাবনা থাকে, ফলে খরচটা যুক্তিসংগত হয়।</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <p>ফ্রি টেক স্ট্যাক — $0-তে শুরু করো, বড় হলে তখন ভাবো। 🌱<br>সব লিংক অফিসিয়াল সাইটের; ফ্রি প্ল্যানের শর্ত সাইন আপের আগে নিজে যাচাই করে নাও।</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ---------- ডাটা ---------- */
+var SERVICES = [
+  {id:"digitalplat", name:"DigitalPlat", cat:"ডোমেইন", color:"#0ea5e9", icon:"🌐",
+   desc:"নিজের প্রজেক্টের জন্য ফ্রি ডোমেইন নাম নেওয়ার জায়গা। টাকা দিয়ে .com কেনার আগে এখান থেকে ফ্রি ঠিকানা নিয়ে শুরু করা যায়।",
+   free:"ফ্রি ডোমেইন রেজিস্ট্রেশন", url:"https://digitalplat.org"},
+  {id:"vercel", name:"Vercel", cat:"হোস্টিং", color:"#111827", icon:"▲",
+   desc:"ওয়েবসাইট ও ওয়েব অ্যাপ হোস্ট করার জনপ্রিয় প্ল্যাটফর্ম। GitHub-এর সাথে জুড়ে দিলে কোড পুশ করলেই সাইট নিজে নিজে আপডেট হয়ে যায়।",
+   free:"ফ্রি হোস্টিং প্ল্যান", url:"https://vercel.com"},
+  {id:"clerk", name:"Clerk", cat:"লগইন", color:"#6c47ff", icon:"🔐",
+   desc:"সাইন আপ, লগইন আর ব্যবহারকারীর অ্যাকাউন্ট সামলানোর তৈরি সিস্টেম। নিজে পাসওয়ার্ডের ঝামেলা না নিয়ে কয়েক লাইনে লগইন বসানো যায়।",
+   free:"ফ্রি অথেনটিকেশন প্ল্যান", url:"https://clerk.com"},
+  {id:"supabase", name:"Supabase", cat:"ডাটাবেস", color:"#16a34a", icon:"🗄️",
+   desc:"PostgreSQL-ভিত্তিক ডাটাবেস, সাথে ফাইল রাখা আর রিয়েলটাইম আপডেটের সুবিধা। অ্যাপের তথ্য রাখার জন্য শক্তিশালী ফ্রি অপশন।",
+   free:"ফ্রি ডাটাবেস প্রজেক্ট", url:"https://supabase.com"},
+  {id:"r2", name:"Cloudflare R2", cat:"স্টোরেজ", color:"#f97316", icon:"📦",
+   desc:"ছবি, ভিডিও বা যেকোনো ফাইল রাখার ক্লাউড স্টোরেজ। ডাটা বের করে নেওয়ার (egress) বাড়তি খরচ না থাকাটা এর বড় সুবিধা।",
+   free:"ফ্রি স্টোরেজ কোটা", url:"https://www.cloudflare.com/developer-platform/r2/"},
+  {id:"resend", name:"Resend", cat:"ইমেইল", color:"#0f172a", icon:"✉️",
+   desc:"অ্যাপ থেকে ইমেইল পাঠানোর সার্ভিস — ওয়েলকাম মেইল, পাসওয়ার্ড রিসেট, নোটিফিকেশন এসবের জন্য। ডেভেলপারদের কাছে সহজ বলে জনপ্রিয়।",
+   free:"প্রতি মাসে ফ্রি ইমেইল কোটা", url:"https://resend.com"},
+  {id:"github", name:"GitHub", cat:"কোড", color:"#24292f", icon:"🐙",
+   desc:"কোড রাখা, সংস্করণ সামলানো আর দল নিয়ে কাজ করার মূল জায়গা। প্রায় সব হোস্টিং সার্ভিস এখান থেকেই কোড নিয়ে ডিপ্লয় করে।",
+   free:"আনলিমিটেড পাবলিক ও প্রাইভেট রিপো", url:"https://github.com"},
+  {id:"cloudflare", name:"Cloudflare", cat:"নেটওয়ার্ক", color:"#ea580c", icon:"☁️",
+   desc:"DNS, CDN, ফ্রি SSL সার্টিফিকেট আর আক্রমণ থেকে সুরক্ষা — ডোমেইনটা এখানে জুড়ে দিলে সাইট দ্রুত ও নিরাপদ দুটোই হয়।",
+   free:"ফ্রি DNS, CDN ও SSL", url:"https://www.cloudflare.com"},
+  {id:"posthog", name:"PostHog", cat:"অ্যানালিটিক্স", color:"#1d4aff", icon:"📊",
+   desc:"ভিজিটররা সাইটে এসে কী করছে তা বোঝার অ্যানালিটিক্স টুল। কোন পেজ বেশি দেখা হচ্ছে, কোথায় আটকে যাচ্ছে — সব দেখা যায়।",
+   free:"ফ্রি ইভেন্ট কোটা", url:"https://posthog.com"},
+  {id:"sentry", name:"Sentry", cat:"মনিটরিং", color:"#7c3aed", icon:"🐞",
+   desc:"সাইটে কোনো এরর হলে সাথে সাথে খবর দেয়, কোন লাইনে ভুল তাও দেখায়। ব্যবহারকারী অভিযোগ করার আগেই সমস্যা ধরা যায়।",
+   free:"ফ্রি এরর ট্র্যাকিং কোটা", url:"https://sentry.io"},
+  {id:"uptimerobot", name:"UptimeRobot", cat:"মনিটরিং", color:"#0891b2", icon:"💓",
+   desc:"তোমার সাইট অনলাইন আছে কিনা সারাক্ষণ নজর রাখে। সাইট ডাউন হলেই ইমেইলে সতর্কবার্তা পাঠিয়ে দেয়।",
+   free:"ফ্রি আপটাইম মনিটর", url:"https://uptimerobot.com"}
+];
+
+var STEPS = [
+  ["GitHub-এ কোড রাখো","প্রথমে প্রজেক্টের কোড GitHub রিপোতে তোলো — বাকি সব সার্ভিস এখান থেকেই কোড নেবে।"],
+  ["Vercel-এ সাইট লাইভ করো","GitHub রিপো জুড়ে দিলেই সাইট একটা ফ্রি ঠিকানায় লাইভ হয়ে যাবে।"],
+  ["DigitalPlat থেকে ডোমেইন নাও","প্রজেক্টের নিজের নামে ফ্রি ডোমেইন নিয়ে সাইটের ঠিকানা সুন্দর করো।"],
+  ["Cloudflare দিয়ে DNS, SSL ও সুরক্ষা চালু করো","ডোমেইনটা Cloudflare-এ জুড়ে দিলে ফ্রি SSL, CDN আর নিরাপত্তা একসাথে পাবে।"],
+  ["Supabase-এ ডাটাবেস বানাও","ব্যবহারকারীর তথ্য, অর্ডার বা পোস্ট রাখার জায়গা তৈরি করো।"],
+  ["Clerk দিয়ে লগইন বসাও","সাইন আপ/লগইন দরকার হলে নিজে না বানিয়ে Clerk জুড়ে দাও।"],
+  ["Cloudflare R2-তে ফাইল রাখো","ছবি বা ফাইল আপলোডের দরকার হলে R2 বাকেট বানিয়ে নাও।"],
+  ["Resend দিয়ে ইমেইল পাঠাও","ওয়েলকাম মেইল বা নোটিফিকেশনের জন্য ইমেইল সার্ভিস চালু করো।"],
+  ["PostHog দিয়ে ভিজিটর বোঝো","কে আসছে, কী দেখছে — অ্যানালিটিক্স দেখে সাইট উন্নত করো।"],
+  ["Sentry দিয়ে এরর ধরো","কোথাও ভুল হলে সাথে সাথে জানতে এরর ট্র্যাকিং চালু রাখো।"],
+  ["UptimeRobot দিয়ে নজরদারি রাখো","সাইট ডাউন হলে যেন তুমিই সবার আগে জানতে পারো।"]
+];
+
+var COMPARE = [
+  ["ডোমেইন","≈ ১০০৳","০৳ (DigitalPlat)"],
+  ["অ্যাপ হোস্টিং","≈ ২,০০০৳","০৳ (Vercel)"],
+  ["লগইন / অথেনটিকেশন","≈ ২,৫০০৳","০৳ (Clerk)"],
+  ["ডাটাবেস","≈ ২,৫০০৳","০৳ (Supabase)"],
+  ["ফাইল স্টোরেজ","≈ ৫০০৳","০৳ (Cloudflare R2)"],
+  ["ইমেইল পাঠানো","≈ ২,০০০৳","০৳ (Resend)"],
+  ["DNS, CDN, SSL, সিকিউরিটি","≈ ২,০০০৳","০৳ (Cloudflare)"],
+  ["অ্যানালিটিক্স","≈ ১,৫০০৳","০৳ (PostHog)"],
+  ["এরর ট্র্যাকিং + আপটাইম মনিটরিং","≈ ১,৫০০৳","০৳ (Sentry + UptimeRobot)"]
+];
+
+/* ---------- বাংলা সংখ্যা ---------- */
+var BN = "০১২৩৪৫৬৭৮৯";
+function bn(n){ return String(n).replace(/[0-9]/g, function(d){ return BN[+d]; }); }
+
+/* ---------- অবস্থা ---------- */
+var LS_KEY = "free-stack-done-v1";
+var LS_THEME = "free-stack-theme";
+var done = {};
+try { done = JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; } catch(e){ done = {}; }
+var activeCat = "সব";
+var query = "";
+
+var grid = document.getElementById("grid");
+var filtersEl = document.getElementById("filters");
+
+function saveDone(){ try { localStorage.setItem(LS_KEY, JSON.stringify(done)); } catch(e){} }
+
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._h);
+  t._h = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+
+/* ---------- ফিল্টার ---------- */
+function buildFilters(){
+  var cats = ["সব"];
+  SERVICES.forEach(function(s){ if(cats.indexOf(s.cat) === -1) cats.push(s.cat); });
+  filtersEl.innerHTML = "";
+  cats.forEach(function(c){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip" + (c === activeCat ? " active" : "");
+    b.textContent = c;
+    b.addEventListener("click", function(){ activeCat = c; buildFilters(); render(); });
+    filtersEl.appendChild(b);
+  });
+}
+
+/* ---------- কার্ড ---------- */
+function render(){
+  var list = SERVICES.filter(function(s){
+    var catOk = activeCat === "সব" || s.cat === activeCat;
+    var q = query.trim().toLowerCase();
+    var qOk = !q || (s.name + " " + s.cat + " " + s.desc).toLowerCase().indexOf(q) !== -1;
+    return catOk && qOk;
+  });
+  grid.innerHTML = "";
+  if(!list.length){
+    var empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "😕 এই খোঁজে কিছু পাওয়া গেল না। অন্য শব্দ দিয়ে চেষ্টা করো।";
+    grid.appendChild(empty);
+    return;
+  }
+  list.forEach(function(s){
+    var card = document.createElement("article");
+    card.className = "card" + (done[s.id] ? " done" : "");
+
+    var top = document.createElement("div");
+    top.className = "card-top";
+    var av = document.createElement("div");
+    av.className = "avatar";
+    av.style.background = s.color;
+    av.textContent = s.icon;
+    var head = document.createElement("div");
+    var h3 = document.createElement("h3");
+    h3.textContent = s.name;
+    var badge = document.createElement("span");
+    badge.className = "cat-badge";
+    badge.textContent = s.cat;
+    head.appendChild(h3);
+    head.appendChild(badge);
+    top.appendChild(av);
+    top.appendChild(head);
+
+    var p = document.createElement("p");
+    p.textContent = s.desc;
+
+    var free = document.createElement("div");
+    free.className = "free-line";
+    free.textContent = "✅ ফ্রি প্ল্যানে: " + s.free;
+
+    var actions = document.createElement("div");
+    actions.className = "card-actions";
+    var visit = document.createElement("a");
+    visit.className = "visit";
+    visit.href = s.url;
+    visit.target = "_blank";
+    visit.rel = "noopener noreferrer";
+    visit.textContent = "অফিসিয়াল সাইট ↗";
+
+    var label = document.createElement("label");
+    label.className = "done-label";
+    var cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = !!done[s.id];
+    cb.setAttribute("aria-label", s.name + " সেটআপ হয়ে গেছে");
+    cb.addEventListener("change", function(){
+      if(cb.checked){ done[s.id] = true; toast("🎉 " + s.name + " হয়ে গেছে! এগিয়ে যাও।"); }
+      else { delete done[s.id]; }
+      saveDone();
+      card.classList.toggle("done", cb.checked);
+      updateProgress();
+    });
+    label.appendChild(cb);
+    label.appendChild(document.createTextNode("হয়ে গেছে"));
+
+    actions.appendChild(visit);
+    actions.appendChild(label);
+    card.appendChild(top);
+    card.appendChild(p);
+    card.appendChild(free);
+    card.appendChild(actions);
+    grid.appendChild(card);
+  });
+}
+
+/* ---------- প্রগ্রেস ---------- */
+function updateProgress(){
+  var total = SERVICES.length;
+  var count = SERVICES.filter(function(s){ return done[s.id]; }).length;
+  var pct = Math.round(count / total * 100);
+  document.getElementById("pctText").textContent = bn(pct) + "%";
+  document.getElementById("barFill").style.width = pct + "%";
+  document.getElementById("barWrap").setAttribute("aria-valuenow", pct);
+  document.getElementById("statDone").textContent = bn(count) + "টি";
+  var msg = document.getElementById("progressMsg");
+  if(count === 0) msg.textContent = "শুরু করো — প্রথম সার্ভিসটা সেটআপ করে কার্ডে “হয়ে গেছে” টিক দাও। অগ্রগতি এই ডিভাইসেই সেভ থাকবে।";
+  else if(count < total) msg.textContent = bn(count) + "টি হয়ে গেছে, আর " + bn(total - count) + "টি বাকি। ধাপে ধাপে গাইড ধরে এগোও। 💪";
+  else msg.textContent = "🏆 সব " + bn(total) + "টি সেটআপ শেষ! তোমার $0 স্ট্যাক লঞ্চের জন্য তৈরি।";
+}
+
+/* ---------- ধাপ ও তুলনা ---------- */
+function buildSteps(){
+  var ol = document.getElementById("steps");
+  STEPS.forEach(function(st){
+    var li = document.createElement("li");
+    var b = document.createElement("b");
+    b.textContent = st[0];
+    var span = document.createElement("span");
+    span.textContent = st[1];
+    li.appendChild(b);
+    li.appendChild(span);
+    ol.appendChild(li);
+  });
+}
+function buildCompare(){
+  var tb = document.getElementById("compareBody");
+  COMPARE.forEach(function(row){
+    var tr = document.createElement("tr");
+    var td1 = document.createElement("td"); td1.textContent = row[0];
+    var td2 = document.createElement("td"); td2.className = "paid"; td2.textContent = row[1];
+    var td3 = document.createElement("td"); td3.className = "free"; td3.textContent = row[2];
+    tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
+    tb.appendChild(tr);
+  });
+  var tr = document.createElement("tr");
+  tr.className = "total";
+  var a = document.createElement("td"); a.textContent = "মোট (আনুমানিক)";
+  var b = document.createElement("td"); b.className = "paid"; b.textContent = "≈ ১৪,৬০০৳/মাস";
+  var c = document.createElement("td"); c.className = "free"; c.textContent = "০৳/মাস 🎉";
+  tr.appendChild(a); tr.appendChild(b); tr.appendChild(c);
+  tb.appendChild(tr);
+}
+
+/* ---------- কপি ও শেয়ার ---------- */
+function listText(){
+  var lines = ["🚀 ফ্রি টেক স্ট্যাক — $0-তে প্রজেক্ট লঞ্চের ১১টি ফ্রি সার্ভিস", ""];
+  SERVICES.forEach(function(s, i){
+    lines.push(bn(i + 1) + ". " + s.name + " — " + s.cat + " — " + s.url);
+  });
+  lines.push("", "মোট খরচ: ০৳ (ফ্রি প্ল্যানের সীমার ভিতরে)");
+  return lines.join("\n");
+}
+document.getElementById("copyBtn").addEventListener("click", function(){
+  var text = listText();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); toast("📋 পুরো লিস্ট কপি হয়েছে!"); }
+    catch(e){ toast("কপি করা গেল না, আবার চেষ্টা করো।"); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast("📋 পুরো লিস্ট কপি হয়েছে!"); }, fallback);
+  } else fallback();
+});
+document.getElementById("shareBtn").addEventListener("click", function(){
+  var data = { title: "ফ্রি টেক স্ট্যাক — $0-তে প্রজেক্ট লঞ্চ", text: listText(), url: location.href };
+  if(navigator.share){
+    navigator.share(data).catch(function(){});
+  } else if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(data.title + "\n" + location.href).then(function(){ toast("🔗 শেয়ারের লিংক কপি হয়েছে!"); });
+  } else {
+    toast("এই ব্রাউজারে শেয়ার সাপোর্ট নেই।");
+  }
+});
+
+/* ---------- সার্চ, রিসেট, থিম ---------- */
+document.getElementById("searchInput").addEventListener("input", function(e){
+  query = e.target.value;
+  render();
+});
+document.getElementById("resetBtn").addEventListener("click", function(){
+  done = {};
+  saveDone();
+  render();
+  updateProgress();
+  toast("↺ চেকলিস্ট রিসেট হয়েছে।");
+});
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme", t);
+  document.getElementById("themeBtn").textContent = t === "dark" ? "🌙 ডার্ক" : "☀️ লাইট";
+  try { localStorage.setItem(LS_THEME, t); } catch(e){}
+}
+document.getElementById("themeBtn").addEventListener("click", function(){
+  var cur = document.documentElement.getAttribute("data-theme");
+  applyTheme(cur === "dark" ? "light" : "dark");
+});
+try {
+  var savedTheme = localStorage.getItem(LS_THEME);
+  if(savedTheme === "light" || savedTheme === "dark") applyTheme(savedTheme);
+} catch(e){}
+
+/* ---------- শুরু ---------- */
+document.getElementById("statTotal").textContent = bn(SERVICES.length) + "টি";
+buildFilters();
+render();
+buildSteps();
+buildCompare();
+updateProgress();
+</script>
+</body>
+</html>
