@@ -4,110 +4,190 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SM DIGITAL — Premium Digital Services in Bangladesh</title>
-<meta name="description" content="SM DIGITAL: logo design, reels, AI ad videos, websites and monthly digital support in Bangladesh. Pay with bKash or Nagad.">
+<meta name="description" content="SM DIGITAL shop: logo, reels, AI ad videos, websites and monthly digital support. Pay with bKash or Nagad.">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:#f6f7fb;color:#17203a;line-height:1.55}
-a{text-decoration:none;color:inherit}.wrap{max-width:1120px;margin:auto;padding:0 18px}
-.top{background:#141b3d;color:#dbe2ff;font-size:13px;padding:7px 0;text-align:center}
-header{position:sticky;top:0;background:#fff;box-shadow:0 2px 14px #0001;z-index:9}.nav{display:flex;align-items:center;gap:22px;padding:14px 0}
-.logo{font-size:26px;font-weight:900}.logo span{color:#6d28d9}.menu{display:flex;gap:18px;margin-left:auto;font-weight:600;font-size:15px}
-.btn{display:inline-block;background:#6d28d9;color:#fff;padding:11px 20px;border-radius:10px;font-weight:700;border:0;cursor:pointer}.btn.alt{background:#0ea5a4}.btn.ghost{background:#fff;color:#141b3d}
-.hero{background:linear-gradient(120deg,#141b3d,#4c1d95 55%,#0ea5a4);color:#fff;padding:64px 0 56px}.hero h1{font-size:clamp(32px,6vw,56px);line-height:1.08;max-width:700px}
-.hero p{margin:16px 0 24px;max-width:640px;color:#e6e9ff;font-size:18px}.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.chip{background:#ffffff22;border:1px solid #ffffff44;padding:7px 13px;border-radius:999px;font-size:14px}
-section{padding:52px 0 8px}h2{font-size:30px;margin-bottom:6px}.sub{color:#5b657d;margin-bottom:24px}
-.cats,.grid,.cols{display:grid;gap:16px}.cats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.cat{background:#fff;border-radius:16px;padding:20px;text-align:center;font-weight:800;box-shadow:0 3px 12px #0000000d}.cat i{font-size:30px;display:block;font-style:normal;margin-bottom:8px}
-.grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 4px 16px #00000010;display:flex;flex-direction:column;gap:9px}
-.card .ic{font-size:34px}.tag{align-self:flex-start;background:#ede9fe;color:#6d28d9;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;text-transform:uppercase}
-.card h3{font-size:19px}.card p{color:#5b657d;font-size:14.5px;flex:1}.price{font-size:26px;font-weight:900}.price small{font-size:13px;color:#5b657d;font-weight:600}
-.card .row{display:flex;gap:8px}.card .btn{flex:1;text-align:center;padding:10px 6px;font-size:14px}
-.band{background:linear-gradient(120deg,#6d28d9,#0ea5a4);color:#fff;border-radius:22px;padding:34px;margin:14px 0}.band p{color:#eef2ff;max-width:720px}
-.cols{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.box{background:#fff;border-radius:18px;padding:24px;box-shadow:0 4px 16px #00000010}.box h3{margin-bottom:8px}.num{width:38px;height:38px;border-radius:50%;background:#6d28d9;color:#fff;display:grid;place-items:center;font-weight:900;margin-bottom:12px}
+:root{--red:#d90429;--green:#007a3d;--dark:#0b1f17;--bg:#f4f7f5;--mut:#5c6b62}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:#14231b;line-height:1.55}
+a{text-decoration:none;color:inherit}.wrap{max-width:1140px;margin:auto;padding:0 18px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@keyframes shine{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.page{animation:fadeUp .55s ease both}section{padding:46px 0 10px}h2{font-size:30px;margin-bottom:6px}.sub{color:var(--mut);margin-bottom:22px}
+.top{background:var(--dark);color:#cdeedd;font-size:13px;padding:7px 0;text-align:center}
+header{position:sticky;top:0;background:#fffffff2;backdrop-filter:blur(8px);box-shadow:0 2px 16px #0002;z-index:20}.nav{display:flex;align-items:center;gap:18px;padding:13px 0}
+.logo{font-size:26px;font-weight:900;letter-spacing:.4px}.logo b{color:var(--red)}.logo span{color:var(--green)}
+.menu{display:flex;gap:16px;margin-left:auto;font-weight:650;font-size:15px}.menu a:hover{color:var(--red)}
+.iconbtn{position:relative;background:#e9f4ee;border:0;border-radius:10px;padding:9px 12px;font-weight:800;cursor:pointer}.badge{position:absolute;top:-7px;right:-7px;background:var(--red);color:#fff;border-radius:999px;font-size:11px;padding:1px 6px}
+.btn{display:inline-block;background:linear-gradient(120deg,var(--green),#00a651);color:#fff;padding:11px 20px;border-radius:11px;font-weight:800;border:0;cursor:pointer;transition:.25s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px #007a3d44}
+.btn.red{background:linear-gradient(120deg,var(--red),#ff3355)}.btn.ghost{background:#fff;color:var(--dark)}.btn.line{background:#fff;color:var(--green);border:2px solid var(--green)}
+.hero{position:relative;overflow:hidden;color:#fff;padding:70px 0 60px;background:linear-gradient(120deg,#06281a,var(--green) 38%,#7a0c22 78%,var(--red));background-size:220% 220%;animation:shine 12s ease infinite}
+.orb{position:absolute;border-radius:50%;background:#ffffff22;animation:float 6s ease-in-out infinite}.hero h1{font-size:clamp(33px,6vw,58px);line-height:1.07;max-width:720px;position:relative}
+.hero p{margin:16px 0 24px;max-width:640px;color:#eafff2;font-size:18px;position:relative}.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;position:relative}
+.chip{background:#ffffff22;border:1px solid #ffffff55;padding:7px 13px;border-radius:999px;font-size:14px}
+.marquee{overflow:hidden;background:#fff;border-bottom:1px solid #e2eae5;padding:10px 0;font-weight:800;color:var(--green)}.marquee div{display:inline-block;white-space:nowrap;animation:marquee 22s linear infinite}
+.cats,.grid,.cols{display:grid;gap:16px}.cats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.cat{background:#fff;border-radius:16px;padding:20px;text-align:center;font-weight:850;box-shadow:0 3px 12px #0001;transition:.25s}.cat:hover{transform:translateY(-5px)}.cat i{font-size:30px;display:block;font-style:normal;margin-bottom:8px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 4px 16px #0001;display:flex;flex-direction:column;gap:9px;transition:.3s;animation:fadeUp .6s ease both}
+.card:hover{transform:translateY(-7px) scale(1.015);box-shadow:0 18px 34px #0002}.card .ic{font-size:38px}.tag{align-self:flex-start;background:#e6f4ec;color:var(--green);font-size:12px;font-weight:850;padding:3px 10px;border-radius:999px;text-transform:uppercase}
+.card p{color:var(--mut);font-size:14.5px;flex:1}.price{font-size:27px;font-weight:900}.price small{font-size:13px;color:var(--mut)}.row{display:flex;gap:8px;flex-wrap:wrap}.card .btn{flex:1;text-align:center;padding:10px 6px;font-size:14px}
+.band{background:linear-gradient(120deg,var(--green),#063,#8f0f2b,var(--red));background-size:200% 200%;animation:shine 10s ease infinite;color:#fff;border-radius:22px;padding:34px;margin:14px 0}.band p{color:#eafff2;max-width:730px}
+.cols{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.box{background:#fff;border-radius:18px;padding:24px;box-shadow:0 4px 16px #0001}.num{width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900;margin-bottom:12px}
+.stars{color:#f59e0b;letter-spacing:2px}details{background:#fff;border-radius:14px;padding:17px 20px;margin-bottom:10px;box-shadow:0 2px 10px #0001}summary{font-weight:850;cursor:pointer}details p{color:var(--mut);margin-top:8px}
+.form{max-width:560px;margin:auto;background:#fff;border-radius:20px;padding:30px;box-shadow:0 10px 30px #0002}.form h2{text-align:center}
+label{font-weight:750;font-size:14px;display:block;margin:14px 0 5px}input,select,textarea{width:100%;padding:12px 13px;border:1.5px solid #cfdcd4;border-radius:11px;font:inherit;background:#fbfdfc}input:focus,select:focus,textarea:focus{outline:2px solid #00a65166;border-color:var(--green)}
+.form .btn{width:100%;margin-top:20px;padding:13px}.err{color:var(--red);font-weight:700;margin-top:10px}.ok{color:var(--green);font-weight:800;margin-top:10px}
 .pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.paycard{border-radius:18px;padding:26px;color:#fff}.bkash{background:linear-gradient(135deg,#e2136e,#a30d4f)}.nagad{background:linear-gradient(135deg,#f6921e,#d96c06)}
-.paycard .n{font-size:27px;font-weight:900;letter-spacing:1px;margin:8px 0 14px}.copy{background:#fff;color:#141b3d;padding:9px 16px;border-radius:9px;font-weight:800;border:0;cursor:pointer}
+.paycard .n{font-size:27px;font-weight:900;letter-spacing:1px;margin:8px 0 14px}.copy{background:#fff;color:#14231b;padding:9px 16px;border-radius:9px;font-weight:850;border:0;cursor:pointer}
 .note{background:#fff7e6;border:1px solid #f5d48a;border-radius:14px;padding:18px 20px;margin-top:16px}
-.stars{color:#f59e0b;letter-spacing:2px}details{background:#fff;border-radius:14px;padding:17px 20px;margin-bottom:10px;box-shadow:0 2px 10px #0000000a}summary{font-weight:800;cursor:pointer}details p{color:#5b657d;margin-top:8px}
-footer{background:#141b3d;color:#c7cfef;margin-top:56px;padding:42px 0 26px}footer h3{color:#fff;margin-bottom:10px}.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px}
-.float{position:fixed;right:16px;bottom:16px;background:#229ed9;color:#fff;padding:13px 18px;border-radius:999px;font-weight:800;box-shadow:0 8px 22px #0004;z-index:9}
-@media(max-width:760px){.menu{display:none}}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px #0001}th,td{padding:13px;text-align:left;border-bottom:1px solid #e6eee9}.qty button{width:30px;height:30px;border-radius:8px;border:0;background:#e9f4ee;font-weight:900;cursor:pointer}
+.pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12.5px;font-weight:850;background:#fff3cd;color:#8a6d00}.pill.green{background:#dcf5e6;color:var(--green)}.pill.red{background:#ffe0e6;color:var(--red)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}.fbtn{border:2px solid var(--green);background:#fff;color:var(--green);padding:8px 15px;border-radius:999px;font-weight:800;cursor:pointer}.fbtn.on{background:var(--green);color:#fff}
+.drawer{position:fixed;inset:0 auto 0 0;width:280px;background:#fff;z-index:40;box-shadow:8px 0 30px #0003;padding:22px;transform:translateX(-105%);transition:.35s}.drawer.open{transform:none}.drawer a{display:block;padding:11px 4px;font-weight:750;border-bottom:1px solid #edf2ef}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--dark);color:#fff;padding:13px 22px;border-radius:999px;font-weight:800;z-index:60;transition:.35s;box-shadow:0 12px 28px #0005}#toast.show{transform:translate(-50%,0)}
+footer{background:var(--dark);color:#cdeedd;margin-top:56px;padding:42px 0 26px}footer h3{color:#fff;margin-bottom:10px}.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:26px}
+.float{position:fixed;right:16px;bottom:16px;background:#229ed9;color:#fff;padding:13px 18px;border-radius:999px;font-weight:850;box-shadow:0 8px 22px #0004;z-index:30}
+.big{font-size:44px;font-weight:900}.mut{color:var(--mut)}.center{text-align:center}
+@media(max-width:860px){.menu{display:none}}
 </style>
 </head>
 <body>
-<div class="top">🚀 Fast delivery across Bangladesh &nbsp;•&nbsp; bKash / Nagad accepted &nbsp;•&nbsp; Support on Telegram</div>
-<header><div class="wrap nav"><a class="logo" href="#">SM <span>DIGITAL</span></a>
-<nav class="menu"><a href="#services">Services</a><a href="#wallet">Wallet Bonus</a><a href="#refer">Refer</a><a href="#payment">Payment</a><a href="#faq">FAQ</a></nav>
-<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc_dDFbzC2plCIbTd0skL_w6rn9Gwgb6gQZVCZ2m9UDC925vw/viewform" target="_blank" rel="noopener">Order Now</a></div></header>
-<div class="hero"><div class="wrap">
-<h1>Digital services that help your business get noticed.</h1>
-<p>Logos, reels, AI ad videos, websites and monthly support for Bangladeshi brands — honest prices in taka, quick delivery, and help in Bangla or English.</p>
-<a class="btn alt" href="#services">Browse Services</a> <a class="btn ghost" href="https://t.me/museaihelper_bot" target="_blank" rel="noopener">Chat on Telegram</a>
-<div class="chips"><span class="chip">⚡ Quick start</span><span class="chip">💳 bKash &amp; Nagad</span><span class="chip">🛡️ 50% advance only</span><span class="chip">🇧🇩 Made for Bangladesh</span></div>
-</div></div>
-<section class="wrap"><h2>Categories</h2><p class="sub">Everything your page or business needs, in one place.</p>
-<div class="cats">
-<div class="cat"><i>🎨</i>Design</div><div class="cat"><i>🎬</i>Video &amp; Reels</div><div class="cat"><i>🤖</i>AI Ads</div>
-<div class="cat"><i>🌐</i>Websites</div><div class="cat"><i>#️⃣</i>Hashtags</div><div class="cat"><i>📦</i>Monthly Pack</div>
-</div></section>
-<section class="wrap" id="services"><h2>Our Services</h2><p class="sub">Clear prices, no hidden charges. Confirm your order on the form or Telegram before paying.</p>
-<div class="grid" id="grid"></div></section>
-<section class="wrap" id="wallet"><div class="band"><h2>🎁 Wallet Bonus</h2>
-<p>Add money to your SM DIGITAL wallet and earn bonus credit on your top-up. Spend your balance on any service — bonus credit is applied when your order is confirmed.</p>
-<p style="margin-top:12px"><a class="btn ghost" href="https://t.me/museaihelper_bot" target="_blank" rel="noopener">Ask about today's bonus</a></p></div></section>
-<section class="wrap" id="refer"><h2>Refer &amp; Earn</h2><p class="sub">Share SM DIGITAL with friends and fellow business owners.</p>
-<div class="cols">
-<div class="box"><div class="num">1</div><h3>Share with a friend</h3><p>Send them our page, or ask them to mention your name when they order.</p></div>
-<div class="box"><div class="num">2</div><h3>Friend orders</h3><p>Your friend places their first order and gets a warm welcome.</p></div>
-<div class="box"><div class="num">3</div><h3>You earn credit</h3><p>Wallet credit is added for you after their delivery. Use it on any service.</p></div>
-</div></section>
-<section class="wrap"><h2>How It Works</h2><p class="sub">Four simple steps from order to delivery.</p>
-<div class="cols">
-<div class="box"><div class="num">1</div><h3>Place your order</h3><p>Fill the order form or message us on Telegram with what you need.</p></div>
-<div class="box"><div class="num">2</div><h3>Confirm &amp; advance</h3><p>We confirm the details, then you pay 50% advance via bKash or Nagad.</p></div>
-<div class="box"><div class="num">3</div><h3>We create it</h3><p>Work starts right away, with updates while we prepare your files.</p></div>
-<div class="box"><div class="num">4</div><h3>Delivery &amp; balance</h3><p>Check the finished work, pay the remaining 50%, and receive everything.</p></div>
-</div></section>
-<section class="wrap" id="payment"><h2>Payment</h2><p class="sub">Send Money to either number below, then share your Transaction ID (TrxID) to confirm your order.</p>
-<div class="pay">
-<div class="paycard bkash"><h3>bKash (Personal)</h3><div class="n">01567471920</div><button class="copy" onclick="copyNum('01567471920',this)">📋 Copy Number</button></div>
-<div class="paycard nagad"><h3>Nagad (Personal)</h3><div class="n">01330166146</div><button class="copy" onclick="copyNum('01330166146',this)">📋 Copy Number</button></div>
-</div>
-<div class="note"><strong>How to confirm:</strong> Pay <strong>50% advance</strong> to start. After sending money, note the <strong>TrxID</strong> from the confirmation SMS and send it to us on <a href="https://t.me/museaihelper_bot" target="_blank" rel="noopener"><strong>Telegram</strong></a> (or add it in the order form) with your name and the service you ordered. We verify the TrxID and confirm your order. The remaining 50% is due only after delivery.</div>
-</section>
-<section class="wrap"><h2>Customer Reviews</h2><p class="sub">Kind words from people we have worked with.</p>
-<div class="cols">
-<div class="box"><div class="stars">★★★★★</div><p>“My logo was ready the same day and looks great on my page and packaging.”</p><p><strong>— Rakib, Dhaka</strong></p></div>
-<div class="box"><div class="stars">★★★★★</div><p>“The reel they made got far more reach than my own videos. Very friendly service.”</p><p><strong>— Nusrat, Chattogram</strong></p></div>
-<div class="box"><div class="stars">★★★★★</div><p>“Ordering was simple, payment by bKash, and delivery came exactly when promised.”</p><p><strong>— Tanvir, Sylhet</strong></p></div>
-</div></section>
-<section class="wrap" id="faq"><h2>Frequently Asked Questions</h2><p class="sub">Still unsure? Message us on Telegram — replies are fast.</p>
-<details><summary>How do I place an order?</summary><p>Use any Order button to open our Google Form, or message us on Telegram. Tell us the service and your requirements, and we confirm everything before you pay.</p></details>
-<details><summary>How much do I pay in advance?</summary><p>Only 50% to start. The remaining 50% is paid after delivery, once you have checked the work.</p></details>
-<details><summary>Which payment methods do you accept?</summary><p>bKash (01567471920) and Nagad (01330166146) via Send Money. Always share your TrxID after payment so we can confirm your order quickly.</p></details>
-<details><summary>How fast is delivery?</summary><p>Most services are delivered quickly — the exact time is confirmed when you order, depending on the service.</p></details>
-<details><summary>Can I ask for changes?</summary><p>Yes, reasonable revisions are included so the final result matches what you had in mind.</p></details>
-</section>
+<div class="top">🚀 Fast delivery across Bangladesh &nbsp;•&nbsp; bKash / Nagad &nbsp;•&nbsp; 50% advance only &nbsp;•&nbsp; Telegram support</div>
+<header><div class="wrap nav">
+<button class="iconbtn" onclick="toggleDrawer()">☰</button>
+<a class="logo" href="#/home"><b>SM</b> <span>DIGITAL</span></a>
+<nav class="menu"><a href="#/home">Home</a><a href="#/shop">Shop</a><a href="#/refer">Refer</a><a href="#/wallet">Wallet</a><a href="#/faq">FAQ</a><a href="#/support">Support</a></nav>
+<span style="margin-left:auto" class="row"><a class="iconbtn" href="#/cart">🛒 Cart<span class="badge" id="cartBadge">0</span></a><span id="authBtn"></span></span>
+</div></header>
+<div class="drawer" id="drawer"><div class="logo"><b>SM</b> <span>DIGITAL</span></div><br>
+<a href="#/home">🏠 Home</a><a href="#/shop">🛍️ Shop / Categories</a><a href="#/cart">🛒 Cart</a><a href="#/checkout">💳 Checkout</a>
+<a href="#/profile">👤 Profile & Orders</a><a href="#/wallet">👛 Wallet</a><a href="#/refer">🎁 Refer & Earn</a><a href="#/faq">❓ FAQ</a><a href="#/support">🎧 Support</a>
+<a href="#/login">🔐 Login</a><a href="#/register">📝 Register</a></div>
+<main id="app"></main>
 <footer><div class="wrap fgrid">
 <div><h3>SM DIGITAL</h3><p>Premium digital services for Bangladesh — design, video, AI ads and websites, delivered with care.</p></div>
-<div><h3>Quick Links</h3><p><a href="#services">Services</a><br><a href="#wallet">Wallet Bonus</a><br><a href="#refer">Refer &amp; Earn</a><br><a href="#payment">Payment</a><br><a href="#faq">FAQ</a></p></div>
+<div><h3>Shop</h3><p><a href="#/shop">All Services</a><br><a href="#/cart">Cart</a><br><a href="#/checkout">Checkout</a><br><a href="#/profile">My Orders</a></p></div>
+<div><h3>Company</h3><p><a href="#/refer">Refer & Earn</a><br><a href="#/wallet">Wallet Bonus</a><br><a href="#/faq">FAQ</a><br><a href="#/support">Support</a></p></div>
 <div><h3>Contact</h3><p>Telegram: <a href="https://t.me/museaihelper_bot" target="_blank" rel="noopener">@museaihelper_bot</a><br>bKash: 01567471920<br>Nagad: 01330166146</p></div>
-</div><div class="wrap" style="margin-top:26px;font-size:13px">© 2026 SM DIGITAL. All rights reserved.</div></footer>
+</div><div class="wrap" style="margin-top:26px;font-size:13px">© 2026 SM DIGITAL. All rights reserved. Accounts, cart and orders are stored in your browser (localStorage) for now — server database coming later.</div></footer>
 <a class="float" href="https://t.me/museaihelper_bot" target="_blank" rel="noopener">✈️ Telegram</a>
+<div id="toast"></div>
 <script>
 var FORM='https://docs.google.com/forms/d/e/1FAIpQLSc_dDFbzC2plCIbTd0skL_w6rn9Gwgb6gQZVCZ2m9UDC925vw/viewform';
 var TG='https://t.me/museaihelper_bot';
-var services=[
-['#️⃣','Social Media','Hashtag Research','Researched hashtag sets matched to your niche, so your posts reach the right audience.','৳49',''],
-['✍️','Content','Caption Writing','Ready-to-post captions in Bangla or English that match your product and tone.','৳49',''],
-['🎨','Design','Logo Design','A clean, memorable logo for your brand, delivered ready for page, print and packaging.','৳99',''],
-['🖼️','Design','Product Photo Premium Edit','Premium editing for product photos — clean background, better light, ready to sell.','৳99',''],
-['🎬','Video','Reel / Short Video Editing','Eye-catching reels and shorts edited with captions, music and smooth cuts.','৳149',''],
-['🤖','AI Ads','AI Ad Video','A promotional ad video created with AI tools — great for products and offers.','৳249',''],
-['🌐','Websites','Blogger Website Setup','A complete Blogger website set up for your business or blog, ready to publish.','৳299',''],
-['📦','Monthly Pack','Monthly Digital Support','Ongoing monthly help with design, posts and digital tasks for your brand.','৳1,499','/month']
+var BKASH='01567471920', NAGAD='01330166146';
+var PRODUCTS=[
+{id:'hashtag',ic:'#️⃣',cat:'Social Media',name:'Hashtag Research',price:49,unit:'',time:'Same day',desc:'Researched hashtag sets matched to your niche, so your posts reach the right audience.',feat:['30+ researched hashtags','Niche & competitor based','Bangla + English mix','Copy-paste ready list']},
+{id:'caption',ic:'✍️',cat:'Content',name:'Caption Writing',price:49,unit:'',time:'Same day',desc:'Ready-to-post captions in Bangla or English that match your product and tone.',feat:['Bangla or English','Sales-focused writing','Emoji & CTA included','Hashtags included']},
+{id:'logo',ic:'🎨',cat:'Design',name:'Logo Design',price:99,unit:'',time:'1 day',desc:'A clean, memorable logo for your brand, delivered ready for page, print and packaging.',feat:['2 design concepts','PNG + JPG files','Transparent version','Free minor revision']},
+{id:'photo',ic:'🖼️',cat:'Design',name:'Product Photo Premium Edit',price:99,unit:'',time:'Same day',desc:'Premium editing for product photos — clean background, better light, ready to sell.',feat:['Background cleanup','Color & light fix','Marketplace ready size','High-resolution file']},
+{id:'reel',ic:'🎬',cat:'Video',name:'Reel / Short Video Editing',price:149,unit:'',time:'1-2 days',desc:'Eye-catching reels and shorts edited with captions, music and smooth cuts.',feat:['Captions & subtitles','Trending music','Smooth transitions','9:16 vertical format']},
+{id:'aiad',ic:'🤖',cat:'AI Ads',name:'AI Ad Video',price:249,unit:'',time:'1-2 days',desc:'A promotional ad video created with AI tools — great for products and offers.',feat:['AI voiceover option','Product showcase','Offer text & CTA','Ready for Facebook ads']},
+{id:'website',ic:'🌐',cat:'Websites',name:'Blogger Website Setup',price:299,unit:'',time:'2-3 days',desc:'A complete Blogger website set up for your business or blog, ready to publish.',feat:['Theme setup','Pages & menu','Mobile friendly','Handover guidance']},
+{id:'monthly',ic:'📦',cat:'Monthly Pack',name:'Monthly Digital Support',price:1499,unit:'/month',time:'Monthly',desc:'Ongoing monthly help with design, posts and digital tasks for your brand.',feat:['Design support','Post & caption help','Priority Telegram support','Monthly report']}
 ];
-document.getElementById('grid').innerHTML=services.map(function(s){
-return '<div class="card"><div class="ic">'+s[0]+'</div><span class="tag">'+s[1]+'</span><h3>'+s[2]+'</h3><p>'+s[3]+'</p><div class="price">'+s[4]+'<small>'+s[5]+'</small></div><div class="row"><a class="btn" target="_blank" rel="noopener" href="'+FORM+'">Order Form</a><a class="btn alt" target="_blank" rel="noopener" href="'+TG+'">Telegram</a></div></div>';
-}).join('');
-function copyNum(n,btn){navigator.clipboard.writeText(n).then(function(){btn.textContent='✅ Copied!';setTimeout(function(){btn.textContent='📋 Copy Number';},1800);});}
+function ls(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function users(){return ls('sm_users',[])} function setUsers(u){save('sm_users',u)}
+function session(){return localStorage.getItem('sm_session')||''}
+function me(){var e=session();return users().find(function(u){return u.email===e})||null}
+function cart(){return ls('sm_cart',[])} function setCart(c){save('sm_cart',c);badge()}
+function orders(){return ls('sm_orders',[])} function setOrders(o){save('sm_orders',o)}
+function prod(id){return PRODUCTS.find(function(p){return p.id===id})}
+function tk(n){return '৳'+Number(n).toLocaleString('en-IN')}
+function esc(s){return String(s||'').replace(/[&<>\"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2600)}
+function toggleDrawer(){document.getElementById('drawer').classList.toggle('open')}
+function badge(){var n=cart().reduce(function(a,i){return a+i.qty},0);document.getElementById('cartBadge').textContent=n;
+ var u=me();document.getElementById('authBtn').innerHTML=u?'<a class="iconbtn" href="#/profile">👤 '+esc(u.name.split(' ')[0])+'</a>':'<a class="btn red" href="#/login">Login</a>';}
+function copyNum(n,btn){navigator.clipboard.writeText(n).then(function(){toast('Copied '+n);if(btn){btn.textContent='✅ Copied!';setTimeout(function(){btn.textContent='📋 Copy Number'},1800)}})}
+function addCart(id,qty,go){var c=cart();var f=c.find(function(i){return i.id===id});if(f)f.qty+=(qty||1);else c.push({id:id,qty:qty||1});setCart(c);toast(prod(id).name+' added to cart 🛒');if(go)location.hash='#/cart'}
+function card(p){return '<div class="card"><div class="ic">'+p.ic+'</div><span class="tag">'+p.cat+'</span><h3>'+p.name+'</h3><p>'+p.desc+'</p><div class="mut">⭐ 5.0 &nbsp;•&nbsp; ⏱ '+p.time+' &nbsp;•&nbsp; <span class="pill green">In Stock</span></div><div class="price">'+tk(p.price)+'<small>'+p.unit+'</small></div><div class="row"><a class="btn line" href="#/product/'+p.id+'">Details</a><button class="btn" onclick="addCart(\''+p.id+'\')">Add to Cart</button></div></div>'}
+function payCards(){return '<div class="pay"><div class="paycard bkash"><h3>bKash (Personal)</h3><div class="n">'+BKASH+'</div><button class="copy" onclick="copyNum(\''+BKASH+'\',this)">📋 Copy Number</button></div><div class="paycard nagad"><h3>Nagad (Personal)</h3><div class="n">'+NAGAD+'</div><button class="copy" onclick="copyNum(\''+NAGAD+'\',this)">📋 Copy Number</button></div></div>'}
+function home(){return '<div class="page"><div class="hero"><div class="orb" style="width:180px;height:180px;top:-60px;right:8%"></div><div class="orb" style="width:90px;height:90px;bottom:20px;right:26%;animation-delay:1.2s"></div><div class="wrap"><h1>Digital services that help your business get noticed.</h1><p>Logos, reels, AI ad videos, websites and monthly support for Bangladeshi brands — honest prices in taka, quick delivery, and help in Bangla or English.</p><a class="btn red" href="#/shop">🛍️ Shop Now</a> <a class="btn ghost" href="'+TG+'" target="_blank" rel="noopener">Chat on Telegram</a><div class="chips"><span class="chip">⚡ Quick start</span><span class="chip">💳 bKash & Nagad</span><span class="chip">🛡️ 50% advance only</span><span class="chip">🇧🇩 Made for Bangladesh</span></div></div></div>'
++'<div class="marquee"><div>🎨 Logo ৳99 &nbsp;•&nbsp; 🎬 Reel Editing ৳149 &nbsp;•&nbsp; 🤖 AI Ad Video ৳249 &nbsp;•&nbsp; 🌐 Website ৳299 &nbsp;•&nbsp; #️⃣ Hashtags ৳49 &nbsp;•&nbsp; 📦 Monthly Support ৳1,499 &nbsp;•&nbsp; 🎨 Logo ৳99 &nbsp;•&nbsp; 🎬 Reel Editing ৳149 &nbsp;•&nbsp; 🤖 AI Ad Video ৳249 &nbsp;•&nbsp; 🌐 Website ৳299 &nbsp;•&nbsp; #️⃣ Hashtags ৳49 &nbsp;•&nbsp; 📦 Monthly Support ৳1,499 &nbsp;•&nbsp;</div></div>'
++'<section class="wrap"><h2>Categories</h2><p class="sub">Everything your page or business needs, in one place.</p><div class="cats">'
++[['🎨','Design'],['🎬','Video'],['🤖','AI Ads'],['🌐','Websites'],['#️⃣','Social Media'],['📦','Monthly Pack']].map(function(c){return '<a class="cat" href="#/shop/'+encodeURIComponent(c[1])+'"><i>'+c[0]+'</i>'+c[1]+'</a>'}).join('')+'</div></section>'
++'<section class="wrap"><h2>Featured Services</h2><p class="sub">Clear prices, no hidden charges. Add to cart and checkout with bKash or Nagad.</p><div class="grid">'+PRODUCTS.map(card).join('')+'</div></section>'
++'<section class="wrap"><div class="band"><h2>🎁 Wallet Bonus & Refer</h2><p>Add money to your SM DIGITAL wallet and earn bonus credit. Refer friends and earn wallet credit after their first delivery.</p><p style="margin-top:14px"><a class="btn ghost" href="#/wallet">My Wallet</a> <a class="btn red" href="#/refer">Refer & Earn</a></p></div></section>'
++'<section class="wrap"><h2>How It Works</h2><p class="sub">Four simple steps from order to delivery.</p><div class="cols">'
++[['Place your order','Add services to cart and checkout, or message us on Telegram.'],['Pay 50% advance','Send Money via bKash/Nagad and share your TrxID at checkout.'],['We create it','Work starts right away, with updates while we prepare your files.'],['Delivery & balance','Download from your profile, then pay the remaining 50%.']].map(function(s,i){return '<div class="box"><div class="num">'+(i+1)+'</div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>'}).join('')+'</div></section>'
++'<section class="wrap"><h2>Payment</h2><p class="sub">Send Money to either number, then confirm with your TrxID at checkout.</p>'+payCards()+'</section>'
++'<section class="wrap"><h2>Customer Reviews</h2><p class="sub">Kind words from people we have worked with.</p><div class="cols">'
++[['My logo was ready the same day and looks great on my page and packaging.','Rakib, Dhaka'],['The reel they made got far more reach than my own videos. Very friendly service.','Nusrat, Chattogram'],['আমার পেজের জন্য ক্যাপশন আর হ্যাশট্যাগ নিয়েছিলাম — খুব সুন্দর কাজ, ধন্যবাদ!','Arif, Khulna'],['Ordering was simple, payment by bKash, and delivery came exactly when promised.','Tanvir, Sylhet'],['The AI ad video brought real orders for my shop. Worth every taka.','Sharmin, Rajshahi'],['Monthly support keeps my page active without any headache. Highly recommended.','Imran, Barishal']].map(function(r){return '<div class="box"><div class="stars">★★★★★</div><p>“'+r[0]+'”</p><p><strong>— '+r[1]+'</strong></p></div>'}).join('')+'</div></section></div>'}
+function shop(cat){var cats=['All'].concat(PRODUCTS.map(function(p){return p.cat}).filter(function(v,i,a){return a.indexOf(v)===i}));
+ var list=PRODUCTS.filter(function(p){return !cat||cat==='All'||p.cat===cat});
+ return '<div class="page"><section class="wrap"><h2>🛍️ Shop</h2><p class="sub">Browse all services by category.</p><div class="filters">'+cats.map(function(c){return '<a class="fbtn '+((cat||'All')===c?'on':'')+'" href="#/shop/'+encodeURIComponent(c)+'">'+c+'</a>'}).join('')+'</div><input id="q" placeholder="🔍 Search services..." oninput="filterShop()" style="max-width:420px;margin-bottom:18px"><div class="grid" id="shopGrid">'+list.map(card).join('')+'</div></section></div>'}
+function filterShop(){var q=document.getElementById('q').value.toLowerCase();document.getElementById('shopGrid').innerHTML=PRODUCTS.filter(function(p){return (p.name+' '+p.cat).toLowerCase().includes(q)}).map(card).join('')||'<p>No service found.</p>'}
+function product(id){var p=prod(id);if(!p)return '<section class="wrap"><h2>Not found</h2></section>';
+ return '<div class="page"><section class="wrap"><a href="#/shop">← Back to Shop</a><div class="cols" style="margin-top:16px"><div class="box center"><div style="font-size:110px">'+p.ic+'</div><span class="tag">'+p.cat+'</span></div><div class="box"><h2>'+p.name+'</h2><div class="stars">★★★★★</div><p class="mut">Delivery: '+p.time+' &nbsp;•&nbsp; <span class="pill green">In Stock</span></p><p style="margin:12px 0">'+p.desc+'</p><ul style="margin:0 0 16px 20px">'+p.feat.map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul><div class="price">'+tk(p.price)+'<small>'+p.unit+'</small></div><p class="mut">Pay only '+tk(Math.ceil(p.price/2))+' advance (50%) to start.</p><label>Quantity</label><input id="qty" type="number" value="1" min="1" style="max-width:110px"><div class="row" style="margin-top:16px"><button class="btn" onclick="addCart(\''+p.id+'\',+document.getElementById(\'qty\').value)">🛒 Add to Cart</button><button class="btn red" onclick="addCart(\''+p.id+'\',+document.getElementById(\'qty\').value,true)">Buy Now</button></div><div class="row" style="margin-top:10px"><a class="btn line" target="_blank" rel="noopener" href="'+FORM+'">Order Form</a><a class="btn line" target="_blank" rel="noopener" href="'+TG+'">Telegram</a></div></div></div></section></div>'}
+function cartTotal(){return cart().reduce(function(a,i){return a+prod(i.id).price*i.qty},0)}
+function cartPage(){var c=cart();if(!c.length)return '<div class="page"><section class="wrap center"><h2>🛒 Your cart is empty</h2><p class="sub">Add a service to get started.</p><a class="btn" href="#/shop">Browse Shop</a></section></div>';
+ return '<div class="page"><section class="wrap"><h2>🛒 Cart</h2><p class="sub">Review your services before checkout.</p><table><tr><th>Service</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr>'
+ +c.map(function(i){var p=prod(i.id);return '<tr><td>'+p.ic+' <strong>'+p.name+'</strong></td><td>'+tk(p.price)+'</td><td class="qty"><button onclick="chQty(\''+p.id+'\',-1)">−</button> '+i.qty+' <button onclick="chQty(\''+p.id+'\',1)">+</button></td><td>'+tk(p.price*i.qty)+'</td><td><button class="copy" onclick="rmCart(\''+p.id+'\')">✕</button></td></tr>'}).join('')
+ +'</table><div class="box" style="margin-top:18px"><p>Total: <strong>'+tk(cartTotal())+'</strong></p><p>Advance to pay now (50%): <strong style="color:var(--red)">'+tk(Math.ceil(cartTotal()/2))+'</strong></p><p class="mut">Remaining 50% after delivery.</p><p style="margin-top:14px"><a class="btn red" href="#/checkout">Proceed to Checkout →</a> <a class="btn line" href="#/shop">Continue Shopping</a></p></div></section></div>'}
+function chQty(id,d){var c=cart();var f=c.find(function(i){return i.id===id});f.qty+=d;if(f.qty<1)c=c.filter(function(i){return i.id!==id});setCart(c);render()}
+function rmCart(id){setCart(cart().filter(function(i){return i.id!==id}));render()}
+function checkout(){var u=me();if(!cart().length)return '<section class="wrap center"><h2>Cart is empty</h2><p><a class="btn" href="#/shop">Browse Shop</a></p></section>';
+ if(!u)return '<div class="page"><section class="wrap center"><h2>🔐 Please login to checkout</h2><p class="sub">Your order will be saved to your profile with delivery/download access.</p><a class="btn" href="#/login">Login</a> <a class="btn red" href="#/register">Register</a></section></div>';
+ var total=cartTotal(),adv=Math.ceil(total/2);
+ return '<div class="page"><section class="wrap"><h2>💳 Checkout</h2><p class="sub">Pay the 50% advance, then submit your payment details to confirm the order.</p>'
+ +'<div class="box" style="margin-bottom:18px">'+cart().map(function(i){var p=prod(i.id);return '<p>'+p.ic+' '+p.name+' × '+i.qty+' — '+tk(p.price*i.qty)+'</p>'}).join('')+'<hr style="margin:10px 0"><p>Total: <strong>'+tk(total)+'</strong> &nbsp;•&nbsp; Advance now (50%): <strong style="color:var(--red)">'+tk(adv)+'</strong></p></div>'
+ +payCards()
+ +'<form class="form" style="margin-top:22px;max-width:640px" onsubmit="return placeOrder(event)"><h2>Confirm Payment</h2>'
+ +'<label>Payment method</label><select id="method"><option>bKash</option><option>Nagad</option></select>'
+ +'<label>Your number (the number you sent money from) *</label><input id="sender" required placeholder="01XXXXXXXXX" pattern="[0-9+]{10,15}">'
+ +'<label>Transaction ID (TrxID) *</label><input id="trxid" required placeholder="e.g. 9HX7K2LMNP">'
+ +'<label>Email *</label><input id="email" type="email" required value="'+esc(u.email)+'">'
+ +'<label>WhatsApp / Telegram number *</label><input id="contact" required placeholder="01XXXXXXXXX" value="'+esc(u.phone||'')+'">'
+ +'<label>Order note (optional)</label><textarea id="note" rows="3" placeholder="Tell us about your project..."></textarea>'
+ +'<button class="btn red">✅ Place Order — Advance '+tk(adv)+'</button><p class="mut center" style="margin-top:10px">Prefer the form? <a href="'+FORM+'" target="_blank" rel="noopener"><strong>Google Form</strong></a> • <a href="'+TG+'" target="_blank" rel="noopener"><strong>Telegram</strong></a></p></form></section></div>'}
+function placeOrder(e){e.preventDefault();var u=me();var total=cartTotal();
+ var o={id:'SMD-'+Date.now().toString().slice(-8),email:u.email,date:new Date().toLocaleString(),items:cart().map(function(i){return{name:prod(i.id).name,qty:i.qty,price:prod(i.id).price}}),total:total,advance:Math.ceil(total/2),method:document.getElementById('method').value,sender:document.getElementById('sender').value.trim(),trxid:document.getElementById('trxid').value.trim(),contactEmail:document.getElementById('email').value.trim(),contact:document.getElementById('contact').value.trim(),note:document.getElementById('note').value.trim(),status:'Pending verification',deliveryLink:''};
+ var all=orders();all.unshift(o);setOrders(all);setCart([]);toast('Order placed 🎉 '+o.id);location.hash='#/profile';return false}
+function loginPage(){return '<div class="page"><section class="wrap"><form class="form" onsubmit="return doLogin(event)"><h2>🔐 Login</h2><label>Email</label><input id="email" type="email" required><label>Password</label><input id="pass" type="password" required><div class="err" id="err"></div><button class="btn">Login</button><p class="center" style="margin-top:14px">New here? <a href="#/register"><strong>Register</strong></a></p></form></section></div>'}
+function doLogin(e){e.preventDefault();var em=document.getElementById('email').value.trim().toLowerCase(),pw=document.getElementById('pass').value;
+ var u=users().find(function(x){return x.email===em&&x.pass===pw});if(!u){document.getElementById('err').textContent='Wrong email or password. Please register first if you are new.';return false}
+ localStorage.setItem('sm_session',em);badge();toast('Welcome back, '+u.name.split(' ')[0]+' 👋');location.hash='#/profile';return false}
+function registerPage(){var ref=new URLSearchParams(location.hash.split('?')[1]||'').get('ref')||'';
+ return '<div class="page"><section class="wrap"><form class="form" onsubmit="return doRegister(event)"><h2>📝 Register</h2><p class="sub center">Get ৳50 wallet bonus on signup 🎁</p><label>Full name</label><input id="name" required><label>Email</label><input id="email" type="email" required><label>WhatsApp / Telegram number</label><input id="phone" required placeholder="01XXXXXXXXX"><label>Password</label><input id="pass" type="password" required minlength="4"><label>Referral code (optional)</label><input id="ref" value="'+esc(ref)+'" placeholder="SMXXXXXX"><div class="err" id="err"></div><button class="btn red">Create Account</button><p class="center" style="margin-top:14px">Already have an account? <a href="#/login"><strong>Login</strong></a></p></form></section></div>'}
+function doRegister(e){e.preventDefault();var em=document.getElementById('email').value.trim().toLowerCase();var all=users();
+ if(all.find(function(x){return x.email===em})){document.getElementById('err').textContent='This email is already registered. Please login.';return false}
+ var u={name:document.getElementById('name').value.trim(),email:em,phone:document.getElementById('phone').value.trim(),pass:document.getElementById('pass').value,refCode:'SM'+Math.random().toString(36).slice(2,8).toUpperCase(),referredBy:document.getElementById('ref').value.trim().toUpperCase(),wallet:50,topups:[],joined:new Date().toLocaleDateString()};
+ all.push(u);setUsers(all);localStorage.setItem('sm_session',em);badge();toast('Account created 🎉 ৳50 wallet bonus added');location.hash='#/profile';return false}
+function logout(){localStorage.removeItem('sm_session');badge();toast('Logged out');location.hash='#/home'}
+function needLogin(){return '<div class="page"><section class="wrap center"><h2>🔐 Please login first</h2><p class="sub">This page needs your account.</p><a class="btn" href="#/login">Login</a> <a class="btn red" href="#/register">Register</a></section></div>'}
+function orderCard(o){var delivered=o.status==='Delivered'||o.deliveryLink;
+ return '<div class="box" style="margin-bottom:14px"><p><strong>'+o.id+'</strong> &nbsp;<span class="pill '+(delivered?'green':'')+'">'+esc(o.status)+'</span></p><p class="mut">'+esc(o.date)+'</p>'
+ +o.items.map(function(i){return '<p>• '+esc(i.name)+' × '+i.qty+' — '+tk(i.price*i.qty)+'</p>'}).join('')
+ +'<p>Total: <strong>'+tk(o.total)+'</strong> • Advance paid: '+tk(o.advance)+' via '+esc(o.method)+' • TrxID: '+esc(o.trxid)+'</p>'
+ +'<div class="note"><strong>📥 Delivery / Download:</strong> '+(o.deliveryLink?'<a class="btn" href="'+esc(o.deliveryLink)+'" target="_blank" rel="noopener">Download / Open Delivery</a>':'Your file or delivery link will appear here once the order is delivered. We will also message your WhatsApp/Telegram number.')+'</div></div>'}
+function profile(){var u=me();if(!u)return needLogin();var my=orders().filter(function(o){return o.email===u.email});
+ return '<div class="page"><section class="wrap"><h2>👤 My Profile</h2><p class="sub">Account, order history and deliveries.</p><div class="cols"><div class="box"><h3>'+esc(u.name)+'</h3><p class="mut">'+esc(u.email)+'<br>'+esc(u.phone)+'<br>Member since '+esc(u.joined||'')+'</p><p style="margin-top:10px">Wallet balance: <strong>'+tk(u.wallet||0)+'</strong></p><p>Referral code: <strong>'+esc(u.refCode)+'</strong></p><p style="margin-top:12px"><a class="btn" href="#/wallet">Wallet</a> <a class="btn line" href="#/refer">Refer</a> <button class="btn red" onclick="logout()">Logout</button></p></div>'
+ +'<div class="box"><h3>📦 Order Summary</h3><p class="big">'+my.length+'</p><p class="mut">total orders</p><p><a class="btn" href="#/shop">Order More</a></p></div></div>'
+ +'<h2 style="margin-top:34px">🧾 Order History & Delivery</h2>'+(my.length?my.map(orderCard).join(''):'<div class="box center"><p>No orders yet.</p><p><a class="btn" href="#/shop">Browse Shop</a></p></div>')+'</section></div>'}
+function wallet(){var u=me();if(!u)return needLogin();
+ return '<div class="page"><section class="wrap"><h2>👛 Wallet</h2><p class="sub">Bonus tiers: add ৳500+ get 5% • ৳1,000+ get 7% • ৳2,000+ get 10% bonus credit.</p><div class="band center"><p>Current balance</p><div class="big">'+tk(u.wallet||0)+'</div><p>Signup bonus ৳50 included for new accounts.</p></div>'
+ +payCards()+'<form class="form" style="margin-top:22px" onsubmit="return topup(event)"><h2>Add Money Request</h2><label>Amount (৳)</label><input id="amount" type="number" min="10" required><label>Method</label><select id="method"><option>bKash</option><option>Nagad</option></select><label>Your sender number</label><input id="sender" required placeholder="01XXXXXXXXX"><label>TrxID</label><input id="trxid" required><button class="btn">Submit Add Money</button><p class="mut center" style="margin-top:8px">Balance is credited after TrxID verification.</p></form>'
+ +((u.topups&&u.topups.length)?'<h2 style="margin-top:30px">Top-up History</h2>'+u.topups.map(function(t){return '<div class="box" style="margin-bottom:10px"><strong>'+tk(t.amount)+'</strong> via '+esc(t.method)+' • TrxID '+esc(t.trxid)+' <span class="pill">'+esc(t.status)+'</span><br><span class="mut">'+esc(t.date)+'</span></div>'}).join(''):'')+'</section></div>'}
+function topup(e){e.preventDefault();var u=me();var all=users();var x=all.find(function(y){return y.email===u.email});x.topups=x.topups||[];
+ x.topups.unshift({amount:+document.getElementById('amount').value,method:document.getElementById('method').value,sender:document.getElementById('sender').value,trxid:document.getElementById('trxid').value,status:'Pending verification',date:new Date().toLocaleString()});
+ setUsers(all);toast('Add money request submitted ✅');render();return false}
+function refer(){var u=me();if(!u)return needLogin();var link=location.origin+location.pathname+'#/register?ref='+u.refCode;
+ var count=users().filter(function(x){return x.referredBy===u.refCode}).length;
+ return '<div class="page"><section class="wrap"><h2>🎁 Refer & Earn</h2><p class="sub">Earn ৳50 wallet credit for each friend who signs up, plus credit after their first delivery.</p><div class="cols">'
+ +[['Share your link','Send your personal link to friends and business owners.'],['Friend registers','They get ৳50 signup wallet bonus too.'],['You earn credit','Wallet credit lands after verification / first delivery.']].map(function(s,i){return '<div class="box"><div class="num">'+(i+1)+'</div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>'}).join('')+'</div>'
+ +'<div class="box" style="margin-top:18px"><p>Your referral code: <strong class="big" style="font-size:28px">'+esc(u.refCode)+'</strong></p><label>Your referral link</label><input id="reflink" readonly value="'+esc(link)+'"><p style="margin-top:12px"><button class="btn" onclick="copyNum(document.getElementById(\'reflink\').value)">📋 Copy Link</button></p><p class="mut" style="margin-top:12px">Friends joined with your code: <strong>'+count+'</strong> • Wallet balance: <strong>'+tk(u.wallet||0)+'</strong></p></div></section></div>'}
+function faq(){var q=[['How do I place an order?','Add services to cart, checkout, pay 50% advance via bKash/Nagad and submit your sender number and TrxID. You can also use the Google Form or Telegram.'],['How much do I pay in advance?','Only 50% to start. The remaining 50% is paid after delivery.'],['Which payment methods do you accept?','bKash 01567471920 and Nagad 01330166146 via Send Money. Always share your TrxID.'],['Where do I get my delivery?','In your Profile → Order History → Delivery/Download section. The file or link appears there once delivered, and we also message your WhatsApp/Telegram.'],['How does the wallet bonus work?','New accounts get ৳50. Add-money bonus: ৳500+ = 5%, ৳1,000+ = 7%, ৳2,000+ = 10%, credited after TrxID verification.'],['Can I ask for changes?','Yes, reasonable revisions are included.']];
+ return '<div class="page"><section class="wrap"><h2>❓ FAQ</h2><p class="sub">Still unsure? Message us on Telegram.</p>'+q.map(function(x){return '<details><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>'}).join('')+'</section></div>'}
+function support(){return '<div class="page"><section class="wrap"><h2>🎧 Support</h2><p class="sub">We reply fast on Telegram. You can also send a ticket below.</p><div class="cols"><div class="box"><h3>✈️ Telegram</h3><p>Fastest support, Bangla or English.</p><p style="margin-top:10px"><a class="btn" href="'+TG+'" target="_blank" rel="noopener">@museaihelper_bot</a></p></div><div class="box"><h3>📝 Order Form</h3><p>Prefer a form? Place your order here.</p><p style="margin-top:10px"><a class="btn red" href="'+FORM+'" target="_blank" rel="noopener">Google Form</a></p></div><div class="box"><h3>💳 Payment Help</h3><p>bKash: '+BKASH+'<br>Nagad: '+NAGAD+'<br>Always keep your TrxID safe.</p></div></div>'
+ +'<form class="form" style="margin-top:22px" onsubmit="return ticket(event)"><h2>Send a Ticket</h2><label>Your email</label><input id="temail" type="email" required value="'+esc((me()||{}).email||'')+'"><label>Subject</label><input id="tsub" required><label>Message</label><textarea id="tmsg" rows="4" required></textarea><button class="btn">Send Ticket</button></form></section></div>'}
+function ticket(e){e.preventDefault();var t=ls('sm_tickets',[]);t.unshift({email:document.getElementById('temail').value,subject:document.getElementById('tsub').value,message:document.getElementById('tmsg').value,date:new Date().toLocaleString()});save('sm_tickets',t);toast('Ticket saved ✅ We will reply soon');e.target.reset();return false}
+function render(){document.getElementById('drawer').classList.remove('open');badge();
+ var h=(location.hash||'#/home').replace('#/','');var parts=h.split('?')[0].split('/');var page=parts[0]||'home';var arg=decodeURIComponent(parts[1]||'');
+ var html=page==='shop'?shop(arg):page==='product'?product(arg):page==='cart'?cartPage():page==='checkout'?checkout():page==='login'?loginPage():page==='register'?registerPage():page==='profile'?profile():page==='wallet'?wallet():page==='refer'?refer():page==='faq'?faq():page==='support'?support():home();
+ document.getElementById('app').innerHTML=html;window.scrollTo(0,0)}
+window.addEventListener('hashchange',render);render();
 </script>
 </body>
 </html>
