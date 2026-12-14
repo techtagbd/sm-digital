@@ -271,3 +271,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 setTimeout(addTools,800);
 })();
 </script>
+
+<script>
+/* Step 2.1 polish: readable dark surfaces + single Free Tools menu link. */
+(function(){
+var css=document.createElement('style');
+css.textContent='.iconbtn{background:#1a2236!important;color:#eef1f8!important}.marquee,.cat,.form,details,table,.drawer,.note,.faq{background:#121827!important;color:#eef1f8!important;border-color:#232b40!important}.cat{border:1px solid #232b40}.menu a{color:#eef1f8!important}.sub{color:#9aa6bf!important}.btn.ghost{background:#1a2236!important;color:#eef1f8!important;border:1px solid #2a3450}th,td{border-color:#232b40!important}';
+document.head.appendChild(css);
+function dedupe(){var links=document.querySelectorAll('header a[href="/tools.html"]');links.forEach(function(a,i){if(i>0)a.remove()})}
+setTimeout(dedupe,900);setTimeout(dedupe,2000);
+})();
+</script>
