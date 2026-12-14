@@ -136,3 +136,65 @@ col();genPass();genUuid();
 </script>
 </body>
 </html>
+
+<script>
+/* Step 3: Free Tools batch 2 (25 more client-side tools, 50 total). */
+(function(){
+const cards=document.getElementById('cards'),tools=document.getElementById('tools');
+function mk(id,ic,en,bn,desc,html){cards.insertAdjacentHTML('beforeend','<a class="card" href="#tool-'+id+'"><div class="ic">'+ic+'</div><h3>'+en+' · '+bn+'</h3><p>'+desc+'</p></a>');tools.insertAdjacentHTML('beforeend','<section class="tool" id="tool-'+id+'"><h2>'+ic+' '+en+' · '+bn+'</h2>'+html+'</section>')}
+const B=(fn,label)=>'<button class="btn" onclick="'+fn+'">'+label+'</button>';
+mk('hashtag','#️⃣','Hashtag Generator','হ্যাশট্যাগ জেনারেটর','Hashtags from keywords for social posts.','<input id="htIn" placeholder="digital marketing bangladesh"><button class="btn" onclick="ht()">Generate</button><div class="out" id="htOut"></div>');
+mk('username','👤','Username Generator','ইউজারনেম জেনারেটর','Unique username ideas.','<input id="unIn" placeholder="your name / keyword"><button class="btn" onclick="un()">Generate</button><div class="out" id="unOut"></div>');
+mk('bizname','💡','Business Name Generator','ব্যবসার নাম','Brandable business name ideas.','<input id="bzIn" placeholder="keyword e.g. digital"><button class="btn" onclick="bz()">Generate</button><div class="out" id="bzOut"></div>');
+mk('meta','🏷️','Meta Tag Generator','মেটা ট্যাগ জেনারেটর','SEO title, description and OG tags.','<input id="mtT" placeholder="Page title"><textarea id="mtD" placeholder="Description"></textarea><input id="mtU" placeholder="https://example.com"><button class="btn" onclick="mt()">Generate</button><div class="out" id="mtOut"></div>');
+mk('utm','🎯','UTM Link Builder','UTM লিংক বিল্ডার','Campaign tracking links.','<input id="utmU" placeholder="https://example.com"><div class="row"><input id="utmS" placeholder="source (facebook)"><input id="utmM" placeholder="medium (cpc)"></div><input id="utmC" placeholder="campaign"><button class="btn" onclick="utm()">Build Link</button><div class="out" id="utmOut"></div>');
+mk('yt','▶️','YouTube Thumbnail Downloader','ইউটিউব থাম্বনেইল','Get HD thumbnail from a video link.','<input id="ytIn" placeholder="YouTube video URL"><button class="btn" onclick="yt()">Get Thumbnail</button><div id="ytOut"></div>');
+mk('wifiqr','📶','WiFi QR Generator','WiFi QR জেনারেটর','Guests scan to join your WiFi.','<div class="row"><input id="wfS" placeholder="WiFi name (SSID)"><input id="wfP" placeholder="Password"></div><button class="btn" onclick="wf()">Generate</button><div><span id="wfBox" style="background:#fff;padding:12px;display:inline-block;border-radius:12px;margin-top:10px"></span></div>');
+mk('palette','🌈','Color Palette Generator','কালার প্যালেট','Random premium color palettes.','<button class="btn" onclick="pal()">Generate Palette</button><div class="out" id="palOut"></div>');
+mk('gradient','🎨','CSS Gradient Generator','CSS গ্রেডিয়েন্ট','Copy-ready CSS gradients.','<div class="row"><input type="color" id="gr1" value="#ff3b4e"><input type="color" id="gr2" value="#00c853"></div><button class="btn" onclick="gr()">Generate</button><div class="out" id="grOut"></div><div id="grPrev" style="height:90px;border-radius:12px;margin-top:10px"></div>');
+mk('shadow','🌫️','Box Shadow Generator','বক্স শ্যাডো','CSS box-shadow with preview.','<div class="row"><input type="number" id="shX" value="0"><input type="number" id="shY" value="10"></div><input type="number" id="shB" value="30"><button class="btn" onclick="sh()">Generate</button><div class="out" id="shOut"></div>');
+mk('favicon','⭐','Favicon Generator','ফ্যাভিকন জেনারেটর','Emoji favicon PNG download.','<input id="fvIn" value="🚀" maxlength="4"><button class="btn" onclick="fv()">Generate</button><div id="fvOut"></div>');
+mk('invoice','🧾','Invoice Generator','ইনভয়েস জেনারেটর','Simple printable invoice.','<div class="row"><input id="invFrom" placeholder="Your business"><input id="invTo" placeholder="Client name"></div><textarea id="invItems" placeholder="Item, qty, price (one per line)"></textarea><button class="btn" onclick="inv()">Create Invoice</button> <button class="btn o" onclick="window.print()">Print</button><div class="out" id="invOut"></div>');
+mk('pws','🛡️','Password Strength Checker','পাসওয়ার্ড শক্তি','Check password strength locally.','<input type="password" id="pwsIn" placeholder="Type password" oninput="pws()"><div class="out" id="pwsOut"></div>');
+mk('emailv','✉️','Email Validator','ইমেইল যাচাই','Validate email format.','<input id="emIn" placeholder="name@example.com" oninput="emv()"><div class="out" id="emOut"></div>');
+mk('bdphone','📱','BD Mobile Validator','মোবাইল নম্বর যাচাই','Validate Bangladeshi mobile numbers.','<input id="phIn" placeholder="01XXXXXXXXX" oninput="phv()"><div class="out" id="phOut"></div>');
+mk('binary','💻','Number Base Converter','সংখ্যা বেস কনভার্টার','Decimal, binary, hex, octal.','<input type="number" id="binIn" placeholder="Decimal number" oninput="bin()"><div class="out" id="binOut"></div>');
+mk('roman','🏛️','Roman Numeral Converter','রোমান সংখ্যা','Number to Roman numerals.','<input type="number" id="rmIn" placeholder="2026" oninput="rm()"><div class="out" id="rmOut"></div>');
+mk('morse','📡','Morse Code Converter','মোর্স কোড','Text to Morse code.','<input id="moIn" placeholder="SOS" oninput="mo()"><div class="out" id="moOut"></div>');
+mk('caesar','🔏','Caesar Cipher','সিজার সাইফার','Encode text with a shift.','<input id="caIn" placeholder="HELLO"><input type="number" id="caS" value="3"><button class="btn" onclick="ca()">Encode</button><div class="out" id="caOut"></div>');
+mk('jwt','🎫','JWT Decoder','JWT ডিকোডার','Decode JWT header and payload.','<textarea id="jwtIn" placeholder="Paste JWT"></textarea><button class="btn" onclick="jwt()">Decode</button><div class="out" id="jwtOut"></div>');
+mk('csvjson','📊','CSV to JSON','CSV থেকে JSON','Convert CSV rows to JSON.','<textarea id="csvIn" placeholder="name,price"></textarea><button class="btn" onclick="csv()">Convert</button><div class="out" id="csvOut"></div>');
+mk('img64','🖼️','Image to Base64','ছবি থেকে Base64','Convert an image to Base64 text.','<input type="file" id="i64In" accept="image/*"><button class="btn" onclick="i64()">Convert</button><textarea id="i64Out" rows="4"></textarea>');
+mk('gpa','🎓','GPA Calculator','GPA ক্যালকুলেটর','Average GPA from subject points.','<input id="gpaIn" placeholder="5,4.5,5,4" oninput="gpa()"><div class="out" id="gpaOut"></div>');
+mk('vat','🧮','VAT Calculator','ভ্যাট ক্যালকুলেটর','Add or extract VAT.','<div class="row"><input type="number" id="vatA" placeholder="Amount (BDT)"><input type="number" id="vatR" value="15" placeholder="VAT %"></div><button class="btn" onclick="vat()">Calculate</button><div class="out" id="vatOut"></div>');
+mk('countdown','⏳','Countdown Timer','কাউন্টডাউন','Days left to any date.','<input type="date" id="cdIn"><button class="btn" onclick="cd()">Start Countdown</button><div class="out" id="cdOut"></div>');
+mk('screen','🖥️','Screen and Browser Info','স্ক্রিন তথ্য','Your screen size and browser.','<button class="btn" onclick="scr()">Show Info</button><div class="out" id="scrOut"></div>');
+})();
+const G=id=>document.getElementById(id);
+function ht(){G('htOut').textContent=G('htIn').value.trim().split(/\s+/).filter(Boolean).map(w=>'#'+w.replace(/[^a-z0-9]/gi,'')).join(' ')}
+function un(){const b=G('unIn').value.toLowerCase().replace(/[^a-z0-9]/g,'')||'user';G('unOut').textContent=Array.from({length:8},()=>b+Math.floor(Math.random()*999)).join('\n')}
+function bz(){const b=G('bzIn').value||'Nova';G('bzOut').textContent=[b+'Hub',b+'ly',b+'ora','Get'+b,b+'Works',b+'Nest',b+'byte',b+'nova'].join('\n')}
+function mt(){G('mtOut').textContent='<title>'+G('mtT').value+'</title>\n<meta name="description" content="'+G('mtD').value+'">\n<meta property="og:title" content="'+G('mtT').value+'">\n<meta property="og:description" content="'+G('mtD').value+'">\n<meta property="og:url" content="'+G('mtU').value+'">'}
+function utm(){G('utmOut').textContent=G('utmU').value+'?utm_source='+encodeURIComponent(G('utmS').value)+'&utm_medium='+encodeURIComponent(G('utmM').value)+'&utm_campaign='+encodeURIComponent(G('utmC').value)}
+function yt(){const m=G('ytIn').value.match(/(?:v=|youtu\.be\/)([\w-]{11})/);G('ytOut').innerHTML=m?'<img class="prev" src="https://img.youtube.com/vi/'+m[1]+'/maxresdefault.jpg"><br><a class="btn g" href="https://img.youtube.com/vi/'+m[1]+'/maxresdefault.jpg" target="_blank">Open HD</a>':'Invalid YouTube URL'}
+function wf(){G('wfBox').innerHTML='';new QRCode(G('wfBox'),{text:'WIFI:T:WPA;S:'+G('wfS').value+';P:'+G('wfP').value+';;',width:200,height:200})}
+function pal(){const c=Array.from({length:5},()=>'#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0'));G('palOut').innerHTML=c.map(x=>'<span style="display:inline-block;background:'+x+';padding:22px 12px;margin:4px;border-radius:10px;color:#fff">'+x+'</span>').join('')}
+function gr(){const s='background:linear-gradient(135deg,'+G('gr1').value+','+G('gr2').value+');';G('grOut').textContent=s;G('grPrev').style.cssText='height:90px;border-radius:12px;margin-top:10px;'+s}
+function sh(){G('shOut').textContent='box-shadow: '+G('shX').value+'px '+G('shY').value+'px '+G('shB').value+'px rgba(0,0,0,.35);'}
+function fv(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.font='100px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(G('fvIn').value||'🚀',64,70);G('fvOut').innerHTML='<img src="'+c.toDataURL()+'" width="64"><br><a class="btn g" download="favicon.png" href="'+c.toDataURL()+'">Download PNG</a>'}
+function inv(){let total=0,rows=G('invItems').value.trim().split('\n').map(l=>{const p=l.split(',');const q=+p[1]||1,pr=+p[2]||0;total+=q*pr;return p[0]+' x'+q+' = BDT '+(q*pr)}).join('\n');G('invOut').textContent='INVOICE\nFrom: '+G('invFrom').value+'\nTo: '+G('invTo').value+'\n'+rows+'\nTOTAL: BDT '+total}
+function pws(){const s=G('pwsIn').value;let n=0;if(s.length>=8)n++;if(s.length>=12)n++;if(/[A-Z]/.test(s))n++;if(/[0-9]/.test(s))n++;if(/[^a-z0-9]/i.test(s))n++;G('pwsOut').textContent=['Very weak','Weak','Fair','Good','Strong','Excellent'][n]+' ('+n+'/5)'}
+function emv(){G('emOut').textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(G('emIn').value)?'✅ Valid email':'❌ Invalid email'}
+function phv(){G('phOut').textContent=/^(\+?880|0)1[3-9]\d{8}$/.test(G('phIn').value.trim())?'✅ Valid BD mobile':'❌ Invalid BD mobile'}
+function bin(){const n=parseInt(G('binIn').value);if(isNaN(n))return;G('binOut').textContent='Binary: '+n.toString(2)+'\nOctal: '+n.toString(8)+'\nHex: '+n.toString(16).toUpperCase()}
+function rm(){let n=+G('rmIn').value;const t=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let s='';for(const[v,r]of t){while(n>=v){s+=r;n-=v}}G('rmOut').textContent=s}
+function mo(){const m={a:'.-',b:'-...',c:'-.-.',d:'-..',e:'.',f:'..-.',g:'--.',h:'....',i:'..',j:'.---',k:'-.-',l:'.-..',m:'--',n:'-.',o:'---',p:'.--.',q:'--.-',r:'.-.',s:'...',t:'-',u:'..-',v:'...-',w:'.--',x:'-..-',y:'-.--',z:'--..',' ':'/'};G('moOut').textContent=G('moIn').value.toLowerCase().split('').map(c=>m[c]||'').join(' ')}
+function ca(){const s=+G('caS').value||0;G('caOut').textContent=G('caIn').value.replace(/[a-z]/gi,c=>{const b=c<='Z'?65:97;return String.fromCharCode((c.charCodeAt(0)-b+s)%26+b)})}
+function jwt(){try{const p=G('jwtIn').value.trim().split('.');G('jwtOut').textContent=JSON.stringify(JSON.parse(atob(p[0].replace(/-/g,'+').replace(/_/g,'/'))),null,2)+'\n'+JSON.stringify(JSON.parse(atob(p[1].replace(/-/g,'+').replace(/_/g,'/'))),null,2)}catch(e){G('jwtOut').textContent='Invalid JWT'}}
+function csv(){const lines=G('csvIn').value.trim().split('\n');if(lines.length<2)return;const h=lines[0].split(',');G('csvOut').textContent=JSON.stringify(lines.slice(1).map(l=>{const v=l.split(',');let o={};h.forEach((k,i)=>o[k.trim()]=v[i]);return o}),null,2)}
+function i64(){const f=G('i64In').files[0];if(!f)return;const r=new FileReader();r.onload=()=>G('i64Out').value=r.result;r.readAsDataURL(f)}
+function gpa(){const a=G('gpaIn').value.split(',').map(Number).filter(x=>!isNaN(x));if(a.length)G('gpaOut').textContent='GPA: '+(a.reduce((x,y)=>x+y,0)/a.length).toFixed(2)}
+function vat(){const a=+G('vatA').value,r=+G('vatR').value;G('vatOut').textContent='With VAT: BDT '+(a+a*r/100).toFixed(2)+' · VAT amount: BDT '+(a*r/100).toFixed(2)+' · Excluding VAT: BDT '+(a/(1+r/100)).toFixed(2)}
+function cd(){const d=new Date(G('cdIn').value)-new Date();G('cdOut').textContent=Math.ceil(d/864e5)+' days remaining'}
+function scr(){G('scrOut').textContent='Screen: '+screen.width+'x'+screen.height+'\nWindow: '+innerWidth+'x'+innerHeight+'\nBrowser: '+navigator.userAgent}
+</script>
