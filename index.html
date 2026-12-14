@@ -2,8 +2,128 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title></title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আলো ALO — Discover Bangladesh Beautifully</title>
+<meta name="description" content="ALO is an interactive guide to Bangladesh: destinations, seasons, food, Bengali phrases, itinerary planner and a quiz.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%2300642e'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%23f42a41'/%3E%3C/svg%3E">
+<style>
+:root{--green:#00642e;--red:#f42a41;--ink:#14231b;--mut:#5c6b62;--bg:#fffaf0;--card:#fff;--line:#e7ddc8;--gold:#e9a13b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+body.dark{--bg:#0d1712;--card:#16241b;--ink:#eef5ee;--mut:#a9bcae;--line:#2a3d30}
+a{color:var(--green);text-decoration:none}body.dark a{color:#7fd6a4}
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:auto;display:flex;align-items:center;gap:16px;padding:12px 20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:900;letter-spacing:.5px}.sun{width:42px;height:42px;border-radius:50%;background:var(--green);display:grid;place-items:center}.sun i{width:19px;height:19px;border-radius:50%;background:var(--red);display:block}
+.logo b{font-size:23px}.logo small{display:block;font-weight:600;color:var(--mut);letter-spacing:2.5px;font-size:10px}
+nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap;font-weight:650;font-size:14.5px}nav a{color:var(--ink)}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--green);color:#fff!important;padding:11px 18px;border-radius:999px;font-weight:750;font:inherit;font-size:14.5px}.btn:hover{filter:brightness(1.12)}.btn.red{background:var(--red)}.btn.ghost{background:transparent;color:var(--green)!important;border:1.5px solid var(--green)}body.dark .btn.ghost{color:#7fd6a4!important;border-color:#7fd6a4}.btn.small{padding:7px 13px;font-size:13.5px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#063d22 0%,#00642e 42%,#0a7a4b 65%,#e9a13b 130%);color:#fff}
+.hero:after{content:'';position:absolute;right:-130px;top:-130px;width:430px;height:430px;border-radius:50%;background:radial-gradient(circle,#f42a41 0 34%,#f42a4133 35% 55%,transparent 70%)}
+.hero-in{max-width:1180px;margin:auto;padding:78px 20px 66px;position:relative;z-index:2}
+.eyebrow{letter-spacing:3px;font-weight:800;font-size:12px;text-transform:uppercase;color:#ffd98a}
+h1{font-family:Georgia,serif;font-size:clamp(42px,7vw,76px);line-height:1.04;margin:12px 0 16px;max-width:820px}h1 .bn{color:#ffd98a}
+.lead{font-size:19px;max-width:680px;color:#eafff1}.hero .btn{margin:10px 8px 0 0}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}.stat{background:#ffffff1c;border:1px solid #ffffff38;border-radius:16px;padding:13px 18px;min-width:138px}.stat b{font-size:25px;display:block}.stat span{font-size:13px;color:#dff5e6}
+.marquee{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding:9px 0;font-weight:750}.marquee div{display:inline-block;animation:mq 26s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+main{max-width:1180px;margin:auto;padding:10px 20px 70px}section{padding:52px 0 8px}
+h2{font-family:Georgia,serif;font-size:clamp(29px,4vw,42px);margin:0 0 8px}.sub{color:var(--mut);max-width:720px;margin-top:0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.tools input{flex:1;min-width:230px;padding:13px 16px;border:1.5px solid var(--line);border-radius:999px;font:inherit;background:var(--card);color:var(--ink)}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;border-radius:999px;cursor:pointer;font:inherit;font-weight:700}.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 10px 28px #3a2c0012;transition:transform .2s}.card:hover{transform:translateY(-4px)}
+.art{height:148px;display:grid;place-items:center;font-size:64px;position:relative}.art span{position:absolute;left:14px;bottom:12px;background:#00000055;color:#fff;font-size:12px;font-weight:800;letter-spacing:1px;padding:4px 10px;border-radius:999px;text-transform:uppercase}
+.card .in{padding:17px 18px 19px}.card h3{margin:0;font-size:21px}.bnname{color:var(--mut);font-weight:650}.card p{color:var(--mut);font-size:14.5px;min-height:66px}.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:700}.meta i{font-style:normal;background:#00642e14;border:1px solid var(--line);padding:3px 9px;border-radius:999px}body.dark .meta i{background:#ffffff12}
+.card .row{display:flex;gap:8px;margin-top:15px}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.trip-item{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:10px 0}.trip-item button{border:0;background:none;color:var(--red);cursor:pointer;font:inherit;font-weight:800}
+.phrase{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px dashed var(--line);padding:11px 0}.phrase b{font-size:18px}.phrase small{display:block;color:var(--mut)}
+.seasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.season{border-radius:20px;padding:21px;color:#fff;min-height:178px}.season h3{margin:0 0 6px;font-size:22px}
+.food{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.food .panel{text-align:center}.food .ic{font-size:46px}
+.quiz button{display:block;width:100%;text-align:left;margin:9px 0;padding:13px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;font-weight:650}.quiz button.right{background:#dff5e6;border-color:var(--green);color:#063d22}.quiz button.wrong{background:#ffe1e4;border-color:var(--red);color:#6d0d18}
+dialog{border:0;border-radius:24px;max-width:620px;width:calc(100% - 32px);padding:0;background:var(--card);color:var(--ink)}dialog::backdrop{background:#06130bd9}.dlg-art{height:190px;display:grid;place-items:center;font-size:84px}.dlg-in{padding:24px 26px 28px}.dlg-in h3{font-family:Georgia,serif;font-size:34px;margin:0}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#14231b;color:#fff;padding:12px 20px;border-radius:999px;display:none;z-index:99;box-shadow:0 10px 30px #0005}
+footer{background:#063d22;color:#dff5e6;margin-top:60px}.foot{max-width:1180px;margin:auto;padding:38px 20px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+@media(max-width:820px){.two{grid-template-columns:1fr}nav{display:none}.hero-in{padding:54px 20px 48px}}
+</style>
 </head>
 <body>
+<header><div class="bar">
+<a class="logo" href="#top"><span class="sun"><i></i></span><span><b>আলো ALO</b><small>DISCOVER BANGLADESH</small></span></a>
+<nav><a href="#places">Places</a><a href="#plan">Trip planner</a><a href="#seasons">Seasons</a><a href="#food">Food</a><a href="#phrases">বাংলা phrases</a><a href="#quiz">Quiz</a></nav>
+<button class="btn ghost small" onclick="document.body.classList.toggle('dark')">🌙</button>
+<a class="btn small" href="#plan">My trip <span id="tripCount">0</span></a>
+</div></header>
+<div class="hero" id="top"><div class="hero-in">
+<div class="eyebrow">Rivers · Tea gardens · Mangrove forests · Ancient cities</div>
+<h1>বাংলাদেশকে নতুন <span class="bn">আলোয়</span> দেখুন।<br>Discover Bangladesh beautifully.</h1>
+<p class="lead">From the world’s largest mangrove forest to cloud-touched hills and a 120-kilometre beach — explore places, plan your route, learn a little বাংলা, and fall in love with the delta.</p>
+<a class="btn red" href="#places">Explore places ↓</a><button class="btn ghost" style="color:#fff!important;border-color:#fff" onclick="surprise()">🎲 Surprise me</button>
+<div class="stats"><div class="stat"><b>64</b><span>districts to explore</span></div><div class="stat"><b>700+</b><span>rivers in the delta</span></div><div class="stat"><b>6</b><span>seasons, six moods</span></div><div class="stat"><b>12</b><span>curated places below</span></div></div>
+</div></div>
+<div class="marquee"><div>ঢাকা ✦ কক্সবাজার ✦ সুন্দরবন ✦ সিলেট ✦ বান্দরবান ✦ সেন্টমার্টিন ✦ পাহাড়পুর ✦ সোনারগাঁও ✦ রাঙামাটি ✦ কুয়াকাটা ✦ শ্রীমঙ্গল ✦ মহাস্থানগড় ✦&nbsp;</div></div>
+<main>
+<section id="places"><h2>Where to next? কোথায় যাবেন?</h2><p class="sub">Search, filter by mood, open a place for details, and add it to your trip. Your plan is saved on this device.</p>
+<div class="tools"><input id="q" type="search" placeholder="Search places… e.g. beach, tea, ঢাকা, forest"></div>
+<div class="tools" id="chips"></div><div class="grid" id="grid"></div><p id="none" class="sub" style="display:none">No place matches — try another word or mood.</p></section>
+<section id="plan"><div class="two">
+<div class="panel"><h2>🧭 Your trip plan</h2><p class="sub">Add places above and build your own route across Bangladesh.</p><div id="trip"></div><p><b id="tripSummary"></b></p><button class="btn" onclick="copyTrip()">Copy itinerary</button> <button class="btn ghost" onclick="clearTrip()">Clear</button></div>
+<div class="panel"><h2>💡 Travel gently</h2><ul><li>Carry small notes; rickshaw and boat rides are often cash.</li><li>Dress modestly at religious and heritage sites.</li><li>Ask before photographing people — a smile and “ছবি তুলতে পারি?” go far.</li><li>Leave beaches and forests cleaner than you found them.</li><li>Try the local tea everywhere. Every district insists theirs is best.</li></ul></div>
+</div></section>
+<section id="seasons"><h2>Six seasons, six Bangladeshes</h2><p class="sub">Bangladesh traditionally counts six seasons — plan around the mood you want.</p><div class="seasons" id="seasonGrid"></div></section>
+<section id="food"><h2>Taste the delta 🍽️</h2><p class="sub">A journey here is also a menu. Start with these.</p><div class="food">
+<div class="panel"><div class="ic">🍛</div><h3>Kacchi biryani</h3><p>Fragrant layered rice and mutton — Old Dhaka’s legendary celebration dish.</p></div>
+<div class="panel"><div class="ic">🐟</div><h3>Ilish</h3><p>The beloved hilsa, queen of Bengali fish, best simply fried or in mustard.</p></div>
+<div class="panel"><div class="ic">🥘</div><h3>Bhuna khichuri</h3><p>Rainy-day rice and lentils with beef — monsoon comfort in a bowl.</p></div>
+<div class="panel"><div class="ic">🍮</div><h3>Mishti doi</h3><p>Sweet baked yoghurt, caramel-topped, from Bogura and beyond.</p></div>
+<div class="panel"><div class="ic">🍵</div><h3>Seven-layer tea</h3><p>Srimangal’s famous striped tea — as pretty as it is sweet.</p></div>
+</div></section>
+<section id="phrases"><div class="two">
+<div class="panel"><h2>🗣️ Say it in বাংলা</h2><p class="sub">Tap 🔊 to hear each phrase.</p><div id="phraseList"></div></div>
+<div class="panel quiz" id="quiz"><h2>🎯 Bangladesh quiz</h2><p class="sub" id="quizQ"></p><div id="quizOpts"></div><p><b id="quizScore"></b></p></div>
+</div></section>
+</main>
+<footer><div class="foot"><div><b style="font-size:22px">আলো ALO</b><br>Discover Bangladesh beautifully.</div><div>ঢাকা থেকে সেন্টমার্টিন —<br>every road tells a story.</div><div><a href="#places" style="color:#ffd98a">Places</a> · <a href="#plan" style="color:#ffd98a">Trip planner</a> · <a href="#top" style="color:#ffd98a">Back to top ↑</a></div></div></footer>
+<dialog id="dlg"></dialog><div id="toast"></div>
+<script>
+var PLACES=[
+{id:'dhaka',name:'Dhaka',bn:'ঢাকা',type:'City',icon:'🛺',g:'linear-gradient(135deg,#f42a41,#e9a13b)',days:2,best:'Nov–Feb',desc:'A whirlwind capital of rickshaws, river boats, Mughal forts and the world’s most joyful traffic.',high:['Old Dhaka food walk','Lalbagh Fort','Buriganga river at sunset','National Parliament House']},
+{id:'coxsbazar',name:"Cox's Bazar",bn:'কক্সবাজার',type:'Beach',icon:'🏖️',g:'linear-gradient(135deg,#0a7a9e,#37c8a3)',days:3,best:'Nov–Mar',desc:'One of the longest natural sea beaches on Earth — walk, swim, and watch the sun melt into the Bay of Bengal.',high:['Laboni & Sugandha beach','Himchari waterfalls','Marine Drive to Inani','Fresh seafood barbecue']},
+{id:'sundarbans',name:'Sundarbans',bn:'সুন্দরবন',type:'Forest',icon:'🐅',g:'linear-gradient(135deg,#063d22,#2e9e5b)',days:3,best:'Nov–Feb',desc:'The planet’s largest mangrove forest, home of the Bengal tiger, spotted deer and silent tidal rivers.',high:['Boat safari at dawn','Kotka & Karamjal','Birdwatching','Village honey collectors']},
+{id:'sylhet',name:'Sylhet',bn:'সিলেট',type:'Tea',icon:'🍃',g:'linear-gradient(135deg,#2e9e5b,#a8d94e)',days:2,best:'Oct–Mar',desc:'Emerald tea estates, shrines, and the turquoise waters of Ratargul swamp forest.',high:['Ratargul boat ride','Tea garden walks','Shah Jalal shrine','Jaflong stone river']},
+{id:'srimangal',name:'Srimangal',bn:'শ্রীমঙ্গল',type:'Tea',icon:'🍵',g:'linear-gradient(135deg,#57a773,#e9c46a)',days:2,best:'Year-round',desc:'The tea capital — rolling gardens, Lawachara rainforest and the famous seven-layer tea.',high:['Lawachara National Park','Seven-layer tea','Madhabpur Lake','Cycle through tea estates']},
+{id:'bandarban',name:'Bandarban',bn:'বান্দরবান',type:'Hills',icon:'⛰️',g:'linear-gradient(135deg,#355070,#6d9dc5)',days:3,best:'Oct–Mar',desc:'Clouds below your feet: Bangladesh’s highest hills, waterfalls and indigenous cultures.',high:['Nilgiri sunrise','Nafakhum waterfall','Golden Temple','Sangu river boat']},
+{id:'rangamati',name:'Rangamati',bn:'রাঙামাটি',type:'Hills',icon:'🛶',g:'linear-gradient(135deg,#1d7874,#7fc8bc)',days:2,best:'Oct–Mar',desc:'A lake town in the hills — Kaptai Lake, hanging bridge and colourful Chakma weaving.',high:['Kaptai Lake cruise','Hanging bridge','Tribal museum','Shuvolong waterfall']},
+{id:'saintmartin',name:'Saint Martin',bn:'সেন্টমার্টিন',type:'Beach',icon:'🏝️',g:'linear-gradient(135deg,#118ab2,#7fe0d4)',days:2,best:'Nov–Feb',desc:'Bangladesh’s only coral island — clear water, coconut palms and grilled fish under the stars.',high:['Chhera Dwip walk','Snorkelling','Sunset on West Beach','Coconut & seafood']},
+{id:'kuakata',name:'Kuakata',bn:'কুয়াকাটা',type:'Beach',icon:'🌅',g:'linear-gradient(135deg,#e76f51,#f4a261)',days:2,best:'Nov–Feb',desc:'The rare beach where you can watch both sunrise and sunset over the same sea.',high:['Sunrise & sunset point','Rakhine village','Fishing boats','Fatrar Char forest']},
+{id:'sonargaon',name:'Sonargaon',bn:'সোনারগাঁও',type:'Heritage',icon:'🏛️',g:'linear-gradient(135deg,#9c6644,#e9c46a)',days:1,best:'Nov–Feb',desc:'The ancient capital near Dhaka — folk art museum, Panam City’s ghostly mansions.',high:['Panam City','Folk Art Museum','Goaldi Mosque','Day trip from Dhaka']},
+{id:'paharpur',name:'Paharpur',bn:'পাহাড়পুর',type:'Heritage',icon:'🛕',g:'linear-gradient(135deg,#bc6c25,#dda15e)',days:1,best:'Nov–Feb',desc:'Somapura Mahavihara, a vast 8th-century Buddhist monastery and UNESCO World Heritage site.',high:['Great monastery ruins','Terracotta plaques','On-site museum','Combine with Mahasthangarh']},
+{id:'mahasthangarh',name:'Mahasthangarh',bn:'মহাস্থানগড়',type:'Heritage',icon:'🧱',g:'linear-gradient(135deg,#7f5539,#b08968)',days:1,best:'Nov–Feb',desc:'One of the oldest cities in Bengal, with ramparts, temples and two thousand years of stories.',high:['Ancient citadel walls','Govinda Bhita','Karatoya river','Bogura mishti doi']}
+];
+var TYPES=['All','Beach','Hills','Forest','Tea','Heritage','City'];
+var activeType='All',trip=[];try{trip=JSON.parse(localStorage.getItem('alo_trip')||'[]')}catch(e){trip=[]}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(function(){t.style.display='none'},3000)}
+function byId(id){return PLACES.filter(function(p){return p.id===id})[0]}
+function renderChips(){document.getElementById('chips').innerHTML=TYPES.map(function(t){return '<button class="chip'+(t===activeType?' on':'')+'" onclick="setType(\''+t+'\')">'+t+'</button>'}).join('')}
+function setType(t){activeType=t;renderChips();renderPlaces()}
+function renderPlaces(){var q=document.getElementById('q').value.trim().toLowerCase();var list=PLACES.filter(function(p){return (activeType==='All'||p.type===activeType)&&(!q||(p.name+' '+p.bn+' '+p.type+' '+p.desc).toLowerCase().indexOf(q)>=0)});document.getElementById('none').style.display=list.length?'none':'block';document.getElementById('grid').innerHTML=list.map(function(p){var inTrip=trip.indexOf(p.id)>=0;return '<article class="card"><div class="art" style="background:'+p.g+'">'+p.icon+'<span>'+p.type+'</span></div><div class="in"><h3>'+esc(p.name)+' <span class="bnname">'+esc(p.bn)+'</span></h3><p>'+esc(p.desc)+'</p><div class="meta"><i>🗓️ '+p.days+' day'+(p.days>1?'s':'')+'</i><i>☀️ Best: '+p.best+'</i></div><div class="row"><button class="btn small" onclick="openPlace(\''+p.id+'\')">Details</button><button class="btn small '+(inTrip?'red':'ghost')+'" onclick="toggleTrip(\''+p.id+'\')">'+(inTrip?'✓ In trip':'+ Add to trip')+'</button></div></div></article>'}).join('')}
+function openPlace(id){var p=byId(id);var d=document.getElementById('dlg');d.innerHTML='<div class="dlg-art" style="background:'+p.g+'">'+p.icon+'</div><div class="dlg-in"><h3>'+esc(p.name)+' <span class="bnname">'+esc(p.bn)+'</span></h3><p>'+esc(p.desc)+'</p><div class="meta"><i>'+p.type+'</i><i>🗓️ '+p.days+' days</i><i>☀️ Best: '+p.best+'</i></div><h4>Don’t miss</h4><ul>'+p.high.map(function(h){return '<li>'+esc(h)+'</li>'}).join('')+'</ul><button class="btn" onclick="toggleTrip(\''+p.id+'\');document.getElementById(\'dlg\').close()">'+(trip.indexOf(p.id)>=0?'Remove from trip':'+ Add to trip')+'</button> <button class="btn ghost" onclick="document.getElementById(\'dlg\').close()">Close</button></div>';d.showModal()}
+function toggleTrip(id){var i=trip.indexOf(id);if(i>=0){trip.splice(i,1);toast('Removed from your trip')}else{trip.push(id);toast(byId(id).name+' added to your trip 🧭')}try{localStorage.setItem('alo_trip',JSON.stringify(trip))}catch(e){}renderPlaces();renderTrip()}
+function renderTrip(){document.getElementById('tripCount').textContent=trip.length;var box=document.getElementById('trip');if(!trip.length){box.innerHTML='<p class="sub">Your trip is empty — add a place above and start dreaming.</p>';document.getElementById('tripSummary').textContent='';return}var days=0;box.innerHTML=trip.map(function(id,i){var p=byId(id);days+=p.days;return '<div class="trip-item"><span><b>'+(i+1)+'. '+p.icon+' '+esc(p.name)+'</b> <span class="bnname">'+esc(p.bn)+'</span> · '+p.days+'d</span><button onclick="toggleTrip(\''+p.id+'\')" aria-label="Remove">✕</button></div>'}).join('');document.getElementById('tripSummary').textContent='Total: '+trip.length+' places · about '+days+' days'}
+function copyTrip(){if(!trip.length){toast('Add a place first');return}var NL=String.fromCharCode(10);var text='আলো ALO — My Bangladesh trip'+NL+trip.map(function(id,i){var p=byId(id);return (i+1)+'. '+p.name+' ('+p.bn+') — '+p.days+' days, best '+p.best}).join(NL);if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){toast('Itinerary copied ✓')});else toast(text)}
+function clearTrip(){trip=[];try{localStorage.setItem('alo_trip','[]')}catch(e){}renderPlaces();renderTrip();toast('Trip cleared')}
+function surprise(){var p=PLACES[Math.floor(Math.random()*PLACES.length)];openPlace(p.id)}
+var SEASONS=[['🌸','Spring · বসন্ত','Feb–Mar','Flowers, mild evenings, Pohela Falgun colours.','#e56399'],['☀️','Summer · গ্রীষ্ম','Apr–May','Mangoes, jackfruit and dramatic afternoon storms.','#e9a13b'],['🌧️','Monsoon · বর্ষা','Jun–Jul','The delta turns emerald; rivers swell and rain sings on tin roofs.','#1d7874'],['🍂','Autumn · শরৎ','Aug–Sep','White kash flowers and big blue skies after the rain.','#6d9dc5'],['🌾','Late autumn · হেমন্ত','Oct–Nov','Harvest gold, Nabanna festivals, perfect travel weather begins.','#bc6c25'],['❄️','Winter · শীত','Dec–Jan','Cool mornings, date-palm juice, pitha season — peak exploring.','#355070']];
+document.getElementById('seasonGrid').innerHTML=SEASONS.map(function(s){return '<div class="season" style="background:linear-gradient(150deg,'+s[4]+',#14231b)"><h3>'+s[0]+' '+s[1]+'</h3><b>'+s[2]+'</b><p>'+s[3]+'</p></div>'}).join('');
+var PHRASES=[['আসসালামু আলাইকুম','Assalamu alaikum','Hello / peace be upon you'],['ধন্যবাদ','Dhonnobad','Thank you'],['আপনি কেমন আছেন?','Apni kemon achhen?','How are you?'],['আমি বাংলাদেশ ভালোবাসি','Ami Bangladesh bhalobashi','I love Bangladesh'],['এটা কত টাকা?','Eta koto taka?','How much is this?'],['ছবি তুলতে পারি?','Chhobi tulte pari?','May I take a photo?'],['আবার দেখা হবে','Abar dekha hobe','See you again']];
+document.getElementById('phraseList').innerHTML=PHRASES.map(function(p,i){return '<div class="phrase"><div><b>'+p[0]+'</b><small>'+p[1]+' — '+p[2]+'</small></div><button class="btn ghost small" onclick="speakPhrase('+i+')">🔊 Hear</button></div>'}).join('');
+function speakPhrase(i){try{var u=new SpeechSynthesisUtterance(PHRASES[i][0]);u.lang='bn-BD';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast(PHRASES[i][1])}}
+var QUIZ=[{q:'Which is the world’s largest mangrove forest?',o:['Sundarbans','Lawachara','Ratargul'],a:0},{q:'How many seasons does Bangladesh traditionally count?',o:['Four','Six','Twelve'],a:1},{q:'Saint Martin is famous as Bangladesh’s only…?',o:['Tea island','Coral island','River island'],a:1},{q:'Which beach lets you see both sunrise and sunset over the sea?',o:["Cox's Bazar",'Kuakata','Inani'],a:1}];
+var qi=0,score=0;
+function renderQuiz(){var box=document.getElementById('quizOpts');if(qi>=QUIZ.length){document.getElementById('quizQ').textContent='Quiz complete!';box.innerHTML='<button onclick="qi=0;score=0;renderQuiz()">↻ Play again</button>';document.getElementById('quizScore').textContent='Score: '+score+' / '+QUIZ.length+(score===QUIZ.length?' — perfect, আপনি একজন সত্যিকারের ভ্রমণকারী! 🏆':'');return}var item=QUIZ[qi];document.getElementById('quizQ').textContent=(qi+1)+'. '+item.q;document.getElementById('quizScore').textContent='Score: '+score;box.innerHTML=item.o.map(function(o,i){return '<button onclick="answerQuiz(this,'+i+')">'+esc(o)+'</button>'}).join('')}
+function answerQuiz(btn,i){var item=QUIZ[qi];var btns=document.querySelectorAll('#quizOpts button');btns.forEach(function(b){b.disabled=true});btns[item.a].classList.add('right');if(i===item.a){score++}else{btn.classList.add('wrong')}setTimeout(function(){qi++;renderQuiz()},1100)}
+document.getElementById('q').addEventListener('input',renderPlaces);
+renderChips();renderPlaces();renderTrip();renderQuiz();
+</script>
 </body>
 </html>
