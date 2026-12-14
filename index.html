@@ -282,3 +282,59 @@ function dedupe(){var links=document.querySelectorAll('header a[href="/tools.htm
 setTimeout(dedupe,900);setTimeout(dedupe,2000);
 })();
 </script>
+
+<script>
+/* Step 7: Homepage premium redesign + support chat + SEO. Additive only. */
+(function(){
+function meta(name,content,prop){if(document.querySelector((prop?'meta[property="':'meta[name="')+name+'"]'))return;var m=document.createElement('meta');if(prop)m.setAttribute('property',name);else m.name=name;m.content=content;document.head.appendChild(m)}
+meta('description','SM DIGITAL Bangladesh: premium subscriptions, boosting, AI tools and 100 free online tools. Pay with bKash, Nagad or Rocket.');
+meta('keywords','SM DIGITAL, ChatGPT Plus Bangladesh, Netflix Bangladesh, Canva Pro, CapCut Pro, free tools, bKash');
+meta('og:title','SM DIGITAL - Premium Digital Services in Bangladesh',1);
+meta('og:description','Premium services and 100 free tools. Pay with bKash, Nagad or Rocket.',1);
+meta('og:type','website',1);meta('og:url','https://sm-digital-wine.vercel.app/',1);
+meta('twitter:card','summary');
+if(!document.querySelector('link[rel="canonical"]')){var l=document.createElement('link');l.rel='canonical';l.href='https://sm-digital-wine.vercel.app/';document.head.appendChild(l)}
+if(!document.getElementById('smSchema')){var s=document.createElement('script');s.id='smSchema';s.type='application/ld+json';s.textContent=JSON.stringify({'@context':'https://schema.org','@type':'LocalBusiness',name:'SM DIGITAL',url:'https://sm-digital-wine.vercel.app',areaServed:'BD',sameAs:['https://t.me/smdigitalbd']});document.head.appendChild(s)}
+var css=document.createElement('style');
+css.textContent='#smHero{max-width:1140px;margin:26px auto;padding:0 18px}#smHero .in{background:linear-gradient(135deg,#151b2a,#0b0f18);border:1px solid #2a3450;border-radius:24px;padding:38px 28px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45)}#smHero h2{font-size:clamp(28px,5vw,46px);color:#fff;margin:10px 0}#smHero h2 span{background:linear-gradient(90deg,#f5c451,#ff3b4e,#00c853);-webkit-background-clip:text;background-clip:text;color:transparent}#smHero p{color:#9aa6bf;max-width:720px;margin:auto}#smHero .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:26px 0}#smHero .st{background:#10141f;border:1px solid #232b40;border-radius:16px;padding:18px;color:#9aa6bf}#smHero .st b{display:block;font-size:28px;color:#f5c451}#smHero .cta{display:inline-block;margin:6px;padding:14px 22px;border-radius:14px;font-weight:900;text-decoration:none}#smChatBtn{position:fixed;left:16px;bottom:22px;z-index:9999;background:linear-gradient(135deg,#00c853,#007a33);color:#fff;border:0;padding:14px 18px;border-radius:999px;font-weight:900;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.5)}#smChat{position:fixed;left:16px;bottom:84px;z-index:9999;width:min(340px,calc(100vw - 32px));background:#10141f;color:#eef1f8;border:1px solid #2a3450;border-radius:18px;overflow:hidden;display:none;box-shadow:0 24px 60px rgba(0,0,0,.55)}#smChat .hd{background:linear-gradient(135deg,#ff3b4e,#b3122a);padding:14px 16px;font-weight:900}#smChat .bd{padding:14px;max-height:300px;overflow:auto;font-size:14px;line-height:1.55}#smChat .msg{background:#1a2236;border-radius:12px;padding:10px 12px;margin:8px 0}#smChat .q{display:inline-block;background:#151b2a;border:1px solid #2a3450;color:#f5c451;border-radius:999px;padding:7px 11px;margin:3px;cursor:pointer;font-size:13px}#smChat .ft{display:flex;gap:8px;padding:12px;border-top:1px solid #232b40}#smChat input{flex:1;background:#0b0f18;color:#fff;border:1px solid #2a3450;border-radius:10px;padding:10px}#smChat .send{background:#00c853;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:900;cursor:pointer}';
+document.head.appendChild(css);
+function hero(){
+ var home=!location.hash||location.hash==='#/'||location.hash==='#';
+ if(!home||document.getElementById('smHero'))return;
+ var sec=document.createElement('section');sec.id='smHero';
+ sec.innerHTML='<div class="in"><div style="color:#f5c451;font-weight:900">👑 PREMIUM · প্রিমিয়াম</div><h2>Digital Services + <span>100 Free Tools</span></h2><p>বাংলাদেশের জন্য প্রিমিয়াম সাবস্ক্রিপশন, বুস্টিং ও ১০০টি ফ্রি অনলাইন টুল — বিকাশ, নগদ ও রকেটে পেমেন্ট করুন।</p><div class="stats"><div class="st"><b>100</b>Free Tools · ফ্রি টুল</div><div class="st"><b>8</b>Premium Services</div><div class="st"><b>৳49</b>Starting Price</div><div class="st"><b>BN+EN</b>Local Support</div></div><a class="cta" style="background:linear-gradient(135deg,#f5c451,#d98a00);color:#111" href="/premium.html">👑 Premium Packages</a><a class="cta" style="background:linear-gradient(135deg,#ff3b4e,#b3122a);color:#fff" href="/tools.html">🛠️ 100 Free Tools</a><a class="cta" style="background:#1a2236;color:#fff;border:1px solid #2a3450" href="/#/shop">🛒 Shop Services</a></div>';
+ var anchor=document.querySelector('.marquee')||document.querySelector('.hero');
+ if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(sec,anchor.nextSibling);else document.body.insertBefore(sec,document.body.firstChild);
+}
+function drawerLinks(){
+ document.querySelectorAll('.drawer').forEach(function(d){
+  if(!d.querySelector('a[href="/tools.html"]')){var a=document.createElement('a');a.href='/tools.html';a.textContent='🛠️ Free Tools · ফ্রি টুলস';d.appendChild(a)}
+  if(!d.querySelector('a[href="/premium.html"]')){var b=document.createElement('a');b.href='/premium.html';b.textContent='👑 Premium Services';d.appendChild(b)}
+ });
+}
+function chat(){
+ if(document.getElementById('smChatBtn'))return;
+ var btn=document.createElement('button');btn.id='smChatBtn';btn.textContent='💬 Support · সাপোর্ট';
+ var box=document.createElement('div');box.id='smChat';
+ box.innerHTML='<div class="hd">💬 SM DIGITAL Support</div><div class="bd" id="smChatBd"><div class="msg">আসসালামু আলাইকুম! 👋 How can we help? কিভাবে সাহায্য করতে পারি?</div><span class="q" data-q="price">💰 Prices</span><span class="q" data-q="payment">📱 Payment</span><span class="q" data-q="delivery">🚀 Delivery</span><span class="q" data-q="tools">🛠️ Free Tools</span><span class="q" data-q="premium">👑 Premium</span></div><div class="ft"><input id="smChatIn" placeholder="Type your question..."><button class="send" id="smChatSend">Send</button></div><div style="padding:0 14px 14px"><a href="https://t.me/smdigitalbd" target="_blank" rel="noopener" style="color:#f5c451;font-weight:800">✈️ Chat on Telegram →</a></div>';
+ document.body.appendChild(btn);document.body.appendChild(box);
+ btn.onclick=function(){box.style.display=box.style.display==='block'?'none':'block'};
+ function reply(q){
+  q=(q||'').toLowerCase();var a='Thanks! For a human reply, message us on Telegram: t.me/smdigitalbd ✈️';
+  if(/price|দাম|cost/.test(q))a='Prices start at ৳49/month (Telegram Premium). ChatGPT Plus ৳349, Netflix ৳449, Canva Pro ৳149. See all on the Premium page: /premium.html';
+  else if(/pay|bkash|nagad|rocket|পেমেন্ট|বিকাশ/.test(q))a='We accept bKash, Nagad and Rocket. Payment numbers appear at checkout — pay, then submit your transaction ID.';
+  else if(/deliver|delivery|time|ডেলিভারি/.test(q))a='Orders are processed after payment verification. For updates, message Telegram support with your order details.';
+  else if(/tool|টুল/.test(q))a='We have 100 free tools — no sign-up! Open /tools.html 🛠️';
+  else if(/premium|bundle|package/.test(q))a='Check Essential, Creator Pack and Business Pro on /premium.html 👑 Ask Telegram support for bundle pricing.';
+  else if(/refund|রিফান্ড/.test(q))a='Please contact Telegram support with your order details so the team can check your case.';
+  var bd=document.getElementById('smChatBd');var d=document.createElement('div');d.className='msg';d.textContent=a;bd.appendChild(d);bd.scrollTop=bd.scrollHeight;
+ }
+ box.querySelectorAll('.q').forEach(function(el){el.onclick=function(){reply(el.dataset.q)}});
+ document.getElementById('smChatSend').onclick=function(){var i=document.getElementById('smChatIn');reply(i.value);i.value=''};
+ document.getElementById('smChatIn').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('smChatSend').click()});
+}
+function run(){hero();drawerLinks();chat()}
+run();setInterval(run,1200);
+window.addEventListener('hashchange',function(){setTimeout(run,300)});
+})();
+</script>
