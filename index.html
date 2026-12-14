@@ -244,3 +244,30 @@ syncOrders=function(){var token=localStorage.getItem('sm_sb_token');var u=me();i
  if(changed){setOrders(local);if((location.hash||'').includes('profile'))render()}}).catch(function(e){console.warn('Order sync failed',e)})};
 if((location.hash||'').includes('profile')){render();setTimeout(syncOrders,100)}
 </script>
+
+<script>
+/* Step 2 (Master Project): Dark premium theme + Free Tools link. Additive only - no existing data, keys or logic changed. */
+(function(){
+var css=document.createElement('style');
+css.textContent=[
+'body{background:#07090f!important;color:#eef1f8!important}',
+'header,nav,.nav,.topbar{background:rgba(10,13,22,.96)!important;color:#eef1f8!important;border-bottom:1px solid #232b40}',
+'header a,nav a{color:#eef1f8!important}',
+'footer,.footer{background:#0a0d16!important;color:#9aa6bf!important;border-top:1px solid #232b40}',
+'footer a,.footer a{color:#f5c451!important}',
+'.card,.svc,.service,.product,.plan,.box,.panel{background:#121827!important;color:#eef1f8!important;border:1px solid #232b40!important;border-radius:16px!important;box-shadow:0 10px 30px rgba(0,0,0,.35)}',
+'.card p,.svc p,.service p,.product p{color:#9aa6bf!important}',
+'input,select,textarea{background:#0b0f18!important;color:#eef1f8!important;border:1px solid #2a3450!important}',
+'a{transition:.15s}',
+'#smToolsBtn{position:fixed;right:16px;bottom:88px;z-index:9999;background:linear-gradient(135deg,#f5c451,#ff3b4e);color:#111!important;font-weight:800;padding:13px 18px;border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.5);text-decoration:none;font-size:15px}',
+'#smToolsBtn:hover{transform:translateY(-2px)}'
+].join('\n');
+document.head.appendChild(css);
+function addTools(){
+ if(!document.getElementById('smToolsBtn')){var b=document.createElement('a');b.id='smToolsBtn';b.href='/tools.html';b.textContent='🛠️ Free Tools · ফ্রি টুলস';document.body.appendChild(b)}
+ document.querySelectorAll('nav,header,.nav').forEach(function(n){if(!n.querySelector('a[href="/tools.html"]')){var a=document.createElement('a');a.href='/tools.html';a.textContent='🛠️ Free Tools';a.style.cssText='color:#f5c451;font-weight:800;margin:0 10px';n.appendChild(a)}});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addTools);else addTools();
+setTimeout(addTools,800);
+})();
+</script>
