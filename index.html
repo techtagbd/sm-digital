@@ -49,7 +49,9 @@ a{color:inherit;text-decoration:none}
 .orb.r{width:260px;height:260px;background:#8f1220;top:34%;right:-110px;animation-delay:-6s}
 .orb.g2{width:280px;height:280px;background:#005c33;bottom:-110px;left:32%;animation-delay:-3s}
 @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(46px,36px) scale(1.14)}}
-@media (prefers-reduced-motion:reduce){.orb,.ticker-track,.float-anim{animation:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1!important;transform:none!important}}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+  .search:focus-within{border-color:rgba(0,230,118,.55);box-shadow:0 0 0 3px rgba(0,230,118,.18)}
 /* header */
 header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:10px;padding:10px 0}
