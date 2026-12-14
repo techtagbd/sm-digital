@@ -158,7 +158,7 @@ footer .f-links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margi
 /* floating */
 .float-tg{position:fixed;right:16px;bottom:18px;z-index:60;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#2aabee,#229ed9);color:#fff;font-weight:800;font-size:14px;padding:13px 18px;border-radius:99px;box-shadow:0 12px 28px rgba(34,158,217,.5);animation:floaty 3s ease-in-out infinite}
 .toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);background:#0c2e1f;color:#d9ffe9;border:1px solid rgba(0,230,118,.5);padding:11px 20px;border-radius:99px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:70;box-shadow:var(--shadow);max-width:92vw;text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.show{opacity:1;transform:translate(-50%,0)} /* mobile sticky order bar */ .mobile-cta{display:none} @media(max-width:640px){ body{padding-bottom:76px} .float-tg{display:none} .mobile-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg2) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)} .mobile-cta a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;font-weight:800;font-size:15px} .mobile-cta .cta-order{background:linear-gradient(135deg,var(--red2),var(--red));color:#fff} .mobile-cta .cta-tg{background:#229ed9;color:#fff} }
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .55s,transform .55s}
 .reveal.in{opacity:1;transform:none}
 </style>
@@ -481,5 +481,5 @@ window.addEventListener('load', async function(){
   }catch(e){ b.style.display='none'; }
 });
 </script>
-</body>
+<div class="mobile-cta"><a class="cta-order" href="https://docs.google.com/forms/d/e/1FAIpQLSc_dDFbzC2plCIbTd0skL_w6rn9Gwgb6gQZVCZ2m9UDC925vw/viewform" target="_blank" rel="noopener">🛒 অর্ডার করুন</a><a class="cta-tg" href="https://t.me/museaihelper_bot" target="_blank" rel="noopener">💬 Telegram</a></div> </body>
 </html>
