@@ -191,3 +191,14 @@ window.addEventListener('hashchange',render);render();
 </script>
 </body>
 </html>
+
+<script>
+/* Supabase sync: registrations and orders are also saved to the real database */
+var SB_URL='https://cnikirfyxvcsvnbljmur.supabase.co';
+var SB_KEY='sb_publishable_TiVPmlbFRSs7O4lxQxIRUw_a8Aqw1Ol';
+function sbInsert(table,row){return fetch(SB_URL+'/rest/v1/'+table,{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(row)}).then(function(r){if(!r.ok)console.warn('Supabase insert failed',table,r.status)}).catch(function(e){console.warn('Supabase offline',e)})}
+var _doRegister=doRegister;
+doRegister=function(e){var before=users().length;var r=_doRegister(e);var all=users();if(all.length>before){var u=all[all.length-1];sbInsert('users',{name:u.name,email:u.email,phone:u.phone,referral_code:u.refCode,referred_by:u.referredBy,wallet:u.wallet})}return r};
+var _placeOrder=placeOrder;
+placeOrder=function(e){var before=orders().length;var r=_placeOrder(e);var all=orders();if(all.length>before){var o=all[0];sbInsert('orders',{id:o.id,user_email:o.email,items:o.items,total:o.total,advance:o.advance,method:o.method,sender_number:o.sender,trxid:o.trxid,contact_email:o.contactEmail,contact_number:o.contact,note:o.note,status:o.status,delivery_link:o.deliveryLink||''})}return r};
+</script>
