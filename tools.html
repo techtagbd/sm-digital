@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Tools - SM DIGITAL</title>
+<meta name="description" content="Free online tools by SM DIGITAL Bangladesh: word counter, password generator, QR generator, image compressor, calculators and more. No sign-up, runs in your browser.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#07090f;--panel:#10141f;--panel2:#151b2a;--line:#232b40;--txt:#eef1f8;--mut:#9aa6bf;--red:#ff3b4e;--grn:#00c853;--gold:#f5c451;--r:16px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,'Segoe UI',Roboto,'Noto Sans Bengali',sans-serif;background:radial-gradient(900px 500px at 80% -10%,rgba(255,59,78,.18),transparent),radial-gradient(800px 500px at 0 0,rgba(0,200,83,.14),transparent),var(--bg);color:var(--txt)}
+a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
+.logo{font-weight:900;font-size:24px}.logo span{color:var(--red)}.logo i{color:var(--grn);font-style:normal}
+.btn{background:linear-gradient(135deg,var(--red),#b3122a);color:#fff;border:0;padding:11px 18px;border-radius:12px;font-weight:700;cursor:pointer;display:inline-block}
+.btn.g{background:linear-gradient(135deg,var(--grn),#007a33)}.btn.o{background:var(--panel2);border:1px solid var(--line)}
+.hero{text-align:center;padding:44px 10px 26px}.hero h1{font-size:clamp(30px,6vw,54px);margin:0 0 10px}.hero h1 span{background:linear-gradient(90deg,var(--gold),var(--red),var(--grn));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);max-width:680px;margin:auto}
+.search{width:100%;max-width:560px;margin:24px auto 0;display:block;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:26px 0}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:20px}.card:hover{border-color:var(--gold)}
+.card .ic{font-size:30px}.card h3{margin:10px 0 6px}.card p{color:var(--mut);font-size:14px;margin:0}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin:18px 0;scroll-margin-top:20px}
+.tool h2{margin:0 0 14px;font-size:22px}textarea,input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b0f18;color:var(--txt);margin:6px 0;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.row{grid-template-columns:1fr}}
+.out{background:#0b0f18;border:1px dashed var(--line);border-radius:10px;padding:14px;word-break:break-word;white-space:pre-wrap;min-height:24px;margin:10px 0}
+footer{text-align:center;color:var(--mut);padding:36px 10px;font-size:14px}
+#qrbox{background:#fff;padding:14px;border-radius:12px;display:inline-block;margin-top:10px}img.prev{max-width:100%;border-radius:12px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="logo" href="/">SM <span>DIGITAL</span> <i>.</i></a>
+<div><button class="btn o" onclick="toggleLang()" id="langBtn">বাংলা</button> <a class="btn" href="/#/shop" data-en="Shop Services" data-bn="সার্ভিস কিনুন">Shop Services</a></div>
+</header>
+<section class="hero">
+<h1><span data-en="Free Tools, Premium Quality" data-bn="ফ্রি টুলস, প্রিমিয়াম কোয়ালিটি">Free Tools, Premium Quality</span></h1>
+<p data-en="100% free, no sign-up. Every tool runs privately in your browser." data-bn="১০০% ফ্রি, সাইন-আপ লাগবে না। সব টুল আপনার ব্রাউজারেই চলে।">100% free, no sign-up. Every tool runs privately in your browser.</p>
+<input class="search" id="q" placeholder="Search tools... / টুল খুঁজুন..." oninput="renderCards()">
+</section>
+<div class="grid" id="cards"></div>
+<div id="tools"></div>
+<footer>© 2026 SM DIGITAL - Bangladesh<br><a href="/">Home</a> · <a href="/#/shop">Shop</a> · <a href="https://t.me/smdigitalbd" target="_blank" rel="noopener">Telegram Support</a></footer>
+</div>
+<script>
+let LANG='en';
+function toggleLang(){LANG=LANG==='en'?'bn':'en';document.getElementById('langBtn').textContent=LANG==='en'?'বাংলা':'English';document.querySelectorAll('[data-en]').forEach(e=>{e.textContent=e.dataset[LANG]});renderCards()}
+const T=[
+['word','📝','Word Counter','শব্দ গণনা','Count words, characters and reading time.','শব্দ, অক্ষর ও পড়ার সময় গণনা করুন।'],
+['pass','🔐','Password Generator','পাসওয়ার্ড জেনারেটর','Strong random passwords, generated locally.','শক্তিশালী র‍্যান্ডম পাসওয়ার্ড তৈরি করুন।'],
+['qr','🔳','QR Code Generator','QR কোড জেনারেটর','Turn any link or text into a QR code.','লিংক বা লেখা থেকে QR কোড বানান।'],
+['img','🖼️','Image Compressor and Converter','ছবি কমপ্রেস ও কনভার্ট','Compress and convert JPG, PNG, WebP.','ব্রাউজারেই ছবি কমপ্রেস ও কনভার্ট করুন।'],
+['case','🔠','Case Converter','কেস কনভার্টার','UPPER, lower, Title Case and more.','বড় ও ছোট হাতের লেখায় রূপান্তর।'],
+['slug','🔗','Slug Generator','স্লাগ জেনারেটর','SEO-friendly URL slugs from any title.','টাইটেল থেকে SEO URL স্লাগ।'],
+['b64','🧩','Base64 Encode / Decode','Base64 এনকোড / ডিকোড','Encode and decode Base64 text.','Base64 এনকোড ও ডিকোড করুন।'],
+['url','🌐','URL Encode / Decode','URL এনকোড / ডিকোড','Encode and decode URLs safely.','URL এনকোড ও ডিকোড করুন।'],
+['json','{ }','JSON Formatter','JSON ফরম্যাটার','Format and validate JSON instantly.','JSON ফরম্যাট ও যাচাই করুন।'],
+['hash','🔑','SHA-256 Hash Generator','SHA-256 হ্যাশ','Hash any text with SHA-256.','লেখার SHA-256 হ্যাশ বানান।'],
+['uuid','🆔','UUID Generator','UUID জেনারেটর','Generate random UUID v4 values.','র‍্যান্ডম UUID তৈরি করুন।'],
+['color','🎨','Color Converter','কালার কনভার্টার','HEX to RGB conversion with preview.','HEX ও RGB রঙ রূপান্তর।'],
+['age','🎂','Age Calculator','বয়স ক্যালকুলেটর','Exact age in years, months, days.','বছর, মাস ও দিনে সঠিক বয়স।'],
+['bmi','⚖️','BMI Calculator','BMI ক্যালকুলেটর','Body Mass Index with category.','স্বাস্থ্য বিভাগসহ BMI জানুন।'],
+['pct','％','Percentage Calculator','শতকরা ক্যালকুলেটর','Percentage calculations made easy.','শতকরা হিসাব করুন।'],
+['disc','🏷️','Discount Calculator','ডিসকাউন্ট ক্যালকুলেটর','Final price after discount.','ডিসকাউন্টের পর দাম জানুন।'],
+['emi','🏦','Loan / EMI Calculator','লোন / EMI ক্যালকুলেটর','Monthly EMI for any loan.','মাসিক EMI হিসাব করুন।'],
+['unit','📏','Unit Converter','একক কনভার্টার','Length, weight, temperature.','দৈর্ঘ্য, ওজন, তাপমাত্রা রূপান্তর।'],
+['datediff','📅','Date Difference','তারিখের পার্থক্য','Days between two dates.','দুটি তারিখের পার্থক্য জানুন।'],
+['wa','💬','WhatsApp Link Generator','WhatsApp লিংক','Create wa.me chat links.','WhatsApp চ্যাট লিংক বানান।'],
+['bnnum','🔢','Bangla Number Converter','বাংলা সংখ্যা কনভার্টার','English digits to Bangla digits.','ইংরেজি ও বাংলা সংখ্যা রূপান্তর।'],
+['rand','🎲','Random Number Generator','র‍্যান্ডম সংখ্যা','Random numbers in any range.','র‍্যান্ডম সংখ্যা নিন।'],
+['lorem','📄','Lorem Ipsum Generator','লোরেম ইপসাম','Placeholder text for designs.','ডিজাইনের জন্য প্লেসহোল্ডার লেখা।'],
+['tts','🔊','Text to Speech','লেখা থেকে কণ্ঠ','Listen to any text aloud.','যেকোনো লেখা শুনুন।'],
+['stop','⏱️','Stopwatch','স্টপওয়াচ','Simple accurate stopwatch.','সহজ স্টপওয়াচ।']];
+function renderCards(){const q=(document.getElementById('q').value||'').toLowerCase();document.getElementById('cards').innerHTML=T.filter(t=>(t[2]+t[3]).toLowerCase().includes(q)).map(t=>'<a class="card" href="#tool-'+t[0]+'"><div class="ic">'+t[1]+'</div><h3>'+(LANG==='bn'?t[3]:t[2])+'</h3><p>'+(LANG==='bn'?t[5]:t[4])+'</p></a>').join('')}
+const H={
+word:'<textarea id="wcIn" rows="5" placeholder="Type or paste text..." oninput="wc()"></textarea><div class="out" id="wcOut">Words: 0</div>',
+pass:'<label>Length <input type="number" id="pwLen" value="16" min="6" max="64"></label><button class="btn" onclick="genPass()">Generate</button> <button class="btn g" onclick="copyEl(\'pwOut\')">Copy</button><div class="out" id="pwOut"></div>',
+qr:'<input id="qrIn" placeholder="https://example.com or any text"><button class="btn" onclick="genQR()">Generate QR</button><div><span id="qrbox"></span></div>',
+img:'<input type="file" id="imgIn" accept="image/*"><div class="row"><select id="imgFmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select><input type="number" id="imgQ" value="80" min="10" max="100"></div><button class="btn" onclick="convImg()">Compress / Convert</button><div class="out" id="imgOut"></div><img class="prev" id="imgPrev" alt=""><br><a class="btn g" id="imgDl" style="display:none" download="sm-digital-image">Download</a>',
+case:'<textarea id="caseIn" rows="4" placeholder="Type text..."></textarea><button class="btn o" onclick="setCase(\'u\')">UPPER</button> <button class="btn o" onclick="setCase(\'l\')">lower</button> <button class="btn o" onclick="setCase(\'t\')">Title Case</button><div class="out" id="caseOut"></div>',
+slug:'<input id="slugIn" placeholder="My Awesome Blog Post!" oninput="slug()"><div class="out" id="slugOut"></div>',
+b64:'<textarea id="b64In" rows="4" placeholder="Text..."></textarea><button class="btn" onclick="b64(1)">Encode</button> <button class="btn o" onclick="b64(0)">Decode</button><div class="out" id="b64Out"></div>',
+url:'<textarea id="urlIn" rows="3" placeholder="URL or text"></textarea><button class="btn" onclick="urlc(1)">Encode</button> <button class="btn o" onclick="urlc(0)">Decode</button><div class="out" id="urlOut"></div>',
+json:'<textarea id="jsonIn" rows="6" placeholder="Paste JSON"></textarea><button class="btn" onclick="fmtJson()">Format and Validate</button><div class="out" id="jsonOut"></div>',
+hash:'<input id="hashIn" placeholder="Text to hash"><button class="btn" onclick="genHash()">Generate SHA-256</button><div class="out" id="hashOut"></div>',
+uuid:'<button class="btn" onclick="genUuid()">Generate UUID</button> <button class="btn g" onclick="copyEl(\'uuidOut\')">Copy</button><div class="out" id="uuidOut"></div>',
+color:'<div class="row"><input type="color" id="colIn" value="#ff3b4e" oninput="col()"><input id="colHex" value="#ff3b4e" oninput="colHexFn()"></div><div class="out" id="colOut"></div>',
+age:'<label>Date of birth <input type="date" id="dob"></label><button class="btn" onclick="age()">Calculate Age</button><div class="out" id="ageOut"></div>',
+bmi:'<div class="row"><input type="number" id="bmiW" placeholder="Weight (kg)"><input type="number" id="bmiH" placeholder="Height (cm)"></div><button class="btn" onclick="bmi()">Calculate BMI</button><div class="out" id="bmiOut"></div>',
+pct:'<div class="row"><input type="number" id="pctA" placeholder="Value"><input type="number" id="pctB" placeholder="Percent / total"></div><button class="btn" onclick="pct()">Calculate</button><div class="out" id="pctOut"></div>',
+disc:'<div class="row"><input type="number" id="discP" placeholder="Price (BDT)"><input type="number" id="discD" placeholder="Discount %"></div><button class="btn" onclick="disc()">Calculate</button><div class="out" id="discOut"></div>',
+emi:'<div class="row"><input type="number" id="emiP" placeholder="Loan amount (BDT)"><input type="number" id="emiR" placeholder="Annual interest %"></div><input type="number" id="emiN" placeholder="Months"><button class="btn" onclick="emi()">Calculate EMI</button><div class="out" id="emiOut"></div>',
+unit:'<div class="row"><input type="number" id="unitV" placeholder="Value"><select id="unitT"><option value="km-mi">km to mile</option><option value="mi-km">mile to km</option><option value="kg-lb">kg to lb</option><option value="lb-kg">lb to kg</option><option value="c-f">C to F</option><option value="f-c">F to C</option><option value="inch-cm">inch to cm</option><option value="cm-inch">cm to inch</option></select></div><button class="btn" onclick="unit()">Convert</button><div class="out" id="unitOut"></div>',
+datediff:'<div class="row"><input type="date" id="dd1"><input type="date" id="dd2"></div><button class="btn" onclick="ddiff()">Calculate</button><div class="out" id="ddOut"></div>',
+wa:'<div class="row"><input id="waNum" placeholder="8801XXXXXXXXX"><input id="waMsg" placeholder="Hello! I need details"></div><button class="btn g" onclick="wa()">Create Link</button><div class="out" id="waOut"></div>',
+bnnum:'<input id="bnIn" placeholder="12345" oninput="bnNum()"><div class="out" id="bnOut"></div>',
+rand:'<div class="row"><input type="number" id="randMin" value="1"><input type="number" id="randMax" value="100"></div><button class="btn" onclick="rand()">Generate</button><div class="out" id="randOut"></div>',
+lorem:'<label>Paragraphs <input type="number" id="lorN" value="3" min="1" max="20"></label><button class="btn" onclick="lorem()">Generate</button><div class="out" id="lorOut"></div>',
+tts:'<textarea id="ttsIn" rows="4" placeholder="Type text to listen..."></textarea><button class="btn" onclick="tts()">Speak</button> <button class="btn o" onclick="speechSynthesis.cancel()">Stop</button>',
+stop:'<div class="out" id="swOut">00:00.0</div><button class="btn g" onclick="swStart()">Start</button> <button class="btn o" onclick="swStop()">Stop</button> <button class="btn" onclick="swReset()">Reset</button>'};
+document.getElementById('tools').innerHTML=T.map(t=>'<section class="tool" id="tool-'+t[0]+'"><h2>'+t[1]+' '+t[2]+' · '+t[3]+'</h2>'+H[t[0]]+'</section>').join('');
+renderCards();
+const $=id=>document.getElementById(id);
+function copyEl(id){navigator.clipboard.writeText($(id).textContent.trim());alert('Copied!')}
+function wc(){const s=$('wcIn').value,w=s.trim()?s.trim().split(/\s+/).length:0;$('wcOut').textContent='Words: '+w+' · Characters: '+s.length+' · Sentences: '+((s.match(/[.!?]+/g)||[]).length)+' · Reading: '+Math.max(1,Math.ceil(w/200))+' min'}
+function genPass(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%&*',n=+$('pwLen').value||16,a=new Uint32Array(n);crypto.getRandomValues(a);$('pwOut').textContent=[...a].map(x=>c[x%c.length]).join('')}
+function genQR(){$('qrbox').innerHTML='';new QRCode($('qrbox'),{text:$('qrIn').value||'https://sm-digital-wine.vercel.app',width:220,height:220})}
+function convImg(){const f=$('imgIn').files[0];if(!f)return alert('Choose an image first');const img=new Image();img.onload=()=>{const cv=document.createElement('canvas');cv.width=img.width;cv.height=img.height;cv.getContext('2d').drawImage(img,0,0);cv.toBlob(b=>{const u=URL.createObjectURL(b);$('imgPrev').src=u;const d=$('imgDl');d.href=u;d.style.display='inline-block';$('imgOut').textContent='Original: '+(f.size/1024).toFixed(1)+' KB, New: '+(b.size/1024).toFixed(1)+' KB ('+img.width+'x'+img.height+')'},$('imgFmt').value,(+$('imgQ').value||80)/100)};img.src=URL.createObjectURL(f)}
+function setCase(m){let s=$('caseIn').value;$('caseOut').textContent=m==='u'?s.toUpperCase():m==='l'?s.toLowerCase():s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())}
+function slug(){$('slugOut').textContent=$('slugIn').value.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
+function b64(e){try{$('b64Out').textContent=e?btoa(unescape(encodeURIComponent($('b64In').value))):decodeURIComponent(escape(atob($('b64In').value.trim())))}catch(x){$('b64Out').textContent='Invalid input'}}
+function urlc(e){try{$('urlOut').textContent=e?encodeURIComponent($('urlIn').value):decodeURIComponent($('urlIn').value)}catch(x){$('urlOut').textContent='Invalid input'}}
+function fmtJson(){try{$('jsonOut').textContent=JSON.stringify(JSON.parse($('jsonIn').value),null,2)}catch(x){$('jsonOut').textContent='Invalid JSON: '+x.message}}
+async function genHash(){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('hashIn').value));$('hashOut').textContent=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function genUuid(){$('uuidOut').textContent=crypto.randomUUID()}
+function col(){const h=$('colIn').value;$('colHex').value=h;const n=parseInt(h.slice(1),16);$('colOut').textContent='HEX '+h+' · RGB('+((n>>16)&255)+', '+((n>>8)&255)+', '+(n&255)+')'}
+function colHexFn(){let h=$('colHex').value;if(/^#[0-9a-f]{6}$/i.test(h)){$('colIn').value=h;col()}}
+function age(){const d=new Date($('dob').value),n=new Date();if(isNaN(d))return;let y=n.getFullYear()-d.getFullYear(),m=n.getMonth()-d.getMonth(),day=n.getDate()-d.getDate();if(day<0){m--;day+=30}if(m<0){y--;m+=12}$('ageOut').textContent=y+' years, '+m+' months, '+day+' days'}
+function bmi(){const w=+$('bmiW').value,h=+$('bmiH').value/100;if(!w||!h)return;const b=w/(h*h);$('bmiOut').textContent='BMI: '+b.toFixed(1)+' - '+(b<18.5?'Underweight':b<25?'Normal':b<30?'Overweight':'Obese')}
+function pct(){const a=+$('pctA').value,b=+$('pctB').value;$('pctOut').textContent=b+'% of '+a+' = '+(a*b/100).toFixed(2)}
+function disc(){const p=+$('discP').value,d=+$('discD').value;$('discOut').textContent='You save BDT '+(p*d/100).toFixed(2)+' · Final price: BDT '+(p-p*d/100).toFixed(2)}
+function emi(){const P=+$('emiP').value,r=+$('emiR').value/1200,n=+$('emiN').value;if(!P||!n)return;const e=r?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n;$('emiOut').textContent='Monthly EMI: BDT '+e.toFixed(2)+' · Total: BDT '+(e*n).toFixed(2)}
+function unit(){const v=+$('unitV').value,t=$('unitT').value,m={'km-mi':v*.621371,'mi-km':v*1.60934,'kg-lb':v*2.20462,'lb-kg':v*.453592,'c-f':v*9/5+32,'f-c':(v-32)*5/9,'inch-cm':v*2.54,'cm-inch':v/2.54};$('unitOut').textContent=m[t].toFixed(4)}
+function ddiff(){const a=new Date($('dd1').value),b=new Date($('dd2').value);if(isNaN(a)||isNaN(b))return;$('ddOut').textContent=Math.abs(Math.round((b-a)/864e5))+' days'}
+function wa(){const n=$('waNum').value.replace(/\D/g,''),u='https://wa.me/'+n+'?text='+encodeURIComponent($('waMsg').value);$('waOut').innerHTML='<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>'}
+function bnNum(){const s=$('bnIn').value,b='০১২৩৪৫৬৭৮৯';$('bnOut').textContent=s.replace(/[0-9]/g,d=>b[d])+' · '+s.replace(/[০-৯]/g,d=>b.indexOf(d))}
+function rand(){const a=+$('randMin').value,b=+$('randMax').value;$('randOut').textContent=Math.floor(Math.random()*(b-a+1))+a}
+function lorem(){const s='Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';$('lorOut').textContent=Array(+$('lorN').value||3).fill(s).join('\n\n')}
+function tts(){speechSynthesis.speak(new SpeechSynthesisUtterance($('ttsIn').value))}
+let swT=null,swS=0,swE=0;function swFmt(ms){const s=ms/1000;return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')+'.'+Math.floor(s%1*10)}
+function swStart(){if(swT)return;swS=Date.now()-swE;swT=setInterval(()=>{swE=Date.now()-swS;$('swOut').textContent=swFmt(swE)},100)}
+function swStop(){clearInterval(swT);swT=null}
+function swReset(){swStop();swE=0;$('swOut').textContent='00:00.0'}
+col();genPass();genUuid();
+</script>
+</body>
+</html>
