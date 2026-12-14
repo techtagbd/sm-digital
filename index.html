@@ -182,3 +182,21 @@ async function searchImages(more){
 }
 $('funSearch').value='cat';searchImages();
 </script>
+<script>
+async function searchImages(more){
+ const q=($('funSearch').value.trim()||'cat');
+ if(!more){imgQuery=q;imgPage=1;$('imgGrid').innerHTML='<p style="color:var(--muted)">Searching millions of funny pictures…</p>';}
+ const term=(imgQuery.toLowerCase().includes('funny')?imgQuery:('funny '+imgQuery))+' filetype:bitmap';
+ const offset=(imgPage-1)*24;
+ try{
+  const url='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(term)+'&gsrnamespace=6&gsrlimit=24&gsroffset='+offset+'&prop=imageinfo&iiprop=url&iiurlwidth=400&format=json&formatversion=2&origin=*';
+  const j=await (await fetch(url)).json();
+  const pages=(j.query&&j.query.pages)||[];
+  const cards=pages.filter(p=>p.imageinfo&&p.imageinfo[0]).map(p=>{const ii=p.imageinfo[0];return '<a class="meme-thumb" href="'+ii.descriptionurl+'" target="_blank" rel="noopener" title="'+String(p.title||'Funny picture').replace(/"/g,'')+'"><img loading="lazy" src="'+(ii.thumburl||ii.url)+'" alt="Funny picture"></a>';}).join('');
+  if(more)$('imgGrid').insertAdjacentHTML('beforeend',cards);else $('imgGrid').innerHTML=cards||'<p style="color:var(--muted)">No pictures found. Try another word, like cat or dog.</p>';
+  $('imgCount').textContent='🖼️ Showing funny pictures for “'+imgQuery+'” from Wikimedia Commons — a free library of millions of pictures. Tap any picture to open it full size.';
+  $('moreImgBtn').style.display=cards?'inline-block':'none';
+ }catch(e){$('imgGrid').innerHTML='<p style="color:var(--muted)">Picture search is busy right now. Please try again in a moment.</p>';}
+}
+setTimeout(()=>searchImages(),600);
+</script>
