@@ -2,9 +2,150 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title></title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SM Library — Free PDF Books for Everyone</title>
+<meta name="description" content="Search millions of free public-domain and open-access books. Download PDF and EPUB directly where available. Bangla, fiction, science, history, children, study and more.">
+<style>
+:root{--bg:#120d0a;--panel:#1e1712;--panel2:#2a1f17;--paper:#f7ead2;--ink:#fbf4e6;--muted:#c9b69a;--line:#ffffff22;--gold:#d9a441;--gold2:#f2c96d;--red:#b4552d;--green:#3f7d5a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-system,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+body:before{content:'';position:fixed;inset:0;background:radial-gradient(820px 440px at 12% -5%,rgba(217,164,65,.26),transparent 65%),radial-gradient(720px 420px at 92% 0,rgba(180,85,45,.20),transparent 65%),radial-gradient(640px 520px at 50% 115%,rgba(63,125,90,.18),transparent 65%);pointer-events:none}
+header,main,footer{position:relative;z-index:1}.wrap{max-width:1180px;margin:auto;padding:0 22px}a{color:var(--gold2)}
+header{position:sticky;top:0;z-index:30;background:rgba(18,13,10,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:24px;padding:16px 0}.logo{font-family:Georgia,serif;font-size:25px;font-weight:700;color:#fff;text-decoration:none}.logo span{color:var(--gold)}.nav nav{display:flex;gap:22px;margin-left:auto}.nav nav a{color:var(--muted);text-decoration:none;font-weight:650;font-size:14px}.nav nav a:hover{color:var(--gold2)}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold),#b97e26);color:#211503;text-decoration:none;padding:13px 24px;border-radius:999px;font-weight:800;border:0;cursor:pointer;font:inherit;transition:.25s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.ghost{background:#ffffff10;color:#fff;border:1px solid var(--line)}.btn.small{padding:9px 15px;font-size:13px}
+.hero{padding:78px 0 46px;text-align:center}.badge{display:inline-block;border:1px solid #d9a44166;background:#d9a4411c;color:var(--gold2);padding:7px 16px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{font-family:Georgia,'Times New Roman',serif;font-weight:500;font-size:clamp(44px,8vw,92px);line-height:1.03;letter-spacing:-.03em;margin:24px auto 18px;max-width:920px}.hero h1 em{color:var(--gold);font-style:italic}.hero p{color:var(--muted);font-size:clamp(16px,2.3vw,20px);max-width:740px;margin:0 auto}
+.searchbox{display:flex;gap:10px;max-width:780px;margin:38px auto 0;background:rgba(30,23,18,.92);border:1px solid #d9a44166;border-radius:999px;padding:8px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.searchbox input{flex:1;background:transparent;border:0;color:var(--ink);font:inherit;font-size:17px;padding:10px 18px;min-width:0}.searchbox input:focus{outline:none}.searchbox input::placeholder{color:#9a876d}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:42px}.stat{background:#ffffff0d;border:1px solid var(--line);border-radius:18px;padding:16px 24px;min-width:150px}.stat b{font-size:26px;display:block;color:var(--gold2)}.stat span{color:var(--muted);font-size:13px}
+section{padding:58px 0 8px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(30px,5vw,50px);letter-spacing:-.02em;margin:12px 0 10px}.sub{color:var(--muted);max-width:720px;margin:0 0 28px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}.chip{background:#ffffff10;color:var(--ink);border:1px solid var(--line);padding:11px 18px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;transition:.2s}.chip:hover{border-color:var(--gold)}.chip.on{background:linear-gradient(135deg,var(--gold),#b97e26);color:#211503;border-color:transparent}
+.result-head{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap}.result-count{color:var(--muted)}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;margin-top:26px}
+.book{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.3s;display:flex;flex-direction:column}.book:hover{transform:translateY(-6px);border-color:#d9a44188;box-shadow:0 26px 52px rgba(0,0,0,.5)}
+.cover{height:250px;background:linear-gradient(150deg,#3a2a1c,#241a12);display:grid;place-items:center;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover}.cover .no-cover{font-size:64px}
+.book-body{padding:20px;display:flex;flex-direction:column;flex:1}.book h3{font-family:Georgia,serif;font-weight:600;font-size:20px;line-height:1.3;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.author{color:var(--gold2);font-weight:650;font-size:14px}.meta{color:var(--muted);font-size:13px;margin:8px 0 16px}.spacer{flex:1}.dl-row{display:flex;gap:8px;flex-wrap:wrap}.dl-row .btn{flex:1;text-align:center}
+.tag{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;background:#d9a4412b;border:1px solid #d9a44155;color:var(--gold2);padding:3px 9px;border-radius:999px;margin-bottom:10px;align-self:flex-start}
+.status{text-align:center;color:var(--muted);padding:44px 20px;font-size:17px}.spinner{width:46px;height:46px;border:4px solid #ffffff22;border-top-color:var(--gold);border-radius:50%;margin:0 auto 16px;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.card{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:28px}.card .icon{font-size:36px}.card h3{margin:14px 0 8px;font-size:21px}.card p{color:var(--muted);margin:0}
+.note{background:#d9a44114;border:1px solid #d9a44144;border-radius:18px;padding:20px 24px;color:#efdfba;margin-top:28px}
+footer{margin-top:84px;padding:42px 0;border-top:1px solid var(--line);color:var(--muted)}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){.nav nav{display:none}.searchbox{border-radius:24px;flex-direction:column}.searchbox .btn{width:100%}}
+</style>
 </head>
 <body>
+<header><div class="wrap nav"><a class="logo" href="#top">SM <span>Library</span></a><nav><a href="#categories">Categories</a><a href="#books">Books</a><a href="#sources">Sources</a><a href="#how">How it works</a></nav><a class="btn small" href="#books" style="margin-left:auto">Browse books</a></div></header>
+<main id="top">
+<div class="hero wrap"><span class="badge">Free forever · Public domain & open access</span><h1>Millions of free books, <em>one search away.</em></h1><p>Search a vast library of public-domain and open-access books — Bangla and world literature, science, history, children, study and more. Download PDF or EPUB directly where available, in one click.</p>
+<form class="searchbox" onsubmit="return doSearch(event)"><input id="searchInput" placeholder="Search by title or author… try: Rabindranath, Sherlock, physics" autocomplete="off"><button class="btn" type="submit">🔍 Search books</button></form>
+<div class="stats"><div class="stat"><b id="statCount">Millions</b><span>Books searchable</span></div><div class="stat"><b>12</b><span>Categories</span></div><div class="stat"><b>PDF · EPUB</b><span>Direct downloads</span></div><div class="stat"><b>100% Free</b><span>No sign-up needed</span></div></div></div>
+<section id="categories"><div class="wrap"><span class="eyebrow">Browse</span><h2>Every category</h2><p class="sub">Tap a category to explore. Downloads appear on each book where a free file is available.</p>
+<div class="chips" id="catChips">
+<button class="chip on" data-q="" data-topic="">⭐ Popular</button>
+<button class="chip" data-q="Rabindranath Tagore" data-topic="">🇧🇩 Bangla & Tagore</button>
+<button class="chip" data-q="" data-topic="fiction">📖 Fiction</button>
+<button class="chip" data-q="" data-topic="science">🔬 Science</button>
+<button class="chip" data-q="" data-topic="history">🏛️ History</button>
+<button class="chip" data-q="" data-topic="children">🧒 Children</button>
+<button class="chip" data-q="" data-topic="poetry">🌸 Poetry</button>
+<button class="chip" data-q="" data-topic="philosophy">🤔 Philosophy</button>
+<button class="chip" data-q="" data-topic="religion">🕌 Religion & Spirituality</button>
+<button class="chip" data-q="" data-topic="biography">👤 Biography</button>
+<button class="chip" data-q="" data-topic="technology">💻 Technology</button>
+<button class="chip" data-q="" data-topic="mathematics">🧮 Mathematics</button>
+<button class="chip" data-q="Sherlock Holmes" data-topic="">🕵️ Mystery</button>
+</div></div></section>
+<section id="books"><div class="wrap"><div class="result-head"><div><span class="eyebrow">Library</span><h2 id="resultTitle">Popular free books</h2></div><p class="result-count" id="resultCount"></p></div>
+<div id="status" class="status"><div class="spinner"></div>Loading books…</div>
+<div class="books" id="bookGrid"></div>
+<div style="text-align:center;margin-top:36px"><button class="btn ghost" id="moreBtn" style="display:none" onclick="loadMore()">Load more books ↓</button></div>
+<div class="note">📚 <b>Legal & free:</b> this library only links to public-domain and open-access books from Project Gutenberg, Open Library and the Internet Archive. Where a direct PDF/EPUB file exists, the download button takes you straight to it; otherwise you can read or borrow the book at the source.</div>
+</div></section>
+<section id="sources"><div class="wrap"><span class="eyebrow">Trusted sources</span><h2>Where the books come from</h2><p class="sub">We search the world's great free libraries, so you can trust every download.</p><div class="grid3">
+<article class="card"><div class="icon">🏛️</div><h3>Project Gutenberg</h3><p>Over 75,000 free ebooks — the oldest digital library, with direct PDF, EPUB and text downloads.</p><p style="margin-top:16px"><a class="btn small ghost" target="_blank" rel="noopener" href="https://www.gutenberg.org">Visit Gutenberg →</a></p></article>
+<article class="card"><div class="icon">📚</div><h3>Open Library</h3><p>A catalog of millions of books from the Internet Archive — search, read and borrow online.</p><p style="margin-top:16px"><a class="btn small ghost" target="_blank" rel="noopener" href="https://openlibrary.org">Visit Open Library →</a></p></article>
+<article class="card"><div class="icon">🗄️</div><h3>Internet Archive</h3><p>Millions of free texts, including Bangla books, scanned and preserved for everyone.</p><p style="margin-top:16px"><a class="btn small ghost" target="_blank" rel="noopener" href="https://archive.org/details/texts">Visit Archive →</a></p></article>
+</div></div></section>
+<section id="how"><div class="wrap"><span class="eyebrow">How it works</span><h2>From search to reading in seconds</h2><div class="grid3">
+<article class="card"><div class="icon">🔍</div><h3>1. Search millions</h3><p>Type any title or author. We search Project Gutenberg and Open Library together — a catalog of millions of books.</p></article>
+<article class="card"><div class="icon">⬇️</div><h3>2. Download in one click</h3><p>Where a free PDF or EPUB file exists, the button downloads it directly. No sign-up, no waiting, no ads.</p></article>
+<article class="card"><div class="icon">📖</div><h3>3. Read anywhere</h3><p>Open your book on phone, tablet or computer — or read online instantly when a download is not available.</p></article>
+</div></div></section>
+</main>
+<footer><div class="wrap foot"><span><b style="color:#fff">SM Library</b> — free books for everyone, by SM Digital.</span><span>Public domain & open access only · <span id="year"></span></span><span><a href="#categories">Categories</a> · <a href="#books">Books</a> · <a href="#sources">Sources</a></span></div></footer>
+<script>
+const $=id=>document.getElementById(id);$('year').textContent=new Date().getFullYear();
+let nextUrl=null,currentLabel='Popular free books';
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function setStatus(html){const s=$('status');if(html){s.style.display='block';s.innerHTML=html;}else s.style.display='none';}
+function gutCard(b){
+ const f=b.formats||{};
+ const cover=f['image/jpeg']||'';
+ const pdf=f['application/pdf']||Object.entries(f).find(([k])=>k.startsWith('application/pdf'))?.[1];
+ const epub=f['application/epub+zip'];
+ const read=f['text/html']||('https://www.gutenberg.org/ebooks/'+b.id);
+ const author=(b.authors&&b.authors[0]&&b.authors[0].name)||'Unknown author';
+ const langs=(b.languages||[]).join(', ').toUpperCase();
+ let buttons='';
+ if(pdf)buttons+='<a class="btn small" href="'+esc(pdf)+'" target="_blank" rel="noopener">⬇️ PDF</a>';
+ if(epub)buttons+='<a class="btn small" href="'+esc(epub)+'" target="_blank" rel="noopener">⬇️ EPUB</a>';
+ if(!pdf&&!epub)buttons+='<a class="btn small" href="'+esc(read)+'" target="_blank" rel="noopener">📖 Read free</a>';
+ else buttons+='<a class="btn small ghost" href="'+esc(read)+'" target="_blank" rel="noopener">Read online</a>';
+ return '<article class="book"><div class="cover">'+(cover?'<img loading="lazy" src="'+esc(cover)+'" alt="Cover of '+esc(b.title)+'">':'<div class="no-cover">📕</div>')+'</div><div class="book-body"><span class="tag">Project Gutenberg</span><h3>'+esc(b.title)+'</h3><div class="author">'+esc(author)+'</div><div class="meta">'+(langs?'Language: '+esc(langs)+' · ':'')+Number(b.download_count||0).toLocaleString()+' downloads</div><div class="spacer"></div><div class="dl-row">'+buttons+'</div></div></article>';
+}
+function olCard(d){
+ const cover=d.cover_i?'https://covers.openlibrary.org/b/id/'+d.cover_i+'-M.jpg':'';
+ const author=(d.author_name&&d.author_name[0])||'Unknown author';
+ const year=d.first_publish_year||'';
+ const ia=d.ia&&d.ia[0];
+ let buttons='';
+ if(ia)buttons+='<a class="btn small" href="https://archive.org/download/'+esc(ia)+'/'+esc(ia)+'.pdf" target="_blank" rel="noopener">⬇️ PDF</a>';
+ buttons+='<a class="btn small '+(ia?'ghost':'')+'" href="https://openlibrary.org'+esc(d.key)+'" target="_blank" rel="noopener">'+(ia?'Details':'📖 Read / Borrow')+'</a>';
+ return '<article class="book"><div class="cover">'+(cover?'<img loading="lazy" src="'+esc(cover)+'" alt="Cover of '+esc(d.title)+'">':'<div class="no-cover">📘</div>')+'</div><div class="book-body"><span class="tag">Open Library</span><h3>'+esc(d.title)+'</h3><div class="author">'+esc(author)+'</div><div class="meta">'+(year?'First published '+year+' · ':'')+(d.edition_count?d.edition_count+' editions':'')+'</div><div class="spacer"></div><div class="dl-row">'+buttons+'</div></div></article>';
+}
+async function fetchGut(url){
+ const j=await (await fetch(url)).json();
+ nextUrl=j.next||null;
+ return{count:j.count,cards:(j.results||[]).map(gutCard)};
+}
+async function loadBooks(url,label,append){
+ currentLabel=label;$('resultTitle').textContent=label;
+ if(!append){$('bookGrid').innerHTML='';setStatus('<div class="spinner"></div>Searching the library…');}
+ $('moreBtn').style.display='none';
+ try{
+  const{count,cards}=await fetchGut(url);
+  if(!append)$('bookGrid').innerHTML=cards.join('');else $('bookGrid').insertAdjacentHTML('beforeend',cards.join(''));
+  $('resultCount').textContent=count?Number(count).toLocaleString()+' free downloadable books found':'';
+  $('statCount').textContent=count&&count>1000?Number(count).toLocaleString():'Millions';
+  setStatus(cards.length?'':'No downloadable books found here. Try another search — the Open Library results below may help.');
+  $('moreBtn').style.display=nextUrl?'inline-block':'none';
+ }catch(e){setStatus('Could not load books. Please check your connection and try again.');}
+}
+async function loadOpenLibrary(q){
+ if(!q)return;
+ try{
+  const url='https://openlibrary.org/search.json?q='+encodeURIComponent(q)+'&limit=12&fields=title,author_name,cover_i,first_publish_year,edition_count,ia,key';
+  const j=await (await fetch(url)).json();
+  if(j.docs&&j.docs.length){
+   $('bookGrid').insertAdjacentHTML('beforeend',j.docs.map(olCard).join(''));
+   $('resultCount').textContent+=' · '+Number(j.numFound).toLocaleString()+' matches in Open Library catalog';
+  }
+ }catch(e){}
+}
+function doSearch(e){e.preventDefault();const q=$('searchInput').value.trim();if(!q)return false;
+ document.querySelectorAll('#catChips .chip').forEach(c=>c.classList.remove('on'));
+ loadBooks('https://gutendex.com/books/?search='+encodeURIComponent(q),'Results for “'+q+'”').then(()=>loadOpenLibrary(q));
+ document.getElementById('books').scrollIntoView({behavior:'smooth'});return false;}
+document.querySelectorAll('#catChips .chip').forEach(chip=>chip.onclick=()=>{
+ document.querySelectorAll('#catChips .chip').forEach(c=>c.classList.remove('on'));chip.classList.add('on');
+ const q=chip.dataset.q,topic=chip.dataset.topic;
+ let url='https://gutendex.com/books/';
+ if(q)url+='?search='+encodeURIComponent(q);else if(topic)url+='?topic='+encodeURIComponent(topic);
+ loadBooks(url,chip.textContent.trim()).then(()=>{if(q)loadOpenLibrary(q);});
+ document.getElementById('books').scrollIntoView({behavior:'smooth'});
+});
+function loadMore(){if(nextUrl)loadBooks(nextUrl,currentLabel,true);}
+loadBooks('https://gutendex.com/books/','Popular free books');
+</script>
 </body>
 </html>
