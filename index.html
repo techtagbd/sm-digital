@@ -202,3 +202,14 @@ doRegister=function(e){var before=users().length;var r=_doRegister(e);var all=us
 var _placeOrder=placeOrder;
 placeOrder=function(e){var before=orders().length;var r=_placeOrder(e);var all=orders();if(all.length>before){var o=all[0];sbInsert('orders',{id:o.id,user_email:o.email,items:o.items,total:o.total,advance:o.advance,method:o.method,sender_number:o.sender,trxid:o.trxid,contact_email:o.contactEmail,contact_number:o.contact,note:o.note,status:o.status,delivery_link:o.deliveryLink||''})}return r};
 </script>
+
+<script>
+/* Cart limit: maximum 3 items at a time */
+var CART_MAX=3;
+function cartCount(){return cart().reduce(function(a,i){return a+i.qty},0)}
+function cartLimitMsg(){toast('⚠️ Cart limit reached: maximum 3 items at a time. Please checkout or remove an item first.');var t=document.getElementById('toast');if(t){t.style.background='#d90429';setTimeout(function(){t.style.background=''},2800)}}
+var _addCart=addCart;
+addCart=function(id,qty,go){qty=qty||1;if(cartCount()+qty>CART_MAX){cartLimitMsg();return}_addCart(id,qty,go)};
+var _chQty=chQty;
+chQty=function(id,d){if(d>0&&cartCount()+d>CART_MAX){cartLimitMsg();return}_chQty(id,d)};
+</script>
