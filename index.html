@@ -162,7 +162,7 @@ async function loadIA(append){
  $('resultTitle').textContent=iaLabel;
  if(!append){$('bookGrid').innerHTML='';setStatus('<div class="spinner"></div>Searching millions of free books…');}
  $('moreBtn').style.display='none';
- const q='('+iaQuery+') AND mediatype:texts AND (collection:gutenberg OR collection:opensource OR collection:americana)';
+ const q='('+iaQuery+') AND mediatype:texts AND (collection:gutenberg OR collection:opensource OR collection:americana) AND NOT (title:(erotic) OR title:(lust) OR subject:(erotica))';
  const url='https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=year&fl%5B%5D=downloads&sort%5B%5D=downloads+desc&rows=24&page='+iaPage+'&output=json';
  try{
   const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),15000);
