@@ -58,3 +58,22 @@ footer{text-align:center;color:var(--mut);padding:34px 10px}
 <div class="cta"><h2>Ready to go Premium? 🚀</h2><p style="color:var(--mut)">Order in minutes, pay with bKash / Nagad / Rocket.</p><a class="btn gold" href="/#/shop">🛒 Order Now</a> <a class="btn o" href="/tools.html">🛠️ Try 100 Free Tools</a></div>
 <footer>© 2026 SM DIGITAL — Bangladesh<br><a href="/">Home</a> · <a href="/#/shop">Shop</a> · <a href="/tools.html">Free Tools</a> · <a href="https://t.me/smdigitalbd" target="_blank" rel="noopener">Telegram Support</a></footer>
 </div></body></html>
+
+<script>
+/* Step 6.1: Align premium page with current catalogue. */
+(function(){
+document.title='Premium Services - SM DIGITAL Bangladesh';
+var md=document.querySelector('meta[name="description"]');if(md)md.content='SM DIGITAL premium services in Bangladesh: logo design, reel editing, AI ad video, website and monthly package. Pay with bKash or Nagad.';
+var hero=document.querySelector('.hero p');if(hero)hero.textContent='লোগো ডিজাইন, রিল এডিটিং, AI অ্যাড ভিডিও, ওয়েবসাইট ও মান্থলি প্যাকেজ — বিকাশ ও নগদে পেমেন্ট করুন, ৫০% অগ্রিমে কাজ শুরু।';
+var cards=document.querySelectorAll('.grid .card');
+var data=[
+'<h2>🌱 Starter</h2><div class="price">৳49<small> from</small></div><ul><li>Hashtag Pack ৳49</li><li>Caption Pack ৳49</li><li>Logo Design ৳99</li><li>Photo Editing ৳99</li><li>Bangla + English support</li></ul><a class="btn" href="/#/shop">Order Now</a>',
+'<span class="tag">⭐ POPULAR</span><h2>🎬 Creator</h2><div class="price">৳149<small> from</small></div><ul><li>Reel Editing ৳149</li><li>AI Ad Video ৳249</li><li>Logo + Caption combo help</li><li>Priority support</li></ul><a class="btn gold" href="/#/shop">Order Now</a>',
+'<h2>👑 Monthly Package</h2><div class="price">৳1,499<small>/month</small></div><ul><li>Monthly Digital Package</li><li>Website (1 page) ৳299</li><li>Wallet, referral and order tracking</li><li>Telegram support @museaihelper_bot</li></ul><a class="btn g" href="https://t.me/museaihelper_bot" target="_blank" rel="noopener">Talk to Support</a>'];
+cards.forEach(function(c,i){if(data[i])c.innerHTML=data[i]});
+var table=document.querySelector('table');
+if(table)table.innerHTML='<tr><th>Service</th><th>Category</th><th>Price</th><th></th></tr>'+[['#️⃣ Hashtag Pack','Marketing','৳49'],['✍️ Caption Pack','Content','৳49'],['🎨 Logo Design','Design','৳99'],['🖼️ Photo Editing','Design','৳99'],['🎬 Reel Editing','Video','৳149'],['🤖 AI Ad Video','Video','৳249'],['🌐 Website (1 page)','Web','৳299'],['👑 Monthly Digital Package','Package','৳1,499/mo']].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td><a href="/#/shop">Order →</a></td></tr>'}).join('');
+document.querySelectorAll('a[href*="t.me/smdigitalbd"]').forEach(function(a){a.href='https://t.me/museaihelper_bot'});
+var cta=document.querySelector('.cta p');if(cta)cta.textContent='Order in minutes, pay with bKash / Nagad, 50% advance to start.';
+})();
+</script>
