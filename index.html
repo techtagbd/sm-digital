@@ -91,7 +91,7 @@ async function searchImages(more){
  const q=($('funSearch').value.trim()||'funny');
  if(!more){imgQuery=q;imgPage=1;$('imgGrid').innerHTML='<p style="color:var(--muted)">Searching millions of funny pictures…</p>';}
  try{
-  const url='https://api.openverse.org/v1/images/?q='+encodeURIComponent('funny '+imgQuery)+'&page_size=24&page='+imgPage+'&license_type=all';
+  const url='https://api.openverse.org/v1/images/?q='+encodeURIComponent('funny '+imgQuery)+'&page_size=24&page='+imgPage+'&filter_dead=false';
   const j=await (await fetch(url)).json();
   const cards=(j.results||[]).map(r=>'<a class="meme-thumb" href="'+(r.foreign_landing_url||r.url)+'" target="_blank" rel="noopener" title="'+String(r.title||'Funny picture').replace(/"/g,'')+'"><img loading="lazy" src="'+(r.thumbnail||r.url)+'" alt="Funny picture"></a>').join('');
   if(more)$('imgGrid').insertAdjacentHTML('beforeend',cards);else $('imgGrid').innerHTML=cards||'<p style="color:var(--muted)">No pictures found. Try another word.</p>';
