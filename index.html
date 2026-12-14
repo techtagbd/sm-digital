@@ -230,3 +230,17 @@ var _logout=logout;logout=function(){localStorage.removeItem('sm_sb_token');loca
 var _render=render;render=function(){_render();if((location.hash||'').includes('profile'))setTimeout(syncOrders,50)};
 if((location.hash||'').includes('profile'))syncOrders();
 </script>
+
+<script>
+/* In-profile delivery: text shown directly + downloadable .txt file (no Telegram) */
+function downloadDelivery(id){var o=orders().find(function(x){return x.id===id});if(!o||!o.deliveryText)return;var blob=new Blob([o.deliveryText],{type:'text/plain;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=id+'-delivery.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);toast('Delivery file downloaded ⬇️')}
+function copyDelivery(id){var o=orders().find(function(x){return x.id===id});if(o&&o.deliveryText)navigator.clipboard.writeText(o.deliveryText).then(function(){toast('Delivery copied 📋')})}
+var _orderCard=orderCard;
+orderCard=function(o){var html=_orderCard(o);if(o.deliveryText){var block='<div class="note" style="background:#eaf7ef;border-color:#9fd8b4"><strong>📥 Your Delivery (inside your profile):</strong><pre style="white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid #d7e8dc;border-radius:12px;padding:16px;margin:12px 0;font-family:inherit;max-height:380px;overflow:auto">'+esc(o.deliveryText)+'</pre><button class="btn" onclick="downloadDelivery(\''+o.id+'\')">⬇️ Download Delivery File (.txt)</button> <button class="btn line" onclick="copyDelivery(\''+o.id+'\')">📋 Copy Delivery</button></div>';html=html.replace(/<div class="note">[\s\S]*?<\/div><\/div>$/,block+'</div>')}return html};
+syncOrders=function(){var token=localStorage.getItem('sm_sb_token');var u=me();if(!token||!u)return;if(Date.now()-_lastSync<3000)return;_lastSync=Date.now();
+ fetch(SB_URL+'/rest/v1/orders?select=*&order=created_at.desc',{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+token}}).then(function(r){return r.ok?r.json():[]}).then(function(rows){if(!Array.isArray(rows))return;var local=orders();var changed=false;
+ rows.forEach(function(o){var f=local.find(function(x){return x.id===o.id});var mapped={id:o.id,email:o.user_email,date:new Date(o.created_at).toLocaleString(),items:o.items,total:o.total,advance:o.advance,method:o.method,sender:o.sender_number,trxid:o.trxid,contactEmail:o.contact_email,contact:o.contact_number,note:o.note,status:o.status,deliveryLink:o.delivery_link||'',deliveryText:o.delivery_text||''};
+ if(f){if(f.status!==mapped.status||f.deliveryLink!==mapped.deliveryLink||f.deliveryText!==mapped.deliveryText){f.status=mapped.status;f.deliveryLink=mapped.deliveryLink;f.deliveryText=mapped.deliveryText;changed=true}}else{local.unshift(mapped);changed=true}});
+ if(changed){setOrders(local);if((location.hash||'').includes('profile'))render()}}).catch(function(e){console.warn('Order sync failed',e)})};
+if((location.hash||'').includes('profile')){render();setTimeout(syncOrders,100)}
+</script>
