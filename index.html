@@ -149,3 +149,46 @@ loadBooks('https://gutendex.com/books/','Popular free books');
 </script>
 </body>
 </html>
+<script>
+/* Fast primary source: Internet Archive (millions of free texts, direct PDF) */
+let iaQuery='collection:gutenberg',iaPage=1,iaLabel='Popular free books',iaTotal=0;
+function iaCard(d){
+ const id=d.identifier;
+ const author=Array.isArray(d.creator)?d.creator[0]:(d.creator||'Unknown author');
+ const cover='https://archive.org/services/img/'+encodeURIComponent(id);
+ return '<article class="book"><div class="cover"><img loading="lazy" src="'+esc(cover)+'" alt="Cover of '+esc(d.title)+'" onerror="this.parentNode.innerHTML=\'<div class=no-cover>📕</div>\'"></div><div class="book-body"><span class="tag">Internet Archive</span><h3>'+esc(d.title||'Untitled')+'</h3><div class="author">'+esc(author)+'</div><div class="meta">'+(d.year?esc(d.year)+' · ':'')+Number(d.downloads||0).toLocaleString()+' downloads</div><div class="spacer"></div><div class="dl-row"><a class="btn small" href="https://archive.org/download/'+esc(id)+'/'+esc(id)+'.pdf" target="_blank" rel="noopener">⬇️ PDF</a><a class="btn small ghost" href="https://archive.org/download/'+esc(id)+'/'+esc(id)+'.epub" target="_blank" rel="noopener">EPUB</a><a class="btn small ghost" href="https://archive.org/details/'+esc(id)+'" target="_blank" rel="noopener">Details</a></div></div></article>';
+}
+async function loadIA(append){
+ $('resultTitle').textContent=iaLabel;
+ if(!append){$('bookGrid').innerHTML='';setStatus('<div class="spinner"></div>Searching millions of free books…');}
+ $('moreBtn').style.display='none';
+ const q='('+iaQuery+') AND mediatype:texts AND (collection:gutenberg OR collection:opensource OR collection:americana)';
+ const url='https://archive.org/advancedsearch.php?q='+encodeURIComponent(q)+'&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=year&fl%5B%5D=downloads&sort%5B%5D=downloads+desc&rows=24&page='+iaPage+'&output=json';
+ try{
+  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),15000);
+  const j=await (await fetch(url,{signal:ctrl.signal})).json();clearTimeout(timer);
+  iaTotal=j.response.numFound;
+  const cards=j.response.docs.map(iaCard);
+  if(append)$('bookGrid').insertAdjacentHTML('beforeend',cards.join(''));else $('bookGrid').innerHTML=cards.join('');
+  $('resultCount').textContent=Number(iaTotal).toLocaleString()+' free books found · direct PDF download on each book';
+  $('statCount').textContent=Number(iaTotal).toLocaleString();
+  setStatus(cards.length?'':'No free books found. Try another title or author.');
+  $('moreBtn').style.display=(iaPage*24<iaTotal)?'inline-block':'none';
+ }catch(e){setStatus('Could not load books right now. Please check your connection and try again.');}
+}
+function doSearch(e){e.preventDefault();const q=$('searchInput').value.trim();if(!q)return false;
+ document.querySelectorAll('#catChips .chip').forEach(c=>c.classList.remove('on'));
+ iaQuery='title:('+q+') OR creator:('+q+') OR ('+q+')';iaPage=1;iaLabel='Results for “'+q+'”';loadIA(false).then(()=>loadOpenLibrary(q));
+ document.getElementById('books').scrollIntoView({behavior:'smooth'});return false;}
+document.querySelectorAll('#catChips .chip').forEach(chip=>chip.onclick=()=>{
+ document.querySelectorAll('#catChips .chip').forEach(c=>c.classList.remove('on'));chip.classList.add('on');
+ const q=chip.dataset.q,topic=chip.dataset.topic;iaPage=1;iaLabel=chip.textContent.trim();
+ if(q)iaQuery='title:('+q+') OR creator:('+q+') OR ('+q+')';
+ else if(topic)iaQuery='subject:('+topic+')';
+ else iaQuery='collection:gutenberg';
+ loadIA(false).then(()=>{if(q)loadOpenLibrary(q);});
+ document.getElementById('books').scrollIntoView({behavior:'smooth'});
+});
+function loadMore(){iaPage++;loadIA(true);}
+loadIA(false);
+</script>
