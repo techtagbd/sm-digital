@@ -338,3 +338,29 @@ run();setInterval(run,1200);
 window.addEventListener('hashchange',function(){setTimeout(run,300)});
 })();
 </script>
+
+<script>
+/* Step 7.1: Align chat answers, hero text and Telegram link with current catalogue. */
+(function(){
+function patch(){
+ var hero=document.querySelector('#smHero p');
+ if(hero)hero.textContent='বাংলাদেশের জন্য লোগো, রিল, AI অ্যাড ভিডিও, ওয়েবসাইট ও ১০০টি ফ্রি অনলাইন টুল — বিকাশ ও নগদে পেমেন্ট করুন।';
+ var box=document.getElementById('smChat');
+ if(box&&!box.dataset.patched){
+  box.dataset.patched='1';
+  var link=box.querySelector('a');if(link)link.href='https://t.me/museaihelper_bot';
+  function reply(q){q=(q||'').toLowerCase();var a='Thanks! For a human reply, message Telegram support @museaihelper_bot ✈️';
+   if(/price|দাম|cost/.test(q))a='Prices: Hashtag/Caption ৳49, Logo/Photo Edit ৳99, Reel ৳149, AI Ad Video ৳249, Website ৳299, Monthly Package ৳1,499. See /premium.html';
+   else if(/pay|bkash|nagad|পেমেন্ট|বিকাশ|নগদ/.test(q))a='We accept bKash and Nagad. Start with 50% advance at checkout and submit your transaction ID.';
+   else if(/deliver|delivery|time|ডেলিভারি/.test(q))a='Delivery time depends on the service and is confirmed after your order. Message Telegram @museaihelper_bot for updates.';
+   else if(/tool|টুল/.test(q))a='We have 100 free tools, no sign-up: /tools.html 🛠️';
+   else if(/premium|bundle|package|monthly/.test(q))a='Monthly Digital Package is ৳1,499. See packages on /premium.html 👑';
+   else if(/refund|রিফান্ড/.test(q))a='Please contact Telegram @museaihelper_bot with your order details.';
+   var bd=document.getElementById('smChatBd');var d=document.createElement('div');d.className='msg';d.textContent=a;bd.appendChild(d);bd.scrollTop=bd.scrollHeight;}
+  box.querySelectorAll('.q').forEach(function(el){var c=el.cloneNode(true);el.replaceWith(c);c.onclick=function(){reply(c.dataset.q)}});
+  var send=document.getElementById('smChatSend');if(send){var sc=send.cloneNode(true);send.replaceWith(sc);sc.onclick=function(){var i=document.getElementById('smChatIn');reply(i.value);i.value=''}}
+ }
+}
+patch();setInterval(patch,1000);
+})();
+</script>
