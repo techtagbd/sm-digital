@@ -198,3 +198,63 @@ function vat(){const a=+G('vatA').value,r=+G('vatR').value;G('vatOut').textConte
 function cd(){const d=new Date(G('cdIn').value)-new Date();G('cdOut').textContent=Math.ceil(d/864e5)+' days remaining'}
 function scr(){G('scrOut').textContent='Screen: '+screen.width+'x'+screen.height+'\nWindow: '+innerWidth+'x'+innerHeight+'\nBrowser: '+navigator.userAgent}
 </script>
+
+<script>
+/* Step 4: Free Tools batch 3 (25 more, 76 total) + search covers all batches. */
+(function(){
+const cards=document.getElementById('cards'),tools=document.getElementById('tools');
+function mk(id,ic,en,bn,desc,html){cards.insertAdjacentHTML('beforeend','<a class="card" href="#tool-'+id+'"><div class="ic">'+ic+'</div><h3>'+en+' · '+bn+'</h3><p>'+desc+'</p></a>');tools.insertAdjacentHTML('beforeend','<section class="tool" id="tool-'+id+'"><h2>'+ic+' '+en+' · '+bn+'</h2>'+html+'</section>')}
+window.renderCards=function(){const q=(document.getElementById('q').value||'').toLowerCase();document.querySelectorAll('#cards .card').forEach(c=>{c.style.display=c.textContent.toLowerCase().includes(q)?'':'none'})};
+mk('repeat','🔁','Text Repeater','লেখা রিপিটার','Repeat text many times.','<input id="rpIn" placeholder="Text"><input type="number" id="rpN" value="5"><button class="btn" onclick="rp()">Repeat</button><div class="out" id="rpOut"></div>');
+mk('reverse','↩️','Reverse Text','উল্টো লেখা','Reverse any text.','<textarea id="rvIn" oninput="rv()" placeholder="Type text"></textarea><div class="out" id="rvOut"></div>');
+mk('duplines','🧹','Remove Duplicate Lines','ডুপ্লিকেট লাইন সরান','Clean duplicate lines.','<textarea id="dlIn" rows="5" placeholder="One item per line"></textarea><button class="btn" onclick="dl()">Clean</button><div class="out" id="dlOut"></div>');
+mk('sortlines','🔤','Sort Lines','লাইন সাজান','Sort lines A to Z.','<textarea id="slIn" rows="5"></textarea><button class="btn" onclick="sl(1)">A-Z</button> <button class="btn o" onclick="sl(-1)">Z-A</button><div class="out" id="slOut"></div>');
+mk('findreplace','🔍','Find and Replace','খুঁজুন ও বদলান','Replace words in text.','<textarea id="frIn" rows="4"></textarea><div class="row"><input id="frF" placeholder="Find"><input id="frR" placeholder="Replace with"></div><button class="btn" onclick="fr()">Replace All</button><div class="out" id="frOut"></div>');
+mk('spaces','✂️','Remove Extra Spaces','অতিরিক্ত স্পেস সরান','Clean messy spacing.','<textarea id="spIn" rows="4" oninput="sp()"></textarea><div class="out" id="spOut"></div>');
+mk('diff','🔎','Text Diff Checker','লেখা তুলনা','Compare two texts.','<div class="row"><textarea id="df1" placeholder="Text A"></textarea><textarea id="df2" placeholder="Text B"></textarea></div><button class="btn" onclick="df()">Compare</button><div class="out" id="dfOut"></div>');
+mk('mdhtml','📝','Markdown to HTML','মার্কডাউন থেকে HTML','Convert basic Markdown.','<textarea id="mdIn" rows="5" placeholder="# Title"></textarea><button class="btn" onclick="md()">Convert</button><div class="out" id="mdOut"></div>');
+mk('entity','&amp;','HTML Entity Encoder','HTML এনটিটি','Encode HTML entities.','<textarea id="enIn" rows="3"></textarea><button class="btn" onclick="ent(1)">Encode</button> <button class="btn o" onclick="ent(0)">Decode</button><div class="out" id="enOut"></div>');
+mk('jsoncsv','📊','JSON to CSV','JSON থেকে CSV','Convert JSON array to CSV.','<textarea id="jcIn" rows="5" placeholder="JSON array"></textarea><button class="btn" onclick="jc()">Convert</button><div class="out" id="jcOut"></div>');
+mk('cssmin','🎨','CSS Minifier','CSS মিনিফায়ার','Minify CSS code.','<textarea id="cmIn" rows="5"></textarea><button class="btn" onclick="cm()">Minify</button><div class="out" id="cmOut"></div>');
+mk('htmlmin','🌐','HTML Minifier','HTML মিনিফায়ার','Minify HTML code.','<textarea id="hmIn" rows="5"></textarea><button class="btn" onclick="hm()">Minify</button><div class="out" id="hmOut"></div>');
+mk('regex','🧪','Regex Tester','রেজেক্স টেস্টার','Test regular expressions.','<div class="row"><input id="rxP" placeholder="Pattern e.g. \\d+"><input id="rxF" placeholder="Flags e.g. gi"></div><textarea id="rxIn" placeholder="Test text"></textarea><button class="btn" onclick="rx()">Test</button><div class="out" id="rxOut"></div>');
+mk('timestamp','🕒','Unix Timestamp Converter','টাইমস্ট্যাম্প কনভার্টার','Unix time to date and back.','<input id="tsIn" placeholder="Unix timestamp or date"><button class="btn" onclick="ts()">Convert</button> <button class="btn o" onclick="tsNow()">Now</button><div class="out" id="tsOut"></div>');
+mk('tz','🌍','Time Zone Converter','টাইম জোন কনভার্টার','Bangladesh time to world cities.','<input type="datetime-local" id="tzIn"><button class="btn" onclick="tz()">Convert from Dhaka</button><div class="out" id="tzOut"></div>');
+mk('salary','💼','Salary Calculator','বেতন ক্যালকুলেটর','Yearly, monthly, daily, hourly pay.','<input type="number" id="salIn" placeholder="Monthly salary (BDT)"><button class="btn" onclick="sal()">Calculate</button><div class="out" id="salOut"></div>');
+mk('savings','🐷','Savings Goal Calculator','সঞ্চয় লক্ষ্য','Months to reach your goal.','<div class="row"><input type="number" id="svG" placeholder="Goal (BDT)"><input type="number" id="svM" placeholder="Save per month"></div><button class="btn" onclick="sv()">Calculate</button><div class="out" id="svOut"></div>');
+mk('compound','📈','Compound Interest','চক্রবৃদ্ধি সুদ','Growth with compound interest.','<div class="row"><input type="number" id="ciP" placeholder="Principal"><input type="number" id="ciR" placeholder="Rate % / year"></div><input type="number" id="ciY" placeholder="Years"><button class="btn" onclick="ci()">Calculate</button><div class="out" id="ciOut"></div>');
+mk('simpleint','💰','Simple Interest','সরল সুদ','Simple interest calculator.','<div class="row"><input type="number" id="siP" placeholder="Principal"><input type="number" id="siR" placeholder="Rate % / year"></div><input type="number" id="siY" placeholder="Years"><button class="btn" onclick="si()">Calculate</button><div class="out" id="siOut"></div>');
+mk('margin','📊','Profit Margin Calculator','লাভের মার্জিন','Margin and markup.','<div class="row"><input type="number" id="mgC" placeholder="Cost"><input type="number" id="mgS" placeholder="Selling price"></div><button class="btn" onclick="mg()">Calculate</button><div class="out" id="mgOut"></div>');
+mk('breakeven','⚖️','Break-even Calculator','ব্রেক-ইভেন','Units needed to break even.','<div class="row"><input type="number" id="beF" placeholder="Fixed cost"><input type="number" id="beP" placeholder="Price per unit"></div><input type="number" id="beV" placeholder="Variable cost per unit"><button class="btn" onclick="be()">Calculate</button><div class="out" id="beOut"></div>');
+mk('currency','💱','Currency Converter','মুদ্রা কনভার্টার','Convert with your own rate.','<div class="row"><input type="number" id="cuA" placeholder="Amount"><input type="number" id="cuR" placeholder="Rate (1 unit = ? BDT)"></div><button class="btn" onclick="cu()">Convert</button><div class="out" id="cuOut"></div>');
+mk('tip','🍽️','Tip Calculator','টিপ ক্যালকুলেটর','Split bill with tip.','<div class="row"><input type="number" id="tpB" placeholder="Bill"><input type="number" id="tpP" value="10" placeholder="Tip %"></div><input type="number" id="tpN" value="2" placeholder="People"><button class="btn" onclick="tp()">Calculate</button><div class="out" id="tpOut"></div>');
+mk('speed','🚗','Speed Distance Time','গতি দূরত্ব সময়','Speed, distance, time solver.','<div class="row"><input type="number" id="sdD" placeholder="Distance (km)"><input type="number" id="sdT" placeholder="Time (hours)"></div><button class="btn" onclick="sd()">Calculate Speed</button><div class="out" id="sdOut"></div>');
+mk('fuel','⛽','Fuel Cost Calculator','জ্বালানি খরচ','Trip fuel cost estimate.','<div class="row"><input type="number" id="fuD" placeholder="Distance (km)"><input type="number" id="fuE" placeholder="Mileage (km/l)"></div><input type="number" id="fuP" placeholder="Fuel price per litre"><button class="btn" onclick="fu()">Calculate</button><div class="out" id="fuOut"></div>');
+})();
+function rp(){G('rpOut').textContent=Array(+G('rpN').value||1).fill(G('rpIn').value).join(' ')}
+function rv(){G('rvOut').textContent=[...G('rvIn').value].reverse().join('')}
+function dl(){G('dlOut').textContent=[...new Set(G('dlIn').value.split('\n'))].join('\n')}
+function sl(d){G('slOut').textContent=G('slIn').value.split('\n').sort((a,b)=>d*a.localeCompare(b)).join('\n')}
+function fr(){G('frOut').textContent=G('frIn').value.split(G('frF').value).join(G('frR').value)}
+function sp(){G('spOut').textContent=G('spIn').value.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim()}
+function df(){const a=G('df1').value,b=G('df2').value;G('dfOut').textContent=a===b?'✅ Texts are identical':'❌ Different. A: '+a.length+' chars, B: '+b.length+' chars'}
+function md(){G('mdOut').textContent=G('mdIn').value.replace(/^### (.*)$/gm,'<h3>$1</h3>').replace(/^## (.*)$/gm,'<h2>$1</h2>').replace(/^# (.*)$/gm,'<h1>$1</h1>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>')}
+function ent(e){const t=document.createElement('textarea');if(e){t.textContent=G('enIn').value;G('enOut').textContent=t.innerHTML}else{t.innerHTML=G('enIn').value;G('enOut').textContent=t.value}}
+function jc(){try{const a=JSON.parse(G('jcIn').value),h=Object.keys(a[0]);G('jcOut').textContent=h.join(',')+'\n'+a.map(o=>h.map(k=>o[k]).join(',')).join('\n')}catch(e){G('jcOut').textContent='Invalid JSON array'}}
+function cm(){G('cmOut').textContent=G('cmIn').value.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s+/g,' ').replace(/\s*([{}:;,])\s*/g,'$1').trim()}
+function hm(){G('hmOut').textContent=G('hmIn').value.replace(/<!--[^]*?-->/g,'').replace(/>\s+</g,'><').replace(/\s{2,}/g,' ').trim()}
+function rx(){try{const m=G('rxIn').value.match(new RegExp(G('rxP').value,G('rxF').value||'g'));G('rxOut').textContent=m?m.join('\n'):'No matches'}catch(e){G('rxOut').textContent='Invalid regex: '+e.message}}
+function ts(){const v=G('tsIn').value.trim();G('tsOut').textContent=/^\d+$/.test(v)?new Date(+v*(v.length>10?1:1000)).toString():'Unix: '+Math.floor(new Date(v).getTime()/1000)}
+function tsNow(){G('tsOut').textContent='Unix now: '+Math.floor(Date.now()/1000)+'\n'+new Date().toString()}
+function tz(){const d=new Date(G('tzIn').value);if(isNaN(d))return;const utc=d.getTime()-6*3600e3;const f=o=>new Date(utc+o*3600e3).toUTCString().slice(17,25);G('tzOut').textContent='Dhaka '+f(6)+' · Dubai '+f(4)+' · London '+f(0)+' · New York '+f(-5)+' · Tokyo '+f(9)}
+function sal(){const m=+G('salIn').value;G('salOut').textContent='Yearly: BDT '+(m*12)+' · Weekly: BDT '+(m*12/52).toFixed(0)+' · Daily: BDT '+(m/30).toFixed(0)+' · Hourly: BDT '+(m/30/8).toFixed(0)}
+function sv(){const g=+G('svG').value,m=+G('svM').value;if(m)G('svOut').textContent='You need '+Math.ceil(g/m)+' months ('+(g/m/12).toFixed(1)+' years)'}
+function ci(){const p=+G('ciP').value,r=+G('ciR').value/100,y=+G('ciY').value;G('ciOut').textContent='Final amount: BDT '+(p*Math.pow(1+r,y)).toFixed(2)}
+function si(){const p=+G('siP').value,r=+G('siR').value,y=+G('siY').value;G('siOut').textContent='Interest: BDT '+(p*r*y/100).toFixed(2)+' · Total: BDT '+(p+p*r*y/100).toFixed(2)}
+function mg(){const c=+G('mgC').value,s=+G('mgS').value;G('mgOut').textContent='Profit: BDT '+(s-c)+' · Margin: '+((s-c)/s*100).toFixed(1)+'% · Markup: '+((s-c)/c*100).toFixed(1)+'%'}
+function be(){const f=+G('beF').value,p=+G('beP').value,v=+G('beV').value;G('beOut').textContent='Break-even units: '+Math.ceil(f/(p-v))}
+function cu(){G('cuOut').textContent='BDT '+(+G('cuA').value*+G('cuR').value).toFixed(2)}
+function tp(){const b=+G('tpB').value,t=b*+G('tpP').value/100,n=+G('tpN').value||1;G('tpOut').textContent='Tip: BDT '+t.toFixed(2)+' · Total: BDT '+(b+t).toFixed(2)+' · Per person: BDT '+((b+t)/n).toFixed(2)}
+function sd(){G('sdOut').textContent='Speed: '+(+G('sdD').value/+G('sdT').value).toFixed(2)+' km/h'}
+function fu(){const l=+G('fuD').value/+G('fuE').value;G('fuOut').textContent='Fuel needed: '+l.toFixed(2)+' litres · Cost: BDT '+(l*+G('fuP').value).toFixed(2)}
+</script>
