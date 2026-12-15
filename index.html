@@ -334,20 +334,20 @@ var ORDER_FORM = "/order.html";
 var BN = function(n){ return String(n).replace(/\d/g, function(d){ return "০১২৩৪৫৬৭৮৯"[d]; }); };
 
 var services = [
-  {icon:"🏷️", name:"হ্যাশট্যাগ / SEO", cat:"সোশ্যাল", price:49, unit:"", desc:"আপনার পোস্ট বা ভিডিওর জন্য সঠিক হ্যাশট্যাগ ও SEO টাইটেল, যাতে বেশি মানুষের কাছে পৌঁছায়।"},
-  {icon:"✍️", name:"ক্যাপশন / বায়ো লেখা", cat:"সোশ্যাল", price:49, unit:"", desc:"পেজ, প্রোফাইল বা পণ্যের জন্য আকর্ষণীয় বাংলা ক্যাপশন ও বায়ো লিখে দেওয়া হবে।"},
-  {icon:"🎨", name:"লোগো / কভার ডিজাইন", cat:"ডিজাইন", price:99, unit:"", desc:"দোকান, পেজ বা চ্যানেলের জন্য প্রিমিয়াম লোগো ও কভার ফটো ডিজাইন।"},
-  {icon:"🖼️", name:"পণ্যের ছবি প্রিমিয়াম এডিট", cat:"ডিজাইন", price:99, unit:"", desc:"সাধারণ পণ্যের ছবিকে বিক্রিযোগ্য প্রিমিয়াম ছবিতে রূপ দেওয়া হবে।"},
-  {icon:"🎬", name:"রিল / পোস্ট তৈরি", cat:"ভিডিও", price:149, unit:"", desc:"বাংলা ভয়েসওভার, বড় হেডলাইন ও সাবটাইটেলসহ আকর্ষণীয় রিল বা পোস্ট তৈরি।"},
-  {icon:"🤖", name:"AI অ্যাড ভিডিও", cat:"ভিডিও", price:249, unit:"", desc:"আপনার পণ্য বা সার্ভিসের জন্য AI দিয়ে তৈরি বিজ্ঞাপন ভিডিও।"},
-  {icon:"🌐", name:"Blogger ওয়েবসাইট সেটআপ", cat:"ওয়েব", price:299, unit:"", desc:"আপনার ব্যবসার জন্য সম্পূর্ণ Blogger ওয়েবসাইট সাজিয়ে দেওয়া হবে।"},
-  {icon:"📦", name:"মাসিক সোশ্যাল প্যাকেজ", cat:"সোশ্যাল", price:1499, unit:"/মাস", desc:"পুরো মাস জুড়ে নিয়মিত পোস্ট, ক্যাপশন ও হ্যাশট্যাগ সাপোর্ট এক প্যাকেজে।"}
+  {key:"hashtag", icon:"🏷️", name:"হ্যাশট্যাগ / SEO", cat:"সোশ্যাল", price:49, unit:"", desc:"আপনার পোস্ট বা ভিডিওর জন্য সঠিক হ্যাশট্যাগ ও SEO টাইটেল, যাতে বেশি মানুষের কাছে পৌঁছায়।"},
+  {key:"caption", icon:"✍️", name:"ক্যাপশন / বায়ো লেখা", cat:"সোশ্যাল", price:49, unit:"", desc:"পেজ, প্রোফাইল বা পণ্যের জন্য আকর্ষণীয় বাংলা ক্যাপশন ও বায়ো লিখে দেওয়া হবে।"},
+  {key:"logo", icon:"🎨", name:"লোগো / কভার ডিজাইন", cat:"ডিজাইন", price:99, unit:"", desc:"দোকান, পেজ বা চ্যানেলের জন্য প্রিমিয়াম লোগো ও কভার ফটো ডিজাইন।"},
+  {key:"photo", icon:"🖼️", name:"পণ্যের ছবি প্রিমিয়াম এডিট", cat:"ডিজাইন", price:99, unit:"", desc:"সাধারণ পণ্যের ছবিকে বিক্রিযোগ্য প্রিমিয়াম ছবিতে রূপ দেওয়া হবে।"},
+  {key:"reel", icon:"🎬", name:"রিল / পোস্ট তৈরি", cat:"ভিডিও", price:149, unit:"", desc:"বাংলা ভয়েসওভার, বড় হেডলাইন ও সাবটাইটেলসহ আকর্ষণীয় রিল বা পোস্ট তৈরি।"},
+  {key:"video", icon:"🤖", name:"AI অ্যাড ভিডিও", cat:"ভিডিও", price:249, unit:"", desc:"আপনার পণ্য বা সার্ভিসের জন্য AI দিয়ে তৈরি বিজ্ঞাপন ভিডিও।"},
+  {key:"blogger", icon:"🌐", name:"Blogger ওয়েবসাইট সেটআপ", cat:"ওয়েব", price:299, unit:"", desc:"আপনার ব্যবসার জন্য সম্পূর্ণ Blogger ওয়েবসাইট সাজিয়ে দেওয়া হবে।"},
+  {key:"monthly", icon:"📦", name:"মাসিক সোশ্যাল প্যাকেজ", cat:"সোশ্যাল", price:1499, unit:"/মাস", desc:"পুরো মাস জুড়ে নিয়মিত পোস্ট, ক্যাপশন ও হ্যাশট্যাগ সাপোর্ট এক প্যাকেজে।"}
 ];
 
 var bundles = [
-  {icon:"🌱", name:"স্টার্টার প্যাক", items:["হ্যাশট্যাগ / SEO — ৪৯৳","ক্যাপশন / বায়ো লেখা — ৪৯৳","লোগো / কভার ডিজাইন — ৯৯৳"], old:197, price:149},
-  {icon:"🚀", name:"গ্রোথ প্যাক", items:["লোগো / কভার ডিজাইন — ৯৯৳","রিল / পোস্ট তৈরি — ১৪৯৳","AI অ্যাড ভিডিও — ২৪৯৳"], old:497, price:399},
-  {icon:"👑", name:"বিজনেস প্যাক", items:["Blogger ওয়েবসাইট সেটআপ — ২৯৯৳","লোগো / কভার ডিজাইন — ৯৯৳","মাসিক সোশ্যাল প্যাকেজ — ১,৪৯৯৳"], old:1897, price:1699}
+  {key:"starter", icon:"🌱", name:"স্টার্টার প্যাক", items:["হ্যাশট্যাগ / SEO — ৪৯৳","ক্যাপশন / বায়ো লেখা — ৪৯৳","লোগো / কভার ডিজাইন — ৯৯৳"], old:197, price:149},
+  {key:"growth", icon:"🚀", name:"গ্রোথ প্যাক", items:["লোগো / কভার ডিজাইন — ৯৯৳","রিল / পোস্ট তৈরি — ১৪৯৳","AI অ্যাড ভিডিও — ২৪৯৳"], old:497, price:399},
+  {key:"business", icon:"👑", name:"বিজনেস প্যাক", items:["Blogger ওয়েবসাইট সেটআপ — ২৯৯৳","লোগো / কভার ডিজাইন — ৯৯৳","মাসিক সোশ্যাল প্যাকেজ — ১,৪৯৯৳"], old:1897, price:1699}
 ];
 
 var faqs = [
@@ -400,7 +400,7 @@ function renderServices(){
       "<p class='desc'>" + s.desc + "</p>" +
       "<div class='price-row'><span class='price'>" + BN(s.price.toLocaleString("en-IN")) + "৳</span>" +
       (s.unit ? "<small>" + s.unit + "</small>" : "") + "</div>" +
-      "<a class='btn btn-red btn-sm' href='" + ORDER_FORM + "' target='_blank' rel='noopener'>🛒 অর্ডার করুন</a>" +
+      "<a class='btn btn-red btn-sm' data-source='service_card' data-key='" + s.key + "' data-price='" + s.price + "' href='" + ORDER_FORM + "?s=" + s.key + "' target='_blank' rel='noopener'>🛒 অর্ডার করুন</a>" +
       "</article>";
   }).join("");
 }
@@ -417,7 +417,7 @@ document.getElementById("bundleGrid").innerHTML = bundles.map(function(b){
     "<ul>" + b.items.map(function(i){ return "<li>" + i + "</li>"; }).join("") + "</ul>" +
     "<div class='price-row'><span class='old'>" + BN(b.old.toLocaleString("en-IN")) + "৳</span>" +
     "<span class='price'>" + BN(b.price.toLocaleString("en-IN")) + "৳</span></div>" +
-    "<a class='btn btn-green btn-sm' href='" + ORDER_FORM + "' target='_blank' rel='noopener'>🎁 প্যাকেজটি অর্ডার করুন</a>" +
+    "<a class='btn btn-green btn-sm' data-source='bundle_card' data-key='" + b.key + "' data-price='" + b.price + "' href='" + ORDER_FORM + "?s=" + b.key + "' target='_blank' rel='noopener'>🎁 প্যাকেজটি অর্ডার করুন</a>" +
     "</article>";
 }).join("");
 
@@ -435,6 +435,21 @@ document.querySelectorAll(".faq-item").forEach(function(item){
     });
     if (!open){ item.classList.add("open"); a.style.maxHeight = a.scrollHeight + "px"; }
   };
+});
+
+/* order funnel (PostHog): order_click -> checkout_started -> order_submitted; no personal data */
+document.addEventListener("click", function(e){
+  var a = e.target.closest ? e.target.closest("a[href*='/order.html']") : null;
+  if (!a) return;
+  try {
+    var u = new URL(a.href, location.href);
+    posthog.capture("order_click", {
+      service_key: a.getAttribute("data-key") || u.searchParams.get("s") || "",
+      price: parseInt(a.getAttribute("data-price") || "0", 10) || null,
+      source: a.getAttribute("data-source") || (a.className.indexOf("cta-order") !== -1 ? "mobile_cta" : "generic"),
+      currency: "BDT"
+    });
+  } catch(err){}
 });
 
 /* copy payment number */
