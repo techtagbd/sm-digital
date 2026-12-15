@@ -26,9 +26,7 @@ h1{font-family:"Noto Serif Bengali",serif;text-align:center;margin:8px 0 2px;fon
 .panel{background:#ffffff14;border:1px solid #ffffff2e;border-radius:18px;padding:18px;backdrop-filter:blur(6px)}
 .panel label{display:block;font-weight:700;margin:14px 0 6px}
 .panel label:first-child{margin-top:0}
-input[type=text],textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #ffffff44;background:#ffffff;color:#10233a;font:inherit;font-size:16px}
-textarea{resize:vertical;min-height:52px}
-.dl-jpg{background:linear-gradient(90deg,#0b3d91,#0ea5e9);color:#fff}
+input[type=text]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #ffffff44;background:#ffffff;color:#10233a;font:inherit;font-size:16px}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .choices label{margin:0;border:2px solid #ffffff33;border-radius:12px;padding:11px;text-align:center;cursor:pointer;font-weight:700}
 .choices input{display:none}
@@ -55,17 +53,6 @@ footer{text-align:center;color:#cfe9ff;padding:0 16px 34px;font-size:14px}
   <p class="sub">নিজের ছবি ও নাম দিন, কার্ড তৈরি হয়ে যাবে — তারপর ডাউনলোড করে শেয়ার করুন। সম্পূর্ণ ফ্রি, ছবি কোথাও আপলোড হয় না।</p>
   <div class="grid">
     <section class="panel" aria-label="কার্ডের তথ্য">
-      <label for="event">মাহফিলের নাম</label>
-      <input type="text" id="event" value="খানেকা ও ওয়াজ মাহফিল" maxlength="70">
-      <label for="date">তারিখ ও সময়</label>
-      <input type="text" id="date" value="১৬ ডিসেম্বর ২০২৬, বুধবার" maxlength="70">
-      <input type="text" id="time" value="বাদ যোহর থেকে মধ্যরাত পর্যন্ত" maxlength="70" style="margin-top:8px" aria-label="সময়">
-      <label for="place">মাহফিলের স্থান</label>
-      <textarea id="place" maxlength="140" rows="2">বড় ভাকৈর উত্তরপাড়া, মোঃ হুমায়ুন মিয়ার বাড়ি সংলগ্ন</textarea>
-      <label for="chief">প্রধান অতিথির নাম</label>
-      <input type="text" id="chief" value="মাওলানা মারজান আহমদ চৌধুরী ফুলতলী" maxlength="80">
-      <label for="organizer">আয়োজনে (ঐচ্ছিক)</label>
-      <input type="text" id="organizer" value="বাংলাদেশ আনজুমানে তালামীযে ইসলামিয়া, বড় ভাকৈর" maxlength="90">
       <label for="name">আপনার নাম</label>
       <input type="text" id="name" placeholder="যেমন: মোঃ আব্দুল্লাহ" maxlength="60" autocomplete="name">
       <label for="role">পরিচয় (ঐচ্ছিক)</label>
@@ -83,8 +70,7 @@ footer{text-align:center;color:#cfe9ff;padding:0 16px 34px;font-size:14px}
       <label for="yoff">ছবি উপরে/নিচে</label>
       <input type="range" id="yoff" min="-50" max="50" value="0">
       <div class="btns">
-        <button class="dl" id="download" type="button">⬇️ HD PNG ডাউনলোড করুন</button>
-        <button class="dl-jpg" id="downloadJpg" type="button">⬇️ HD JPG ডাউনলোড করুন</button>
+        <button class="dl" id="download" type="button">⬇️ ফটোকার্ড ডাউনলোড করুন (PNG)</button>
         <button class="share" id="share" type="button">📤 শেয়ার করুন</button>
       </div>
     </section>
@@ -100,8 +86,6 @@ footer{text-align:center;color:#cfe9ff;padding:0 16px 34px;font-size:14px}
 "use strict";
 var W=1080,H=1350,cv=document.getElementById("card"),ctx=cv.getContext("2d");
 var nameEl=document.getElementById("name"),roleEl=document.getElementById("role"),
-    eventEl=document.getElementById("event"),dateEl=document.getElementById("date"),timeEl=document.getElementById("time"),
-    placeEl=document.getElementById("place"),chiefEl=document.getElementById("chief"),orgEl=document.getElementById("organizer"),
     photoEl=document.getElementById("photo"),zoomEl=document.getElementById("zoom"),yoffEl=document.getElementById("yoff");
 var img=null;
 var SERIF='"Noto Serif Bengali","Hind Siliguri",serif',SANS='"Hind Siliguri","Noto Sans Bengali",sans-serif';
@@ -128,9 +112,6 @@ function draw(){
   var name=nameEl.value.trim()||"আপনার নাম";
   var role=roleEl.value.trim();
   var label=document.querySelector('input[name="label"]:checked').value;
-  var eventName=eventEl.value.trim()||"খানেকা ও ওয়াজ মাহফিল";
-  var dateTxt=dateEl.value.trim(),timeTxt=timeEl.value.trim();
-  var placeTxt=placeEl.value.trim(),chief=chiefEl.value.trim(),organizer=orgEl.value.trim();
 
   /* background */
   var g=ctx.createLinearGradient(0,0,0,H);
@@ -165,13 +146,13 @@ function draw(){
 
   text("আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ",W/2,222,34,"#dbeafe",SANS,600,860);
   text("মাহফিল সফল করুন",W/2,292,86,"#f5c542",SERIF,900,900);
-  text(eventName,W/2,382,74,"#ffffff",SERIF,900,920);
+  text("খানেকা ও ওয়াজ মাহফিল",W/2,382,74,"#ffffff",SERIF,900,920);
 
   /* date / place card */
   rr(150,438,780,150,26);ctx.fillStyle="rgba(255,255,255,0.96)";ctx.fill();
-  if(dateTxt)text("📅 "+dateTxt,W/2,482,42,"#065f46",SANS,700,720);
-  if(timeTxt)text(timeTxt,W/2,530,36,"#0b3d91",SANS,600,720);
-  var place=placeTxt?wrap("📍 "+placeTxt,880,38,SANS,700):[];
+  text("📅 ১৬ ডিসেম্বর ২০২৬, বুধবার",W/2,482,42,"#065f46",SANS,700,720);
+  text("বাদ যোহর থেকে মধ্যরাত পর্যন্ত",W/2,530,36,"#0b3d91",SANS,600,720);
+  var place=wrap("📍 বড় ভাকৈর উত্তরপাড়া, মোঃ হুমায়ুন মিয়ার বাড়ি সংলগ্ন",880,38,SANS,700);
   place.forEach(function(l,i){text(l,W/2,624+i*44,38,"#ffffff",SANS,700,900);});
   var sy=624+place.length*44+24;
 
@@ -208,12 +189,12 @@ function draw(){
   var gy=role?1222:1206;
   ctx.strokeStyle="rgba(245,197,66,0.7)";ctx.lineWidth=2;
   ctx.beginPath();ctx.moveTo(240,gy-34);ctx.lineTo(840,gy-34);ctx.stroke();
-  if(chief)text("প্রধান অতিথি: "+chief,W/2,gy,38,"#ffe9a8",SANS,700,920);
-  if(organizer)text("আয়োজনে: "+organizer,W/2,gy+(chief?48:0),32,"#ffffff",SANS,600,920);
+  text("প্রধান অতিথি: মাওলানা মারজান আহমদ চৌধুরী ফুলতলী",W/2,gy,38,"#ffe9a8",SANS,700,920);
+  text("আয়োজনে: বাংলাদেশ আনজুমানে তালামীযে ইসলামিয়া, বড় ভাকৈর",W/2,gy+48,32,"#ffffff",SANS,600,920);
   text("SM DIGITAL • ফ্রি ফটোকার্ড",W/2,H-34,26,"rgba(255,255,255,0.75)",SANS,600,700);
 }
 
-[nameEl,roleEl,eventEl,dateEl,timeEl,placeEl,chiefEl,orgEl,zoomEl,yoffEl].forEach(function(el){el.addEventListener("input",draw);});
+[nameEl,roleEl,zoomEl,yoffEl].forEach(function(el){el.addEventListener("input",draw);});
 document.querySelectorAll('input[name="label"]').forEach(function(el){el.addEventListener("change",draw);});
 photoEl.addEventListener("change",function(){
   var f=photoEl.files&&photoEl.files[0];if(!f)return;
@@ -222,21 +203,19 @@ photoEl.addEventListener("change",function(){
   im.src=url;
 });
 
-function fileName(ext){
+function fileName(){
   var n=(nameEl.value.trim()||"mahfil").replace(/[\\/:*?"<>|]+/g,"").trim()||"mahfil";
-  return "mahfil-photocard-"+n+"."+(ext||"png");
+  return "mahfil-photocard-"+n+".png";
 }
-function downloadAs(type,ext){
+document.getElementById("download").addEventListener("click",function(){
   draw();
   cv.toBlob(function(b){
     if(!b)return;
     var a=document.createElement("a");
-    a.href=URL.createObjectURL(b);a.download=fileName(ext);a.click();
+    a.href=URL.createObjectURL(b);a.download=fileName();a.click();
     setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
-  },type,0.95);
-}
-document.getElementById("download").addEventListener("click",function(){downloadAs("image/png","png");});
-document.getElementById("downloadJpg").addEventListener("click",function(){downloadAs("image/jpeg","jpg");});
+  },"image/png");
+});
 document.getElementById("share").addEventListener("click",function(){
   draw();
   cv.toBlob(function(b){
