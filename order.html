@@ -153,7 +153,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px}
 </form>
 
 <div class="backup">ফর্মে সমস্যা হলে ব্যাকআপ: <a href="https://docs.google.com/forms/d/e/1FAIpQLSc_dDFbzC2plCIbTd0skL_w6rn9Gwgb6gQZVCZ2m9UDC925vw/viewform" target="_blank" rel="noopener">Google Form-এ অর্ডার করুন</a></div>
-<footer>SM DIGITAL • <a href="/" style="color:var(--green2)">হোমপেজে ফিরুন</a> • Telegram: @museaihelper_bot</footer>
+<footer>SM DIGITAL • <a href="/" style="color:var(--green2)">হোমপেজে ফিরুন</a> • Telegram: @museaihelper_bot<br>স্বত্বাধিকারী ও প্রতিষ্ঠাতা: <b>সাইদী আহমেদ</b></footer>
 </div>
 
 <script>
@@ -248,5 +248,7 @@ function copyText(text,msg){
 $('copyBtn').addEventListener('click',function(){copyText($('summary').textContent,'✅ কপি হয়েছে! Telegram বটে পেস্ট করে পাঠান।');});
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}
 </script>
+<script>window.OWNER_POPUP={key:'smdigital-owner-popup-date',brand:'SM DIGITAL',tagline:'আপনার ডিজিটাল সেবার বিশ্বস্ত ঠিকানা।',button:'সেবা দেখুন →',accent:'#0a8a4a'};</script>
+<script src="owner-popup.js"></script>
 </body>
 </html>
