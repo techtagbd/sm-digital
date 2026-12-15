@@ -179,7 +179,7 @@ footer a{color:var(--green2)}
 </footer>
 </div>
 
-<script async crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsuc21kaWdpdGFsLmRwZG5zLm9yZyQ" src="https://clerk.smdigital.dpdns.org/npm/@clerk/clerk-js@6.50.4/dist/clerk.browser.js"></script>
+<script async crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsuc21kaWdpdGFsLmRwZG5zLm9yZyQ" src="https://clerk.smdigital.dpdns.org/npm/@clerk/ui@1/dist/ui.browser.js"></script><script async crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsuc21kaWdpdGFsLmRwZG5zLm9yZyQ" src="https://clerk.smdigital.dpdns.org/npm/@clerk/clerk-js@6.50.4/dist/clerk.browser.js"></script>
 <script>
 (function(){
   var BN = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
@@ -285,9 +285,9 @@ footer a{color:var(--green2)}
     copyText($('summary').textContent, function(){ $('ok').textContent = 'সারাংশ কপি হয়েছে ✓'; });
   });
 
-  window.addEventListener('load', async function(){
+  $('signUpBtn').addEventListener('click', function(){ if(!window.__clerkReady){ $('clerkNote').textContent='লগইন ব্যবস্থা লোড হচ্ছে… এক মুহূর্ত পরে আবার চাপ দিন। সমস্যা থাকলে Telegram-এ মেসেজ দিন।'; } }); $('signInBtn').addEventListener('click', function(){ if(!window.__clerkReady){ $('clerkNote').textContent='লগইন ব্যবস্থা লোড হচ্ছে… এক মুহূর্ত পরে আবার চাপ দিন। সমস্যা থাকলে Telegram-এ মেসেজ দিন।'; } }); window.addEventListener('load', async function(){
     try {
-      await window.Clerk.load();
+      await Promise.race([window.Clerk.load({ui:{ClerkUI:window.__internal_ClerkUICtor}}), new Promise(function(r,j){ setTimeout(function(){ j(new Error('clerk-timeout')); }, 12000); })]); window.__clerkReady=true;
       function sync(){
         var u = window.Clerk.user;
         user = u ? {
@@ -300,13 +300,13 @@ footer a{color:var(--green2)}
       }
       sync();
       window.Clerk.addListener(sync);
-      $('signUpBtn').addEventListener('click', function(){ window.Clerk.openSignUp(); });
-      $('signInBtn').addEventListener('click', function(){ window.Clerk.openSignIn(); });
+      $('signUpBtn').addEventListener('click', function(){ try{ window.Clerk.openSignUp(); }catch(e){ location.href='https://accounts.smdigital.dpdns.org/sign-up'; } });
+      $('signInBtn').addEventListener('click', function(){ try{ window.Clerk.openSignIn(); }catch(e){ location.href='https://accounts.smdigital.dpdns.org/sign-in'; } });
       $('signOutBtn').addEventListener('click', async function(){ await window.Clerk.signOut(); orderNo = null; sync(); });
-    } catch(e) {
+    } catch(e) { window.__clerkFailed=true;
       $('clerkNote').textContent = 'লগইন ব্যবস্থা এই মুহূর্তে লোড হচ্ছে না। অর্ডার করতে অর্ডার পেজ বা Telegram ব্যবহার করুন — আমরা সাহায্য করবো।';
-      $('signUpBtn').addEventListener('click', function(){ location.href = '/order.html'; });
-      $('signInBtn').addEventListener('click', function(){ location.href = 'https://t.me/museaihelper_bot'; });
+      $('signUpBtn').addEventListener('click', function(){ location.href = 'https://accounts.smdigital.dpdns.org/sign-up'; });
+      $('signInBtn').addEventListener('click', function(){ location.href = 'https://accounts.smdigital.dpdns.org/sign-in'; });
     }
   });
   if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); }); }
