@@ -8,6 +8,8 @@
 <link rel="canonical" href="https://smdigital.dpdns.org/order.html">
 <meta name="theme-color" content="#04150c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>window.__smdq=[];window.posthog={capture:function(n,p){window.__smdq.push([n,p||{}]);}};</script>
+<script async src="https://us-assets.i.posthog.com/static/array.js" onload="posthog.init('phc_mnUpaf8GsHPs78gHFdboUtDZRi3i4sCodjaKRkP4kucr',{api_host:'https://us.i.posthog.com',person_profiles:'identified_only'});window.__smdq.forEach(function(e){posthog.capture(e[0],e[1]);});window.__smdq=[];"></script>
 <style>
 :root{--bg:#04150c;--card:#0a2e20;--card2:#0d3828;--text:#f2fff7;--muted:#a9d8bf;--line:rgba(120,255,190,.18);--green:#00c853;--green2:#00e676;--red:#f42a41;--gold:#ffd54f;--radius:14px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -180,6 +182,8 @@ calc();paySync();
   var map={hashtag:0,caption:1,logo:2,photo:3,reel:4,video:5,blogger:6,monthly:7,starter:8,growth:9,business:10};
   if(s in map){$('service').selectedIndex=map[s]+1;calc();}
 })();
+// Order funnel (PostHog): no name/contact/TrxID ever sent, only service + amounts.
+try{posthog.capture('checkout_started',{service_param:new URLSearchParams(location.search).get('s')||''});}catch(e){}
 $('orderForm').addEventListener('submit',function(e){
   e.preventDefault();
   var name=$('name').value.trim(),contact=$('contact').value.trim(),
@@ -223,6 +227,7 @@ $('orderForm').addEventListener('submit',function(e){
       $('serverMsg').textContent=r.ok?'☁️ অর্ডার সার্ভারে সেভ হয়েছে — অবস্থা ট্র্যাক পেজে দেখা যাবে।':'';
     }).catch(function(){});
   }catch(e){}
+  try{posthog.capture('order_submitted',{service:service,qty:c.qty,total:c.total,advance:c.half,payment_method:pm.value,currency:'BDT'});}catch(e){}
   $('trackLink').href='/track.html?order='+encodeURIComponent(oid);
   $('summary').textContent=text;
   $('summaryBox').style.display='block';
