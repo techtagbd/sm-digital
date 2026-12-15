@@ -219,15 +219,24 @@ footer a{color:var(--green2)}
   }
   function recKey(){ return 'smd-records-' + (user ? (user.id || user.email) : 'guest'); }
   function loadRecords(){
-    try { return JSON.parse(localStorage.getItem(recKey()) || '[]'); } catch(e){ return []; }
-  }
+    var own = [];
+    try { own = JSON.parse(localStorage.getItem(recKey()) || '[]'); } catch(e){}
+    if (!user) return own;
+    // অর্ডার পেজ (/order.html) guest রেকর্ড রাখে — লগইনের পর সেগুলোও ড্যাশবোর্ডে দেখাও (একই ডিভাইস, orderNo দিয়ে ডুপ্লিকেট বাদ)
+    var guest = [];
+    try { guest = JSON.parse(localStorage.getItem('smd-records-guest') || '[]'); } catch(e){}
+    var seen = {};
+    own.forEach(function(r){ seen[r.orderNo] = true; });
+    return own.concat(guest.filter(function(r){ return r && r.orderNo && !seen[r.orderNo]; })).slice(0, 20);
+    }
   function paintRecords(){
     var list = loadRecords(), box = $('records');
     if (!list.length) { box.innerHTML = '<p class="note">এখনো কোনো পেমেন্ট রেকর্ড নেই। নিচের গেটওয়ে থেকে প্রথম অর্ডার করুন।</p>'; return; }
     box.innerHTML = list.map(function(r){
       return '<div class="rec"><b>' + r.orderNo + '</b> — ' + r.service + ' × ' + bn(r.qty) +
         '<br>মোট ' + bn(r.total) + '৳ · অগ্রিম ' + bn(r.half) + '৳ (' + r.method + ')' +
-        (r.trxid ? '<br>TrxID: ' + r.trxid : '') + '<br><span class="note">' + r.date + '</span></div>';
+        (r.trxid ? '<br>TrxID: ' + r.trxid : '') + '<br><span class="note">' + r.date + '</span>' +
+      ' · <a href="/track.html?order=' + encodeURIComponent(r.orderNo) + '">📦 ট্র্যাক করুন</a></div>';
     }).join('');
   }
   function paint(){
