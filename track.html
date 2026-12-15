@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>অর্ডার ট্র্যাক করুন — SM DIGITAL</title>
+<meta name="description" content="SM DIGITAL অর্ডার নম্বর দিয়ে আপনার অর্ডারের অবস্থা দেখুন: পেমেন্ট যাচাই, কাজ চলছে, ডেলিভারি।">
+<link rel="canonical" href="https://smdigital.dpdns.org/track.html">
+<meta name="theme-color" content="#04150c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#04150c;--card:#0a2e20;--card2:#0d3828;--text:#f2fff7;--muted:#a9d8bf;--line:rgba(120,255,190,.18);--green:#00c853;--green2:#00e676;--red:#f42a41;--gold:#ffd54f;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;padding:14px 12px 60px}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.45;z-index:-1;pointer-events:none}
+.orb.g{width:300px;height:300px;background:#006a4e;top:-90px;left:-90px}
+.orb.r{width:220px;height:220px;background:#8f1220;bottom:-80px;right:-90px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.wrap{max-width:560px;margin:0 auto}
+header{text-align:center;margin:6px 0 14px}
+.logo{font-size:24px;font-weight:800;letter-spacing:.5px}
+.logo b{color:var(--green2)} .logo span{color:var(--red)}
+.sub{color:var(--muted);font-size:13px;margin-top:2px}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+label{display:block;font-weight:700;font-size:13.5px;margin-bottom:5px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--text);font:inherit;font-size:16px;text-transform:uppercase}
+input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.hint{color:var(--muted);font-size:12px;margin-top:4px}
+.btn{display:block;width:100%;text-align:center;padding:14px;border:0;border-radius:12px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;margin-top:14px;text-decoration:none}
+.btn-main{background:linear-gradient(90deg,var(--green),#00913f);color:#fff}
+.btn-tg{background:#229ed9;color:#fff}
+.btn-ghost{background:transparent;border:1px solid var(--green2);color:var(--green2)}
+.btn:active{transform:scale(.99)}
+.steps{display:flex;gap:6px;margin:16px 0 4px}
+.step{flex:1;text-align:center;font-size:12px;color:var(--muted)}
+.step .dot{width:26px;height:26px;line-height:26px;border-radius:50%;border:2px solid var(--line);margin:0 auto 4px;font-weight:800;background:rgba(0,0,0,.3)}
+.step.on{color:var(--text);font-weight:700}
+.step.on .dot{border-color:var(--green2);background:var(--green);color:#fff}
+.rec{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;background:rgba(0,0,0,.25)}
+.note{color:var(--muted);font-size:13px;margin-top:10px}
+.warn{margin-top:10px;color:var(--gold);font-size:13px;font-weight:700}
+.err{color:#ff8a80;font-weight:700;font-size:13.5px;margin-top:10px;text-align:center;min-height:20px}
+.ok{color:var(--green2);font-weight:700;font-size:13.5px;margin-top:8px;text-align:center;min-height:20px}
+#result{display:none}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px}
+footer a{color:var(--green2)}
+</style>
+</head>
+<body>
+<div class="orb g"></div><div class="orb r"></div>
+<div class="wrap">
+<header>
+  <div class="logo">SM <b>DIGITAL</b><span>.</span></div>
+  <div class="sub">📦 অর্ডার ট্র্যাকিং — অর্ডার নম্বর দিয়ে অবস্থা দেখুন</div>
+</header>
+
+<div class="card">
+  <label for="orderNo">আপনার অর্ডার নম্বর</label>
+  <input id="orderNo" placeholder="SMD-XXXXXXXX" autocomplete="off" autocapitalize="characters">
+  <div class="hint">অর্ডার করার সময় পাওয়া SMD- দিয়ে শুরু নম্বরটি লিখুন।</div>
+  <button class="btn btn-main" id="trackBtn" type="button">🔍 অবস্থা দেখুন</button>
+  <div class="err" id="err"></div>
+
+  <div id="result">
+    <div class="steps" aria-label="অর্ডারের ধাপ">
+      <div class="step" id="st1"><div class="dot">১</div>পেমেন্ট যাচাই</div>
+      <div class="step" id="st2"><div class="dot">২</div>কাজ চলছে</div>
+      <div class="step" id="st3"><div class="dot">৩</div>ডেলিভারি</div>
+    </div>
+    <div class="rec" id="recBox"></div>
+    <p class="note" id="statusNote"></p>
+  </div>
+
+  <button class="btn btn-ghost" id="copyBtn" type="button">📋 ট্র্যাকিং বার্তা কপি করুন</button>
+  <a class="btn btn-tg" href="https://t.me/museaihelper_bot" target="_blank" rel="noopener">💬 Telegram-এ অবস্থা জানতে চান</a>
+  <div class="ok" id="ok"></div>
+  <p class="warn">🔒 আমরা কখনো আপনার PIN, OTP বা পাসওয়ার্ড চাইবো না। কেউ চাইলে দেবেন না।</p>
+</div>
+
+<footer>
+  <a href="/">← হোমপেজ</a> · <a href="/order.html">🛒 নতুন অর্ডার</a> · <a href="/dashboard.html">👤 আমার অ্যাকাউন্ট</a>
+  <br>© SM DIGITAL — সর্বস্বত্ব সংরক্ষিত
+</footer>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var bn = function(n){ return String(n).replace(/\d/g, function(d){ return '০১২৩৪৫৬৭৮৯'[d]; }); };
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+
+  function findRecord(orderNo){
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k || k.indexOf('smd-records-') !== 0) continue;
+        var list = JSON.parse(localStorage.getItem(k) || '[]');
+        for (var j = 0; j < list.length; j++) {
+          if (String(list[j].orderNo || '').toUpperCase() === orderNo) return list[j];
+        }
+      }
+    } catch(e){}
+    return null;
+  }
+
+  function track(){
+    var orderNo = $('orderNo').value.trim().toUpperCase();
+    $('err').textContent = ''; $('ok').textContent = '';
+    if (!/^SMD-\d{6,}$/.test(orderNo)) {
+      $('result').style.display = 'none';
+      $('err').textContent = 'সঠিক অর্ডার নম্বর লিখুন — যেমন SMD-12345678';
+      return;
+    }
+    var rec = findRecord(orderNo);
+    $('result').style.display = 'block';
+    // ধাপ: এই ডিভাইসে রেকর্ড থাকলে পেমেন্ট যাচাইয়ের ধাপ; সার্ভার-ভিত্তিক লাইভ অবস্থা Supabase ধাপে আসবে।
+    $('st1').classList.add('on');
+    $('st2').classList.remove('on');
+    $('st3').classList.remove('on');
+    if (rec) {
+      $('recBox').innerHTML = '<b>' + esc(rec.orderNo) + '</b> — ' + esc(rec.service) + ' × ' + bn(rec.qty || 1) +
+        '<br>মোট ' + bn(rec.total) + '৳ · অগ্রিম ' + bn(rec.half) + '৳ (' + esc(rec.method) + ')' +
+        '<br><span class="note">' + esc(rec.date) + '</span>';
+      $('statusNote').textContent = 'এই ডিভাইসে আপনার অর্ডারের রেকর্ড পাওয়া গেছে। পেমেন্ট নিশ্চিত হলেই কাজ শুরু হয় — সর্বশেষ অবস্থা (কাজ চলছে / ডেলিভারি) Telegram-এ জানানো হয়। নিচের বাটনে বার্তা কপি করে বটে পাঠালেই আমরা অবস্থা জানিয়ে দেবো।';
+    } else {
+      $('recBox').innerHTML = '<b>' + esc(orderNo) + '</b>';
+      $('statusNote').textContent = 'এই ডিভাইসে এই নম্বরের রেকর্ড নেই (অন্য ফোন/ব্রাউজার থেকে অর্ডার করে থাকতে পারেন)। চিন্তা নেই — নিচের বাটনে বার্তা কপি করে Telegram বটে পাঠান, আমরা অবস্থা জানিয়ে দেবো।';
+    }
+  }
+
+  $('trackBtn').addEventListener('click', track);
+  $('orderNo').addEventListener('keydown', function(e){ if (e.key === 'Enter') track(); });
+
+  $('copyBtn').addEventListener('click', function(){
+    var orderNo = $('orderNo').value.trim().toUpperCase();
+    if (!/^SMD-\d{6,}$/.test(orderNo)) {
+      $('err').textContent = 'আগে সঠিক অর্ডার নম্বর লিখুন — যেমন SMD-12345678';
+      return;
+    }
+    var text = '📦 SM DIGITAL — অর্ডার অবস্থা জানতে চাই\nঅর্ডার নম্বর: ' + orderNo;
+    function done(){ $('ok').textContent = 'কপি হয়েছে ✓ এবার Telegram বটে পেস্ট করে পাঠান।'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch(e){}
+      document.body.removeChild(ta); done();
+    }
+  });
+
+  var q = new URLSearchParams(location.search).get('order');
+  if (q) { $('orderNo').value = q.toUpperCase(); track(); }
+})();
+</script>
+</body>
+</html>
