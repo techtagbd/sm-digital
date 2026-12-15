@@ -1,0 +1,16 @@
+{
+  "name": "SM DIGITAL — ডিজিটাল সার্ভিস শপ",
+  "short_name": "SM DIGITAL",
+  "description": "হ্যাশট্যাগ, লোগো, রিল, AI অ্যাড ভিডিও, Blogger সেটআপসহ ডিজিটাল সার্ভিস মাত্র ৪৯৳ থেকে। অর্ধেক পেমেন্টে কাজ শুরু, বাকি ডেলিভারির পর।",
+  "lang": "bn",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#04150c",
+  "theme_color": "#04150c",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
