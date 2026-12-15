@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SM DIGITAL — ইন্টারনেট সংযোগ নেই</title>
+<meta name="theme-color" content="#04150c">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;background:#04150c;color:#f2fff7;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}
+  .box{max-width:420px;background:#0a2e20;border:1px solid rgba(120,255,190,.16);border-radius:16px;padding:32px 24px}
+  .badge{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#006a4e;border:3px solid #f42a41;color:#fff;font-weight:900;font-size:19px;margin-bottom:14px}
+  h1{font-size:21px;margin-bottom:8px}
+  p{color:#a9d8bf;font-size:14.5px;line-height:1.6;margin-bottom:18px}
+  button{background:#f42a41;color:#fff;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+  a{display:inline-block;margin-top:14px;color:#00e676;font-weight:700;font-size:14px}
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="badge">SM</div>
+    <h1>ইন্টারনেট সংযোগ নেই 📴</h1>
+    <p>SM DIGITAL-এর পেজটি এখন লোড হচ্ছে না। সংযোগ ফিরে এলেই এই পেজ নিজে থেকে আবার খুলে যাবে। অর্ডার ও পেমেন্টের জন্য ইন্টারনেট লাগবে।</p>
+    <button onclick="location.reload()">🔄 আবার চেষ্টা করুন</button><br>
+    <a href="https://t.me/museaihelper_bot">✈️ Telegram: @museaihelper_bot</a>
+  </div>
+<script>
+  window.addEventListener("online", function(){ location.reload(); });
+</script>
+</body>
+</html>
