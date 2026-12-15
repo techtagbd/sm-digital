@@ -83,6 +83,7 @@ footer a{color:var(--green2)}
 </footer>
 </div>
 
+<script async crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsuc21kaWdpdGFsLmRwZG5zLm9yZyQ" src="https://clerk.smdigital.dpdns.org/npm/@clerk/ui@1/dist/ui.browser.js"></script><script async crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsuc21kaWdpdGFsLmRwZG5zLm9yZyQ" src="https://clerk.smdigital.dpdns.org/npm/@clerk/clerk-js@6.50.4/dist/clerk.browser.js"></script>
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
@@ -104,6 +105,46 @@ footer a{color:var(--green2)}
     return null;
   }
 
+
+  var SB_URL = 'https://cnikirfyxvcsvnbljmur.supabase.co';
+  var SB_KEY = 'sb_publishable_TiVPmlbFRSs7O4lxQxIRUw_a8Aqw1Ol'; // publishable (public) key — RLS দিয়ে শুধু নিজের অর্ডার
+  function statusBn(s){
+    var map = {'pending verification':'⏳ পেমেন্ট যাচাই বাকি','pending':'⏳ পেমেন্ট যাচাই বাকি','processing':'🛠️ কাজ চলছে','in progress':'🛠️ কাজ চলছে','delivered':'✅ ডেলিভারি হয়েছে','completed':'✅ সম্পন্ন','cancelled':'❌ বাতিল'};
+    return map[String(s || '').toLowerCase()] || (s ? esc(s) : '⏳ পেমেন্ট যাচাই বাকি');
+  }
+  function stepFor(s){
+    s = String(s || '').toLowerCase();
+    if (s === 'delivered' || s === 'completed') return 3;
+    if (s === 'processing' || s === 'in progress') return 2;
+    return 1;
+  }
+  function paintSteps(n){
+    [1,2,3].forEach(function(i){ $('st'+i).classList.toggle('on', i <= n); });
+  }
+  // লগইন করা থাকলে সার্ভার (Supabase) থেকে নিজের অর্ডারের আসল অবস্থা — RLS-এর কারণে অন্যের অর্ডার দেখা যায় না।
+  async function serverTrack(orderNo){
+    if (!window.Clerk || !window.Clerk.session) return;
+    try {
+      var token = await window.Clerk.session.getToken();
+      if (!token) return;
+      var res = await fetch(SB_URL + '/rest/v1/orders?id=eq.' + encodeURIComponent(orderNo) +
+        '&select=id,items,total,advance,method,status,delivery_link,created_at&limit=1',
+        { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token } });
+      if (!res.ok) return;
+      var rows = await res.json();
+      if (!rows || !rows.length) return; // নিজের অ্যাকাউন্টে এই অর্ডার নেই — ডিভাইস রেকর্ডই থাক
+      var r = rows[0];
+      var it = Array.isArray(r.items) && r.items[0] ? r.items[0] : {};
+      paintSteps(stepFor(r.status));
+      $('recBox').innerHTML = '<b>' + esc(r.id) + '</b> — ' + esc(it.service || 'সার্ভিস') + ' × ' + bn(it.qty || 1) +
+        '<br>মোট ' + bn(r.total) + '৳ · অগ্রিম ' + bn(r.advance) + '৳ (' + esc(r.method || '') + ')' +
+        '<br>অবস্থা: <b>' + statusBn(r.status) + '</b>' +
+        (r.delivery_link && /^https?:\/\//.test(r.delivery_link) ? '<br><a href="' + esc(r.delivery_link) + '" target="_blank" rel="noopener">📁 ডেলিভারি ফাইল খুলুন</a>' : '') +
+        '<br><span class="note">' + esc(r.created_at ? new Date(r.created_at).toLocaleString('bn-BD') : '') + '</span>';
+      $('statusNote').textContent = '☁️ এটি সার্ভার থেকে পাওয়া আপনার অর্ডারের সর্বশেষ অবস্থা। কোনো প্রশ্ন থাকলে নিচের বাটনে Telegram-এ মেসেজ দিন।';
+    } catch(e){}
+  }
+
   function track(){
     var orderNo = $('orderNo').value.trim().toUpperCase();
     $('err').textContent = ''; $('ok').textContent = '';
@@ -114,10 +155,7 @@ footer a{color:var(--green2)}
     }
     var rec = findRecord(orderNo);
     $('result').style.display = 'block';
-    // ধাপ: এই ডিভাইসে রেকর্ড থাকলে পেমেন্ট যাচাইয়ের ধাপ; সার্ভার-ভিত্তিক লাইভ অবস্থা Supabase ধাপে আসবে।
-    $('st1').classList.add('on');
-    $('st2').classList.remove('on');
-    $('st3').classList.remove('on');
+    paintSteps(1);
     if (rec) {
       $('recBox').innerHTML = '<b>' + esc(rec.orderNo) + '</b> — ' + esc(rec.service) + ' × ' + bn(rec.qty || 1) +
         '<br>মোট ' + bn(rec.total) + '৳ · অগ্রিম ' + bn(rec.half) + '৳ (' + esc(rec.method) + ')' +
@@ -125,8 +163,9 @@ footer a{color:var(--green2)}
       $('statusNote').textContent = 'এই ডিভাইসে আপনার অর্ডারের রেকর্ড পাওয়া গেছে। পেমেন্ট নিশ্চিত হলেই কাজ শুরু হয় — সর্বশেষ অবস্থা (কাজ চলছে / ডেলিভারি) Telegram-এ জানানো হয়। নিচের বাটনে বার্তা কপি করে বটে পাঠালেই আমরা অবস্থা জানিয়ে দেবো।';
     } else {
       $('recBox').innerHTML = '<b>' + esc(orderNo) + '</b>';
-      $('statusNote').textContent = 'এই ডিভাইসে এই নম্বরের রেকর্ড নেই (অন্য ফোন/ব্রাউজার থেকে অর্ডার করে থাকতে পারেন)। চিন্তা নেই — নিচের বাটনে বার্তা কপি করে Telegram বটে পাঠান, আমরা অবস্থা জানিয়ে দেবো।';
+      $('statusNote').textContent = 'এই ডিভাইসে এই নম্বরের রেকর্ড নেই (অন্য ফোন/ব্রাউজার থেকে অর্ডার করে থাকতে পারেন)। চিন্তা নেই — অ্যাকাউন্টে লগইন করা থাকলে সার্ভারের অবস্থা এখানেই দেখা যাবে; না হলে নিচের বাটনে বার্তা কপি করে Telegram বটে পাঠান, আমরা অবস্থা জানিয়ে দেবো।';
     }
+    serverTrack(orderNo);
   }
 
   $('trackBtn').addEventListener('click', track);
@@ -153,6 +192,14 @@ footer a{color:var(--green2)}
 
   var q = new URLSearchParams(location.search).get('order');
   if (q) { $('orderNo').value = q.toUpperCase(); track(); }
+  window.addEventListener('load', async function(){
+    try {
+      await Promise.race([window.Clerk.load({ui:{ClerkUI:window.__internal_ClerkUICtor}}),
+        new Promise(function(r,j){ setTimeout(function(){ j(new Error('clerk-timeout')); }, 12000); })]);
+      var v = $('orderNo').value.trim().toUpperCase();
+      if (/^SMD-\d{6,}$/.test(v)) serverTrack(v);
+    } catch(e){}
+  });
 })();
 </script>
 </body>
