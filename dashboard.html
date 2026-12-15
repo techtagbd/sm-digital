@@ -304,7 +304,7 @@ footer a{color:var(--green2)}
       $('signInBtn').addEventListener('click', function(){ try{ window.Clerk.openSignIn(); }catch(e){ location.href='https://accounts.smdigital.dpdns.org/sign-in'; } });
       $('signOutBtn').addEventListener('click', async function(){ await window.Clerk.signOut(); orderNo = null; sync(); });
     } catch(e) { window.__clerkFailed=true;
-      $('clerkNote').textContent = 'লগইন ব্যবস্থা এই মুহূর্তে লোড হচ্ছে না। অর্ডার করতে অর্ডার পেজ বা Telegram ব্যবহার করুন — আমরা সাহায্য করবো।';
+      $('clerkNote').textContent = 'লগইন ব্যবস্থা এই মুহূর্তে লোড হচ্ছে না। বাটনে চাপ দিলে লগইন পেজে নেওয়া হবে, অথবা Telegram-এ মেসেজ দিন — আমরা সাহায্য করবো।';
       $('signUpBtn').addEventListener('click', function(){ location.href = 'https://accounts.smdigital.dpdns.org/sign-up'; });
       $('signInBtn').addEventListener('click', function(){ location.href = 'https://accounts.smdigital.dpdns.org/sign-in'; });
     }
