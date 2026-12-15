@@ -478,12 +478,12 @@ if ("IntersectionObserver" in window){
   document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
 }
 </script>
-<script async crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsuc21kaWdpdGFsLmRwZG5zLm9yZyQ" src="https://clerk.smdigital.dpdns.org/npm/@clerk/clerk-js@6.50.4/dist/clerk.browser.js"></script>
+<script async crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsuc21kaWdpdGFsLmRwZG5zLm9yZyQ" src="https://clerk.smdigital.dpdns.org/npm/@clerk/ui@1/dist/ui.browser.js"></script><script async crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsuc21kaWdpdGFsLmRwZG5zLm9yZyQ" src="https://clerk.smdigital.dpdns.org/npm/@clerk/clerk-js@6.50.4/dist/clerk.browser.js"></script>
 <script>
-window.addEventListener('load', async function(){
+document.getElementById('clerkBtn').addEventListener('click', function(){ if(window.__clerkFailed){ location.href='https://accounts.smdigital.dpdns.org/sign-in'; } else if(!window.__clerkReady){ this.textContent='⏳ লোড হচ্ছে…'; } }); window.addEventListener('load', async function(){
   var b = document.getElementById('clerkBtn');
   try{
-    await window.Clerk.load();
+    await Promise.race([window.Clerk.load({ui:{ClerkUI:window.__internal_ClerkUICtor}}), new Promise(function(r,j){ setTimeout(function(){ j(new Error('clerk-timeout')); }, 12000); })]); window.__clerkReady=true;
     function paint(){
       if(window.Clerk.user){ b.textContent = '👤 ড্যাশবোর্ড'; }
       else { b.textContent = '👤 লগইন'; }
@@ -492,9 +492,9 @@ window.addEventListener('load', async function(){
     window.Clerk.addListener(paint);
     b.addEventListener('click', function(){
       if(window.Clerk.user){ location.href = '/dashboard.html'; }
-      else { window.Clerk.openSignIn(); }
+      else { try{ window.Clerk.openSignIn(); }catch(e){ location.href='https://accounts.smdigital.dpdns.org/sign-in'; } }
     });
-  }catch(e){ b.style.display='none'; }
+  }catch(e){ window.__clerkFailed=true; b.textContent='👤 লগইন'; b.addEventListener('click', function(){ location.href='https://accounts.smdigital.dpdns.org/sign-in'; }); }
 });
 </script>
 <div class="mobile-cta"><a class="cta-order" href="/order.html" target="_blank" rel="noopener">🛒 অর্ডার করুন</a><a class="cta-tg" href="https://t.me/museaihelper_bot" target="_blank" rel="noopener">💬 Telegram</a></div>
