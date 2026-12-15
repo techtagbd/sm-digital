@@ -196,7 +196,7 @@ posthog.init('phc_mnUpaf8GsHPs78gHFdboUtDZRi3i4sCodjaKRkP4kucr',{api_host:'https
       <a href="#payment" class="hide-s">পেমেন্ট</a>
       <a href="#faq" class="hide-s">জিজ্ঞাসা</a>
       <button class="icon-btn" id="themeBtn" aria-label="থিম বদলান">🌙</button>
-      <button class="btn btn-sm" id="clerkBtn" style="background:var(--card);color:var(--text);border:1px solid var(--line)">👤 লগইন</button>
+      <a class="btn btn-sm" href="/dashboard.html" style="background:var(--card);color:var(--text);border:1px solid var(--line);text-decoration:none">✨ অ্যাকাউন্ট খুলুন</a> <button class="btn btn-sm" id="clerkBtn" style="background:var(--card);color:var(--text);border:1px solid var(--line)">👤 লগইন</button>
       <a class="btn btn-red btn-sm" href="/order.html" target="_blank" rel="noopener">🛒 অর্ডার করুন</a>
     </nav>
   </div>
@@ -484,13 +484,13 @@ window.addEventListener('load', async function(){
   try{
     await window.Clerk.load();
     function paint(){
-      if(window.Clerk.user){ b.textContent = '👤 ' + (window.Clerk.user.firstName || 'অ্যাকাউন্ট'); }
+      if(window.Clerk.user){ b.textContent = '👤 ড্যাশবোর্ড'; }
       else { b.textContent = '👤 লগইন'; }
     }
     paint();
     window.Clerk.addListener(paint);
     b.addEventListener('click', function(){
-      if(window.Clerk.user){ window.Clerk.openUserProfile(); }
+      if(window.Clerk.user){ location.href = '/dashboard.html'; }
       else { window.Clerk.openSignIn(); }
     });
   }catch(e){ b.style.display='none'; }
