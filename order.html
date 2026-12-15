@@ -144,6 +144,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px}
     <div id="summary"></div>
     <button class="btn btn-copy" type="button" id="copyBtn">📋 এক ক্লিকে কপি করুন</button>
     <a class="btn btn-tg" href="https://t.me/museaihelper_bot" target="_blank" rel="noopener">✈️ Telegram বটে পাঠান (পেস্ট করে পাঠান)</a>
+    <a class="btn btn-copy" id="trackLink" href="/track.html" style="display:block;text-align:center;text-decoration:none">📦 এই অর্ডার ট্র্যাক করুন</a>
     <div class="ok" id="okMsg"></div>
   </div>
 </form>
@@ -198,7 +199,16 @@ $('orderForm').addEventListener('submit',function(e){
     +'কাজের বিবরণ: '+details+'\n'
     +'পেমেন্ট: '+pm.value+' '+num+' (Send Money)\n'
     +'ডেলিভারি: '+$('delivery').value+'\n'
+    +'অর্ডার ট্র্যাক: https://smdigital.dpdns.org/track.html?order='+oid+'\n'
     +'— পেমেন্ট করে TrxID টা এই চ্যাটেই পাঠিয়ে দিন। PIN/OTP কখনো দেবেন না।';
+  // Save a same-device record so /track.html can find this order (server status comes via Telegram until Supabase wiring is live).
+  try{
+    var recs=JSON.parse(localStorage.getItem('smd-records-guest')||'[]');
+    recs=recs.filter(function(r){return r.orderNo!==oid;});
+    recs.unshift({orderNo:oid,service:service,qty:c.qty,total:c.total,half:c.half,method:pm.value,date:new Date().toLocaleString('bn-BD')});
+    localStorage.setItem('smd-records-guest',JSON.stringify(recs.slice(0,20)));
+  }catch(e){}
+  $('trackLink').href='/track.html?order='+encodeURIComponent(oid);
   $('summary').textContent=text;
   $('summaryBox').style.display='block';
   $('summaryBox').scrollIntoView({behavior:'smooth',block:'start'});
