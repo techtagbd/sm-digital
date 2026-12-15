@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>আমার অ্যাকাউন্ট — SM DIGITAL</title>
+<meta name="description" content="SM DIGITAL অ্যাকাউন্ট ও ড্যাশবোর্ড: অর্ডার ট্র্যাকিং, ডেলিভারি ফাইল ও নিজের পেমেন্ট গেটওয়ে।">
+<link rel="canonical" href="https://smdigital.dpdns.org/dashboard.html">
+<meta name="theme-color" content="#04150c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://clerk.smdigital.dpdns.org" crossorigin>
+<style>
+:root{--bg:#04150c;--card:#0a2e20;--card2:#0d3828;--text:#f2fff7;--muted:#a9d8bf;--line:rgba(120,255,190,.18);--green:#00c853;--green2:#00e676;--red:#f42a41;--gold:#ffd54f;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;padding:14px 12px 60px}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.45;z-index:-1;pointer-events:none}
+.orb.g{width:300px;height:300px;background:#006a4e;top:-90px;left:-90px}
+.orb.r{width:220px;height:220px;background:#8f1220;bottom:-80px;right:-90px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.wrap{max-width:560px;margin:0 auto}
+header{text-align:center;margin:6px 0 14px}
+.logo{font-size:24px;font-weight:800;letter-spacing:.5px}
+.logo b{color:var(--green2)} .logo span{color:var(--red)}
+.sub{color:var(--muted);font-size:13px;margin-top:2px}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45);margin-bottom:14px}
+h2{font-size:17px;margin-bottom:8px}
+.benefits{list-style:none;margin:10px 0}
+.benefits li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.benefits li:last-child{border-bottom:0}
+.btn{display:block;width:100%;text-align:center;padding:13px;border:0;border-radius:12px;font:inherit;font-weight:800;font-size:15.5px;cursor:pointer;margin-top:10px;text-decoration:none}
+.btn-main{background:linear-gradient(90deg,var(--green),#00913f);color:#fff}
+.btn-ghost{background:transparent;border:1px solid var(--green2);color:var(--green2)}
+.btn-tg{background:#229ed9;color:#fff}
+.btn-danger{background:transparent;border:1px solid var(--red);color:#ff8a80}
+.btn:active{transform:scale(.99)}
+.btn:focus-visible,input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.profile{display:flex;gap:12px;align-items:center}
+.profile img{width:56px;height:56px;border-radius:50%;border:2px solid var(--gold);object-fit:cover;background:#000}
+.profile .nm{font-size:18px;font-weight:800}
+.profile .em{color:var(--muted);font-size:13.5px;word-break:break-all}
+label{display:block;font-weight:700;font-size:13.5px;margin:12px 0 5px}
+.req{color:var(--gold)}
+input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--text);font:inherit;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 110px;gap:10px}
+.total{margin-top:16px;background:rgba(0,200,83,.10);border:1px dashed var(--green);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.total .t{font-size:13px;color:var(--muted)}
+.total .v{font-size:20px;font-weight:800}
+.total .half{color:var(--gold);font-weight:800;font-size:16px}
+.pay{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.pay b.num{font-size:17px;letter-spacing:.5px}
+.copybtn{float:right;background:transparent;border:1px solid var(--green2);color:var(--green2);border-radius:8px;padding:4px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.warn{margin-top:8px;color:var(--gold);font-size:13px;font-weight:700}
+.note{color:var(--muted);font-size:13px;margin-top:8px}
+#summaryBox{display:none;margin-top:14px}
+#summary{white-space:pre-wrap;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px}
+.ok{color:var(--green2);font-weight:700;font-size:13.5px;margin-top:8px;text-align:center;min-height:20px}
+.err{color:#ff8a80;font-weight:700;font-size:13.5px;margin-top:8px;text-align:center;min-height:20px}
+.rec{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}
+.rec b{color:var(--gold)}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px}
+footer a{color:var(--green2)}
+</style>
+</head>
+<body>
+<div class="orb g"></div><div class="orb r"></div>
+<div class="wrap">
+<header>
+  <div class="logo">SM <b>DIGITAL</b><span>.</span></div>
+  <div class="sub">👤 আমার অ্যাকাউন্ট ও ড্যাশবোর্ড</div>
+</header>
+
+<!-- লগইন ছাড়া -->
+<section class="card" id="signedOut">
+  <h2>অ্যাকাউন্ট খুলুন — সম্পূর্ণ ফ্রি</h2>
+  <ul class="benefits">
+    <li>📦 <b>অর্ডার ট্র্যাকিং</b> — আপনার অর্ডারের অবস্থা এক জায়গায়</li>
+    <li>📁 <b>ডেলিভারি ফাইল</b> — তৈরি কাজ সহজে বুঝে নিন</li>
+    <li>💳 <b>পেমেন্ট ইতিহাস</b> — নিজের নামে আলাদা পেমেন্ট গেটওয়ে ও রেকর্ড</li>
+  </ul>
+  <button class="btn btn-main" id="signUpBtn">✨ নতুন অ্যাকাউন্ট খুলুন (Google / ইমেইল)</button>
+  <button class="btn btn-ghost" id="signInBtn">আগে থেকেই অ্যাকাউন্ট আছে — লগইন করুন</button>
+  <p class="note" id="clerkNote">Google অ্যাকাউন্ট বা ইমেইল দিয়ে মাত্র ১ মিনিটে অ্যাকাউন্ট খোলা যাবে। আমরা কখনো আপনার পাসওয়ার্ড, PIN বা OTP চাইবো না।</p>
+</section>
+
+<!-- লগইন থাকলে -->
+<section class="card hidden" id="signedIn">
+  <div class="profile">
+    <img id="avatar" alt="প্রোফাইল ছবি">
+    <div>
+      <div class="nm" id="userName">—</div>
+      <div class="em" id="userEmail">—</div>
+    </div>
+  </div>
+  <a class="btn btn-main" href="/order.html">🛒 নতুন অর্ডার করুন</a>
+  <a class="btn btn-tg" href="https://t.me/museaihelper_bot" target="_blank" rel="noopener">💬 Telegram সাপোর্ট (@museaihelper_bot)</a>
+  <button class="btn btn-danger" id="signOutBtn">লগআউট</button>
+</section>
+
+<section class="card hidden" id="ordersCard">
+  <h2>📦 আমার অর্ডার</h2>
+  <p class="note">অর্ডারের অবস্থা ও ডেলিভারি Telegram-এ জানানো হয়। নিচে এই ডিভাইসে তৈরি আপনার পেমেন্ট রেকর্ডগুলো দেখুন — অর্ডার নম্বরসহ সারাংশ Telegram-এ পাঠালেই আমরা যাচাই করে কাজ শুরু করবো।</p>
+  <div id="records"></div>
+</section>
+
+<!-- প্রতি-ব্যবহারকারী পেমেন্ট গেটওয়ে -->
+<section class="card hidden" id="gatewayCard">
+  <h2>💳 আমার পেমেন্ট গেটওয়ে</h2>
+  <p class="note">এটি <b>ম্যানুয়াল পেমেন্ট যাচাই</b> ব্যবস্থা (অটো গেটওয়ে নয়): অর্ধেক অগ্রিম পাঠিয়ে TrxIDসহ সারাংশ পাঠান, পেমেন্ট নিশ্চিত হলেই কাজ শুরু হবে। বাকি অর্ধেক ডেলিভারির পর।</p>
+
+  <div class="row">
+    <div>
+      <label for="service">সার্ভিস বাছুন (দামসহ) <span class="req">*</span></label>
+      <select id="service">
+        <option value="">— বাছুন —</option>
+        <optgroup label="সার্ভিস">
+          <option value="হ্যাশট্যাগ/SEO" data-price="49">হ্যাশট্যাগ/SEO — ৪৯৳</option>
+          <option value="ক্যাপশন/বায়ো" data-price="49">ক্যাপশন/বায়ো — ৪৯৳</option>
+          <option value="লোগো/কভার" data-price="99">লোগো/কভার — ৯৯৳</option>
+          <option value="পণ্যের ছবি প্রিমিয়াম এডিট" data-price="99">পণ্যের ছবি প্রিমিয়াম এডিট — ৯৯৳</option>
+          <option value="রিল/পোস্ট" data-price="149">রিল/পোস্ট — ১৪৯৳</option>
+          <option value="AI অ্যাড ভিডিও" data-price="249">AI অ্যাড ভিডিও — ২৪৯৳</option>
+          <option value="Blogger সেটআপ" data-price="299">Blogger সেটআপ — ২৯৯৳</option>
+          <option value="মাসিক সোশ্যাল প্যাকেজ" data-price="1499">মাসিক সোশ্যাল প্যাকেজ — ১,৪৯৯৳/মাস</option>
+        </optgroup>
+        <optgroup label="প্যাকেজ অফার">
+          <option value="Starter প্যাকেজ" data-price="149">Starter প্যাকেজ — ১৪৯৳</option>
+          <option value="Growth প্যাকেজ" data-price="399">Growth প্যাকেজ — ৩৯৯৳</option>
+          <option value="Business প্যাকেজ" data-price="1699">Business প্যাকেজ — ১,৬৯৯৳</option>
+        </optgroup>
+      </select>
+    </div>
+    <div>
+      <label for="qty">পরিমাণ <span class="req">*</span></label>
+      <select id="qty">
+        <option value="1">১টি</option>
+        <option value="2">২টি</option>
+        <option value="3">৩টি</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="total">
+    <div><div class="t">মোট দাম</div><div class="v" id="totalVal">০৳</div></div>
+    <div><div class="t">অর্ধেক অগ্রিম (এখন)</div><div class="half" id="halfVal">০৳</div></div>
+    <div><div class="t">বাকি (ডেলিভারির পর)</div><div class="half" id="restVal">০৳</div></div>
+  </div>
+
+  <label for="payMethod">পেমেন্ট পদ্ধতি <span class="req">*</span></label>
+  <select id="payMethod">
+    <option value="বিকাশ (bKash)" data-num="01567471920">বিকাশ (bKash)</option>
+    <option value="নগদ (Nagad)" data-num="01330166146">নগদ (Nagad)</option>
+  </select>
+
+  <div class="pay">
+    <button type="button" class="copybtn" id="copyNumBtn">নম্বর কপি</button>
+    <span id="payLabel">বিকাশ নম্বর:</span> <b class="num" id="payNum">01567471920</b>
+    <div class="note">এই নম্বরে <b>Send Money</b> করে অর্ধেক অগ্রিম পাঠান, তারপর TrxID নিচে লিখুন।</div>
+    <div class="warn">🔒 PIN / OTP কখনো কাউকে দেবেন না — আমরাও চাইবো না।</div>
+  </div>
+
+  <label for="trxid">TrxID (পেমেন্টের পর পাবেন)</label>
+  <input id="trxid" placeholder="যেমন: 4JD7NBD4JS" autocomplete="off">
+
+  <button class="btn btn-main" id="makeSummaryBtn">🧾 পেমেন্ট সারাংশ তৈরি করুন</button>
+  <div class="err" id="err"></div>
+
+  <div id="summaryBox">
+    <div id="summary"></div>
+    <button class="btn btn-ghost" id="copySummaryBtn">📋 সারাংশ কপি করুন</button>
+    <a class="btn btn-tg" href="https://t.me/museaihelper_bot" target="_blank" rel="noopener">💬 Telegram বটে পেস্ট করে পাঠান</a>
+    <div class="ok" id="ok"></div>
+  </div>
+</section>
+
+<footer>
+  <a href="/">🏠 হোমপেজ</a> · <a href="/order.html">🛒 অর্ডার</a> · <a href="https://t.me/museaihelper_bot" target="_blank" rel="noopener">💬 Telegram</a>
+  <div>SM DIGITAL — অর্ধেক পেমেন্টে কাজ শুরু, বাকি ডেলিভারির পর</div>
+</footer>
+</div>
+
+<script async crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsuc21kaWdpdGFsLmRwZG5zLm9yZyQ" src="https://clerk.smdigital.dpdns.org/npm/@clerk/clerk-js@latest/dist/clerk.browser.js"></script>
+<script>
+(function(){
+  var BN = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+  function bn(n){ return String(n).replace(/[0-9]/g, function(d){ return BN[+d]; }).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function $(id){ return document.getElementById(id); }
+  var user = null, orderNo = null;
+
+  function calc(){
+    var sel = $('service'), opt = sel.options[sel.selectedIndex];
+    var price = opt && opt.dataset ? (+opt.dataset.price || 0) : 0;
+    var qty = +$('qty').value || 1;
+    var total = price * qty, half = Math.ceil(total / 2), rest = total - half;
+    $('totalVal').textContent = bn(total) + '৳';
+    $('halfVal').textContent = bn(half) + '৳';
+    $('restVal').textContent = bn(rest) + '৳';
+    return { price: price, qty: qty, total: total, half: half, rest: rest };
+  }
+  function payInfo(){
+    var sel = $('payMethod'), opt = sel.options[sel.selectedIndex];
+    return { method: sel.value, num: opt.dataset.num };
+  }
+  function paintPay(){
+    var p = payInfo();
+    $('payNum').textContent = p.num;
+    $('payLabel').textContent = p.method + ' নম্বর:';
+  }
+  function copyText(t, done){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = t; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch(e){}
+      document.body.removeChild(ta); done();
+    }
+  }
+  function recKey(){ return 'smd-records-' + (user ? (user.id || user.email) : 'guest'); }
+  function loadRecords(){
+    try { return JSON.parse(localStorage.getItem(recKey()) || '[]'); } catch(e){ return []; }
+  }
+  function paintRecords(){
+    var list = loadRecords(), box = $('records');
+    if (!list.length) { box.innerHTML = '<p class="note">এখনো কোনো পেমেন্ট রেকর্ড নেই। নিচের গেটওয়ে থেকে প্রথম অর্ডার করুন।</p>'; return; }
+    box.innerHTML = list.map(function(r){
+      return '<div class="rec"><b>' + r.orderNo + '</b> — ' + r.service + ' × ' + bn(r.qty) +
+        '<br>মোট ' + bn(r.total) + '৳ · অগ্রিম ' + bn(r.half) + '৳ (' + r.method + ')' +
+        (r.trxid ? '<br>TrxID: ' + r.trxid : '') + '<br><span class="note">' + r.date + '</span></div>';
+    }).join('');
+  }
+  function paint(){
+    var signedIn = !!user;
+    $('signedOut').classList.toggle('hidden', signedIn);
+    $('signedIn').classList.toggle('hidden', !signedIn);
+    $('ordersCard').classList.toggle('hidden', !signedIn);
+    $('gatewayCard').classList.toggle('hidden', !signedIn);
+    if (signedIn) {
+      $('userName').textContent = user.name || 'SM DIGITAL গ্রাহক';
+      $('userEmail').textContent = user.email || '';
+      if (user.imageUrl) $('avatar').src = user.imageUrl;
+      paintRecords();
+    }
+  }
+
+  $('service').addEventListener('change', calc);
+  $('qty').addEventListener('change', calc);
+  $('payMethod').addEventListener('change', paintPay);
+  calc(); paintPay();
+
+  $('copyNumBtn').addEventListener('click', function(){
+    var btn = this;
+    copyText(payInfo().num, function(){ btn.textContent = 'কপি হয়েছে ✓'; setTimeout(function(){ btn.textContent = 'নম্বর কপি'; }, 2000); });
+  });
+
+  $('makeSummaryBtn').addEventListener('click', function(){
+    $('err').textContent = ''; $('ok').textContent = '';
+    var c = calc();
+    if (!c.price) { $('err').textContent = 'আগে সার্ভিস বাছুন।'; return; }
+    if (!orderNo) orderNo = 'SMD-' + Date.now().toString().slice(-8);
+    var p = payInfo(), trxid = $('trxid').value.trim();
+    var lines = [
+      '🧾 SM DIGITAL — পেমেন্ট সারাংশ',
+      'অর্ডার নম্বর: ' + orderNo,
+      'নাম: ' + (user ? user.name : ''),
+      'ইমেইল: ' + (user ? user.email : ''),
+      'সার্ভিস: ' + $('service').value + ' × ' + bn(c.qty),
+      'মোট: ' + bn(c.total) + '৳ · অর্ধেক অগ্রিম: ' + bn(c.half) + '৳ · বাকি: ' + bn(c.rest) + '৳',
+      'পেমেন্ট: ' + p.method + ' ' + p.num + ' (Send Money)',
+      'TrxID: ' + (trxid || 'পরে জানাবো')
+    ];
+    var text = lines.join('\n');
+    $('summary').textContent = text;
+    $('summaryBox').style.display = 'block';
+    var rec = { orderNo: orderNo, service: $('service').value, qty: c.qty, total: c.total, half: c.half,
+      method: p.method, trxid: trxid, date: new Date().toLocaleString('bn-BD') };
+    var list = loadRecords().filter(function(r){ return r.orderNo !== orderNo; });
+    list.unshift(rec);
+    try { localStorage.setItem(recKey(), JSON.stringify(list.slice(0, 20))); } catch(e){}
+    paintRecords();
+    copyText(text, function(){ $('ok').textContent = 'সারাংশ কপি হয়েছে ✓ এবার Telegram বটে পেস্ট করে পাঠান।'; });
+  });
+  $('copySummaryBtn').addEventListener('click', function(){
+    copyText($('summary').textContent, function(){ $('ok').textContent = 'সারাংশ কপি হয়েছে ✓'; });
+  });
+
+  window.addEventListener('load', async function(){
+    try {
+      await window.Clerk.load();
+      function sync(){
+        var u = window.Clerk.user;
+        user = u ? {
+          id: u.id,
+          name: u.fullName || u.firstName || '',
+          email: (u.primaryEmailAddress && u.primaryEmailAddress.emailAddress) || '',
+          imageUrl: u.imageUrl || ''
+        } : null;
+        paint();
+      }
+      sync();
+      window.Clerk.addListener(sync);
+      $('signUpBtn').addEventListener('click', function(){ window.Clerk.openSignUp(); });
+      $('signInBtn').addEventListener('click', function(){ window.Clerk.openSignIn(); });
+      $('signOutBtn').addEventListener('click', async function(){ await window.Clerk.signOut(); orderNo = null; sync(); });
+    } catch(e) {
+      $('clerkNote').textContent = 'লগইন ব্যবস্থা এই মুহূর্তে লোড হচ্ছে না। অর্ডার করতে অর্ডার পেজ বা Telegram ব্যবহার করুন — আমরা সাহায্য করবো।';
+      $('signUpBtn').addEventListener('click', function(){ location.href = '/order.html'; });
+      $('signInBtn').addEventListener('click', function(){ location.href = 'https://t.me/museaihelper_bot'; });
+    }
+  });
+  if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); }); }
+})();
+</script>
+</body>
+</html>
