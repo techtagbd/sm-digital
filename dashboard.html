@@ -99,7 +99,8 @@ footer a{color:var(--green2)}
 
 <section class="card hidden" id="ordersCard">
   <h2>📦 আমার অর্ডার</h2>
-  <p class="note">অর্ডারের অবস্থা ও ডেলিভারি Telegram-এ জানানো হয়। নিচে এই ডিভাইসে তৈরি আপনার পেমেন্ট রেকর্ডগুলো দেখুন — অর্ডার নম্বরসহ সারাংশ Telegram-এ পাঠালেই আমরা যাচাই করে কাজ শুরু করবো।</p>
+  <p class="note">লগইন করা থাকলে আপনার অর্ডার সার্ভারে সেভ হয় ও এখানে অবস্থাসহ দেখা যায় (শুধু নিজের অর্ডারই দেখতে পারবেন)। অর্ডার নম্বরসহ সারাংশ Telegram-এ পাঠালেই আমরা পেমেন্ট যাচাই করে কাজ শুরু করবো।</p>
+  <p class="note" id="serverNote"></p>
   <div id="records"></div>
 </section>
 
@@ -185,7 +186,55 @@ footer a{color:var(--green2)}
   var BN = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
   function bn(n){ return String(n).replace(/[0-9]/g, function(d){ return BN[+d]; }).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function $(id){ return document.getElementById(id); }
-  var user = null, orderNo = null;
+  var user = null, orderNo = null, serverRecords = [], serverLoadedFor = null;
+  var SB_URL = 'https://cnikirfyxvcsvnbljmur.supabase.co';
+  var SB_KEY = 'sb_publishable_TiVPmlbFRSs7O4lxQxIRUw_a8Aqw1Ol'; // publishable (public) key — RLS দিয়ে শুধু নিজের অর্ডার
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]; }); }
+  function statusBn(s){
+    var map = {'pending verification':'⏳ পেমেন্ট যাচাই বাকি','pending':'⏳ পেমেন্ট যাচাই বাকি','processing':'🛠️ কাজ চলছে','in progress':'🛠️ কাজ চলছে','delivered':'✅ ডেলিভারি হয়েছে','completed':'✅ সম্পন্ন','cancelled':'❌ বাতিল'};
+    return map[String(s || '').toLowerCase()] || (s ? esc(s) : '⏳ পেমেন্ট যাচাই বাকি');
+  }
+  async function sbFetch(path, opts){
+    if (!window.Clerk || !window.Clerk.session) throw new Error('no-session');
+    var token = await window.Clerk.session.getToken();
+    if (!token) throw new Error('no-token');
+    opts = opts || {};
+    opts.headers = Object.assign({'apikey': SB_KEY, 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json'}, opts.headers || {});
+    var res = await fetch(SB_URL + '/rest/v1/' + path, opts);
+    if (!res.ok) throw new Error('sb-' + res.status);
+    return res;
+  }
+  async function loadServerOrders(){
+    if (!user || serverLoadedFor === user.id) return;
+    serverLoadedFor = user.id;
+    try {
+      var res = await sbFetch('orders?select=id,items,total,advance,method,trxid,status,delivery_link,created_at&order=created_at.desc&limit=20');
+      var rows = await res.json();
+      serverRecords = (rows || []).map(function(r){
+        var it = Array.isArray(r.items) && r.items[0] ? r.items[0] : {};
+        return { orderNo: r.id, service: it.service || 'সার্ভিস', qty: it.qty || 1, total: r.total, half: r.advance,
+          method: r.method || '', trxid: r.trxid || '', status: r.status, deliveryLink: r.delivery_link || '',
+          date: r.created_at ? new Date(r.created_at).toLocaleString('bn-BD') : '', server: true };
+      });
+      $('serverNote').textContent = '☁️ সার্ভার থেকে আপনার অর্ডার লোড হয়েছে।';
+    } catch(e) {
+      serverRecords = [];
+      $('serverNote').textContent = 'সার্ভারের অর্ডার এখন লোড করা যাচ্ছে না — নিচে এই ডিভাইসের রেকর্ড দেখানো হচ্ছে। অবস্থা জানতে Telegram-এ মেসেজ দিন।';
+    }
+    paintRecords();
+  }
+  async function saveServerOrder(rec, price){
+    if (!user) return false;
+    try {
+      await sbFetch('orders', { method: 'POST', headers: {'Prefer': 'return=minimal,resolution=ignore-duplicates'},
+        body: JSON.stringify({ id: rec.orderNo, user_email: user.email || '', contact_email: user.email || '',
+          items: [{service: rec.service, qty: rec.qty, price: price}], total: rec.total, advance: rec.half,
+          method: rec.method, trxid: rec.trxid || null, clerk_user_id: user.id,
+          note: 'SM DIGITAL dashboard order ' + rec.orderNo }) });
+      serverLoadedFor = null; loadServerOrders();
+      return true;
+    } catch(e) { return false; }
+  }
 
   function calc(){
     var sel = $('service'), opt = sel.options[sel.selectedIndex];
@@ -230,12 +279,17 @@ footer a{color:var(--green2)}
     return own.concat(guest.filter(function(r){ return r && r.orderNo && !seen[r.orderNo]; })).slice(0, 20);
     }
   function paintRecords(){
-    var list = loadRecords(), box = $('records');
+    var seen = {}, list = [];
+    serverRecords.concat(loadRecords()).forEach(function(r){ if (r && r.orderNo && !seen[r.orderNo]) { seen[r.orderNo] = true; list.push(r); } });
+    var box = $('records');
     if (!list.length) { box.innerHTML = '<p class="note">এখনো কোনো পেমেন্ট রেকর্ড নেই। নিচের গেটওয়ে থেকে প্রথম অর্ডার করুন।</p>'; return; }
-    box.innerHTML = list.map(function(r){
-      return '<div class="rec"><b>' + r.orderNo + '</b> — ' + r.service + ' × ' + bn(r.qty) +
-        '<br>মোট ' + bn(r.total) + '৳ · অগ্রিম ' + bn(r.half) + '৳ (' + r.method + ')' +
-        (r.trxid ? '<br>TrxID: ' + r.trxid : '') + '<br><span class="note">' + r.date + '</span>' +
+    box.innerHTML = list.slice(0, 20).map(function(r){
+      return '<div class="rec"><b>' + esc(r.orderNo) + '</b> — ' + esc(r.service) + ' × ' + bn(r.qty) +
+        '<br>মোট ' + bn(r.total) + '৳ · অগ্রিম ' + bn(r.half) + '৳ (' + esc(r.method) + ')' +
+        (r.server ? '<br>অবস্থা: <b>' + statusBn(r.status) + '</b>' : '') +
+        (r.trxid ? '<br>TrxID: ' + esc(r.trxid) : '') +
+        (r.deliveryLink ? '<br><a href="' + esc(r.deliveryLink) + '" target="_blank" rel="noopener">📁 ডেলিভারি ফাইল খুলুন</a>' : '') +
+        '<br><span class="note">' + esc(r.date) + '</span>' +
       ' · <a href="/track.html?order=' + encodeURIComponent(r.orderNo) + '">📦 ট্র্যাক করুন</a></div>';
     }).join('');
   }
@@ -289,6 +343,9 @@ footer a{color:var(--green2)}
     try { localStorage.setItem(recKey(), JSON.stringify(list.slice(0, 20))); } catch(e){}
     paintRecords();
     copyText(text, function(){ $('ok').textContent = 'সারাংশ কপি হয়েছে ✓ এবার Telegram বটে পেস্ট করে পাঠান।'; });
+    saveServerOrder(rec, c.price).then(function(saved){
+      $('ok').textContent += saved ? ' অর্ডার সার্ভারেও সেভ হয়েছে ☁️' : ' (সার্ভারে সেভ হয়নি — Telegram-এ সারাংশ পাঠালেই অর্ডার নিশ্চিত হবে।)';
+    });
   });
   $('copySummaryBtn').addEventListener('click', function(){
     copyText($('summary').textContent, function(){ $('ok').textContent = 'সারাংশ কপি হয়েছে ✓'; });
@@ -306,6 +363,7 @@ footer a{color:var(--green2)}
           imageUrl: u.imageUrl || ''
         } : null;
         paint();
+        if (user) loadServerOrders(); else { serverRecords = []; serverLoadedFor = null; }
       }
       sync();
       window.Clerk.addListener(sync);
