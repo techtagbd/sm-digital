@@ -146,6 +146,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px}
     <a class="btn btn-tg" href="https://t.me/museaihelper_bot" target="_blank" rel="noopener">✈️ Telegram বটে পাঠান (পেস্ট করে পাঠান)</a>
     <a class="btn btn-copy" id="trackLink" href="/track.html" style="display:block;text-align:center;text-decoration:none">📦 এই অর্ডার ট্র্যাক করুন</a>
     <div class="ok" id="okMsg"></div>
+    <div class="ok" id="serverMsg"></div>
   </div>
 </form>
 
@@ -207,6 +208,20 @@ $('orderForm').addEventListener('submit',function(e){
     recs=recs.filter(function(r){return r.orderNo!==oid;});
     recs.unshift({orderNo:oid,service:service,qty:c.qty,total:c.total,half:c.half,method:pm.value,date:new Date().toLocaleString('bn-BD')});
     localStorage.setItem('smd-records-guest',JSON.stringify(recs.slice(0,20)));
+  }catch(e){}
+  // Save the order on the server too (Supabase, insert-only for guests — no public read),
+  // so a new-order notice can fire and status can be updated centrally. Telegram flow stays as backup.
+  $('serverMsg').textContent='';
+  try{
+    fetch('https://cnikirfyxvcsvnbljmur.supabase.co/rest/v1/orders',{
+      method:'POST',
+      headers:{'apikey':'sb_publishable_TiVPmlbFRSs7O4lxQxIRUw_a8Aqw1Ol','Content-Type':'application/json','Prefer':'return=minimal,resolution=ignore-duplicates'},
+      body:JSON.stringify({id:oid,user_email:'',contact_email:'',contact_number:contact.slice(0,120),
+        items:[{service:service,qty:c.qty,price:c.price}],total:c.total,advance:c.half,method:pm.value,
+        note:('নাম: '+name+(business?' | ব্যবসা/পেজ: '+business:'')+' | বিবরণ: '+details+' | ডেলিভারি: '+$('delivery').value).slice(0,1000)})
+    }).then(function(r){
+      $('serverMsg').textContent=r.ok?'☁️ অর্ডার সার্ভারে সেভ হয়েছে — অবস্থা ট্র্যাক পেজে দেখা যাবে।':'';
+    }).catch(function(){});
   }catch(e){}
   $('trackLink').href='/track.html?order='+encodeURIComponent(oid);
   $('summary').textContent=text;
