@@ -59,9 +59,9 @@ footer a{color:var(--green2)}
   <input id="orderNo" placeholder="SMD-XXXXXXXX" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="search">
   <div class="hint">অর্ডার করার সময় পাওয়া SMD- দিয়ে শুরু নম্বরটি লিখুন।</div>
   <button class="btn btn-main" id="trackBtn" type="button">🔍 অবস্থা দেখুন</button>
-  <div class="err" id="err"></div>
+  <div class="err" id="err" role="alert" aria-live="assertive"></div>
 
-  <div id="result">
+  <div id="result" aria-live="polite">
     <div class="steps" aria-label="অর্ডারের ধাপ">
       <div class="step" id="st1"><div class="dot">১</div>পেমেন্ট যাচাই</div>
       <div class="step" id="st2"><div class="dot">২</div>কাজ চলছে</div>
