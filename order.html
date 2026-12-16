@@ -96,14 +96,14 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px}
     </div>
     <div>
       <label for="qty">পরিমাণ <span class="req">*</span></label>
-      <select id="qty">
+      <select id="qty" aria-describedby="qtyHint">
         <option value="1">১টি</option>
         <option value="2">২টি</option>
         <option value="3">৩টি</option>
       </select>
     </div>
   </div>
-  <div class="hint">একসাথে সর্বোচ্চ ৩টি অর্ডার করা যাবে।</div>
+  <div class="hint" id="qtyHint">একসাথে সর্বোচ্চ ৩টি অর্ডার করা যাবে।</div>
 
   <label for="business">ব্যবসা/পেজের নাম ও লিংক</label>
   <input id="business" autocomplete="organization" enterkeyhint="next" placeholder="যেমন: Emar — facebook.com/...">
