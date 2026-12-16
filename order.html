@@ -88,8 +88,8 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px}
           <option value="প্রেজেন্টেশন / স্লাইড ডিজাইন" data-price="199">প্রেজেন্টেশন / স্লাইড ডিজাইন — ১৯৯৳</option>
           <option value="ভর্তি পোস্টার ডিজাইন" data-price="149">ভর্তি পোস্টার ডিজাইন — ১৪৯৳</option>
         <option value="২০২৭ ক্যালেন্ডার ডিজাইন" data-price="199">২০২৭ ক্যালেন্ডার ডিজাইন — ১৯৯৳</option>
-          <option value="দোকান সাইনবোর্ড / ব্যানার ডিজাইন" data-price="249">দোকান সাইনবোর্ড / ব্যানার ডিজাইন — ২৪৯৳</option><option value="রিল/পোস্ট" data-price="149">রিল/পোস্ট — ১৪৯৳</option>
-          <option value="AI অ্যাড ভিডিও" data-price="249">AI অ্যাড ভিডিও — ২৪৯৳</option>
+          <option value="দোকান সাইনবোর্ড / ব্যানার ডিজাইন" data-price="249">দোকান সাইনবোর্ড / ব্যানার ডিজাইন — ২৪৯৳</option>         <option value="পণ্যের লেবেল / প্যাকেজিং স্টিকার ডিজাইন" data-price="199">পণ্যের লেবেল / প্যাকেজিং স্টিকার ডিজাইন — ১৯৯৳</option><option value="রিল/পোস্ট" data-price="149">রিল/পোস্ট — ১৪৯৳</option>
+          <option value="পণ্যের লেবেল / প্যাকেজিং স্টিকার ডিজাইন" data-price="199">পণ্যের লেবেল / প্যাকেজিং স্টিকার ডিজাইন — ১৯৯৳</option> <option value="AI অ্যাড ভিডিও" data-price="249">AI অ্যাড ভিডিও — ২৪৯৳</option>
           <option value="Blogger সেটআপ" data-price="299">Blogger সেটআপ — ২৯৯৳</option>
           <option value="মাসিক সোশ্যাল প্যাকেজ" data-price="1499">মাসিক সোশ্যাল প্যাকেজ — ১,৪৯৯৳/মাস</option>
         </optgroup>
@@ -188,7 +188,7 @@ $('payMethod').addEventListener('change',paySync);
 calc();paySync();
 // Preselect service from homepage link like order.html?s=logo
 (function(){var s=new URLSearchParams(location.search).get('s');if(!s)return;
-  var map={hashtag:0,caption:1,logo:2,photo:3,thumbnail:4,cv:5,menu:6,invite:7,bizcard:8,presentation:9,admission:10,calendar:11,signboard:12,reel:13,video:14,blogger:15,monthly:16,starter:17,growth:18,business:19};
+  var map={hashtag:0,caption:1,logo:2,photo:3,thumbnail:4,cv:5,menu:6,invite:7,bizcard:8,presentation:9,admission:10,calendar:11,signboard:12,label:13,reel:14,video:15,blogger:16,monthly:17,starter:18,growth:19,business:20};
   if(s in map){$('service').selectedIndex=map[s]+1;calc();}
 })();
 // Order funnel (PostHog): no name/contact/TrxID ever sent, only service + amounts.
