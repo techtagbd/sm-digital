@@ -1,0 +1,50 @@
+name: SM DIGITAL site check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: HTML structure, internal links and JSON check
+        run: |
+          python3 - <<'PY'
+          import json, re, sys
+          from pathlib import Path
+          root = Path('.')
+          errors = []
+          for name in ('vercel.json', 'manifest.webmanifest'):
+              p = root / name
+              if p.exists():
+                  try:
+                      json.loads(p.read_text(encoding='utf-8'))
+                  except Exception as e:
+                      errors.append(f'{name}: invalid JSON ({e})')
+          for page in sorted(root.glob('*.html')):
+              text = page.read_text(encoding='utf-8', errors='replace')
+              if '<title' not in text.lower():
+                  errors.append(f'{page.name}: missing <title>')
+              if '</html>' not in text.lower():
+                  errors.append(f'{page.name}: missing </html>')
+              for url in re.findall(r'''(?:href|src)\s*=\s*["']([^"']+)["']''', text):
+                  u = url.strip()
+                  if not u or u.startswith(('#', 'http://', 'https://', '//', 'mailto:', 'tel:', 'data:', 'javascript:')):
+                      continue
+                  if "'" in u or '+' in u or '${' in u or ' ' in u:
+                      continue
+                  path = u.split('?')[0].split('#')[0]
+                  if not path:
+                      continue
+                  target = root / ('index.html' if path == '/' else path.lstrip('/'))
+                  if not target.exists():
+                      errors.append(f'{page.name}: broken internal link {u}')
+          if errors:
+              print('SM DIGITAL site check FAILED:')
+              [print(' -', e) for e in errors]
+              sys.exit(1)
+          print('SM DIGITAL site check passed: HTML structure + internal links + JSON OK')
+          PY
