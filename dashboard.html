@@ -164,13 +164,13 @@ footer a{color:var(--green2)}
   <input id="trxid" placeholder="যেমন: 4JD7NBD4JS" autocomplete="off">
 
   <button class="btn btn-main" id="makeSummaryBtn">🧾 পেমেন্ট সারাংশ তৈরি করুন</button>
-  <div class="err" id="err"></div>
+  <div class="err" id="err" role="alert" aria-live="assertive"></div>
 
   <div id="summaryBox">
     <div id="summary"></div>
     <button class="btn btn-ghost" id="copySummaryBtn">📋 সারাংশ কপি করুন</button>
     <a class="btn btn-tg" href="https://t.me/museaihelper_bot" target="_blank" rel="noopener">💬 Telegram বটে পেস্ট করে পাঠান</a>
-    <div class="ok" id="ok"></div>
+    <div class="ok" id="ok" aria-live="polite"></div>
   </div>
 </section>
 
