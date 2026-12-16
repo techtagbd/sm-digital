@@ -62,6 +62,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px}
 </header>
 
 <form class="card" id="orderForm" novalidate>
+  <div style="display:none" aria-hidden="true"><label for="smd_hp">এই ঘরটি খালি রাখুন</label><input id="smd_hp" name="smd_hp" tabindex="-1" autocomplete="off"></div>
   <label for="name">আপনার নাম <span class="req">*</span></label>
   <input id="name" required autocomplete="name" placeholder="যেমন: মোঃ রহিম">
 
@@ -186,6 +187,7 @@ calc();paySync();
 try{posthog.capture('checkout_started',{service_param:new URLSearchParams(location.search).get('s')||''});}catch(e){}
 $('orderForm').addEventListener('submit',function(e){
   e.preventDefault();
+  if($('smd_hp')&&$('smd_hp').value){return;}
   var name=$('name').value.trim(),contact=$('contact').value.trim(),
       service=$('service').value,business=$('business').value.trim(),
       details=$('details').value.trim(),err=$('err');
