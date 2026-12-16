@@ -134,7 +134,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px}
   </div>
 
   <div class="pay">
-    💳 <span id="payLabel">বিকাশ</span> নম্বর: <b class="num" id="payNum">01567471920</b>
+    💳 <span id="payLabel">বিকাশ</span> নম্বর: <b class="num" id="payNum">01567471920</b> <button class="btn btn-copy" type="button" id="payCopyBtn" style="width:auto;padding:6px 12px;margin:4px 0">📋 নম্বর কপি করুন</button> <span id="payCopyMsg" aria-live="polite"></span>
     <div style="margin-top:4px">উপরের নম্বরে <b>Send Money</b> করে অর্ধেক অগ্রিম পাঠান, তারপর <b>TrxID</b> টা Telegram-এ জানান। পেমেন্ট নিশ্চিত হলেই কাজ শুরু হবে।</div>
     <div class="warn">🔒 সতর্কতা: আমরা কখনো আপনার PIN, OTP বা পাসওয়ার্ড চাইবো না। কেউ চাইলে দেবেন না।</div>
   </div>
@@ -248,6 +248,7 @@ function copyText(text,msg){
   }
 }
 $('copyBtn').addEventListener('click',function(){copyText($('summary').textContent,'✅ কপি হয়েছে! Telegram বটে পেস্ট করে পাঠান।');});
+$('payCopyBtn').addEventListener('click',function(){var n=$('payNum').textContent.trim();function ok(){$('payCopyMsg').textContent='✅ নম্বর কপি হয়েছে';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(n).then(ok,function(){$('payCopyMsg').textContent='নম্বরটা নিজে কপি করুন: '+n;});}else{$('payCopyMsg').textContent='নম্বরটা নিজে কপি করুন: '+n;}});
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}
 </script>
 <script>window.OWNER_POPUP={key:'smdigital-owner-popup-date',brand:'SM DIGITAL',tagline:'আপনার ডিজিটাল সেবার বিশ্বস্ত ঠিকানা।',button:'সেবা দেখুন →',accent:'#0a8a4a'};</script>
