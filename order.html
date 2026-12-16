@@ -64,10 +64,10 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px}
 <form class="card" id="orderForm" novalidate>
   <div style="display:none" aria-hidden="true"><label for="smd_hp">এই ঘরটি খালি রাখুন</label><input id="smd_hp" name="smd_hp" tabindex="-1" autocomplete="off"></div>
   <label for="name">আপনার নাম <span class="req">*</span></label>
-  <input id="name" required autocomplete="name" placeholder="যেমন: মোঃ রহিম">
+  <input id="name" required autocomplete="name" enterkeyhint="next" placeholder="যেমন: মোঃ রহিম">
 
   <label for="contact">Telegram ইউজারনেম ও মোবাইল নম্বর <span class="req">*</span></label>
-  <input id="contact" required placeholder="@username, 01XXXXXXXXX">
+  <input id="contact" required autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="@username, 01XXXXXXXXX">
   <div class="hint">যোগাযোগের জন্য Telegram ইউজারনেম অবশ্যই দিন। আমাদের বট @museaihelper_bot থেকে যোগাযোগ করা হবে।</div>
 
   <div class="row">
@@ -104,7 +104,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px}
   <div class="hint">একসাথে সর্বোচ্চ ৩টি অর্ডার করা যাবে।</div>
 
   <label for="business">ব্যবসা/পেজের নাম ও লিংক</label>
-  <input id="business" placeholder="যেমন: Emar — facebook.com/...">
+  <input id="business" autocomplete="organization" enterkeyhint="next" placeholder="যেমন: Emar — facebook.com/...">
 
   <label for="details">কী ধরনের কাজ চান, বিস্তারিত লিখুন <span class="req">*</span></label>
   <textarea id="details" required placeholder="যেমন: ঈদের ব্যানার, সবুজ-সোনালি রঙ, নিচে আমার ছবি থাকবে"></textarea>
