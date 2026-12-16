@@ -162,7 +162,7 @@ posthog.init('phc_mnUpaf8GsHPs78gHFdboUtDZRi3i4sCodjaKRkP4kucr',{api_host:'https
     </div>
     <div class="row">
       <span class="lbl">🖌️ ব্রাশ</span>
-      <input type="range" id="brushSize" min="2" max="40" value="8">
+      <input type="range" id="brushSize" aria-label="ব্রাশের সাইজ" min="2" max="40" value="8">
       <div class="brush-preview"><div id="brushDot"></div></div>
       <button class="btn" id="eraserBtn">🧽 ইরেজার</button>
     </div>
@@ -181,7 +181,7 @@ posthog.init('phc_mnUpaf8GsHPs78gHFdboUtDZRi3i4sCodjaKRkP4kucr',{api_host:'https
     </div>
     <div class="row">
       <span class="lbl">💾 সেভ</span>
-      <select id="saveBg">
+      <select id="saveBg" aria-label="সেভ করার পটভূমি">
         <option value="auto">যেমন দেখছি তেমনই</option>
         <option value="camera">ক্যামেরার ছবিসহ</option>
         <option value="white">সাদা পটভূমিতে</option>
