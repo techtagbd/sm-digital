@@ -140,7 +140,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px}
   </div>
 
   <button class="btn btn-main" type="submit">✅ অর্ডার তৈরি করুন</button>
-  <div class="err" id="err"></div>
+  <div class="err" id="err" role="alert" aria-live="assertive"></div>
 
   <div id="summaryBox">
     <label>আপনার অর্ডারের সারাংশ</label>
@@ -148,8 +148,8 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px}
     <button class="btn btn-copy" type="button" id="copyBtn">📋 এক ক্লিকে কপি করুন</button>
     <a class="btn btn-tg" href="https://t.me/museaihelper_bot" target="_blank" rel="noopener">✈️ Telegram বটে পাঠান (পেস্ট করে পাঠান)</a>
     <a class="btn btn-copy" id="trackLink" href="/track.html" style="display:block;text-align:center;text-decoration:none">📦 এই অর্ডার ট্র্যাক করুন</a>
-    <div class="ok" id="okMsg"></div>
-    <div class="ok" id="serverMsg"></div>
+    <div class="ok" id="okMsg" aria-live="polite"></div>
+    <div class="ok" id="serverMsg" aria-live="polite"></div>
   </div>
 </form>
 
