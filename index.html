@@ -430,7 +430,7 @@ document.getElementById("bundleGrid").innerHTML = bundles.map(function(b){
 
 /* faq */
 document.getElementById("faqList").innerHTML = faqs.map(function(f){
-  return "<div class='faq-item reveal'><button class='faq-q'>" + f.q + "<span class='arr'>▾</span></button>" +
+  return "<div class='faq-item reveal'><button type='button' class='faq-q' aria-expanded='false'>" + f.q + "<span class='arr' aria-hidden='true'>▾</span></button>" +
          "<div class='faq-a'><p>" + f.a + "</p></div></div>";
 }).join("");
 document.querySelectorAll(".faq-item").forEach(function(item){
@@ -438,9 +438,9 @@ document.querySelectorAll(".faq-item").forEach(function(item){
   q.onclick = function(){
     var open = item.classList.contains("open");
     document.querySelectorAll(".faq-item.open").forEach(function(x){
-      x.classList.remove("open"); x.querySelector(".faq-a").style.maxHeight = "0px";
+      x.classList.remove("open"); x.querySelector(".faq-q").setAttribute("aria-expanded","false"); x.querySelector(".faq-a").style.maxHeight = "0px";
     });
-    if (!open){ item.classList.add("open"); a.style.maxHeight = a.scrollHeight + "px"; }
+    if (!open){ item.classList.add("open"); q.setAttribute("aria-expanded","true"); a.style.maxHeight = a.scrollHeight + "px"; }
   };
 });
 
