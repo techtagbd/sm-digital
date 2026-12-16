@@ -87,7 +87,8 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px}
           <option value="ভিজিটিং / বিজনেস কার্ড ডিজাইন" data-price="99">ভিজিটিং / বিজনেস কার্ড ডিজাইন — ৯৯৳</option>
           <option value="প্রেজেন্টেশন / স্লাইড ডিজাইন" data-price="199">প্রেজেন্টেশন / স্লাইড ডিজাইন — ১৯৯৳</option>
           <option value="ভর্তি পোস্টার ডিজাইন" data-price="149">ভর্তি পোস্টার ডিজাইন — ১৪৯৳</option>
-        <option value="রিল/পোস্ট" data-price="149">রিল/পোস্ট — ১৪৯৳</option>
+        <option value="২০২৭ ক্যালেন্ডার ডিজাইন" data-price="199">২০২৭ ক্যালেন্ডার ডিজাইন — ১৯৯৳</option>
+          <option value="রিল/পোস্ট" data-price="149">রিল/পোস্ট — ১৪৯৳</option>
           <option value="AI অ্যাড ভিডিও" data-price="249">AI অ্যাড ভিডিও — ২৪৯৳</option>
           <option value="Blogger সেটআপ" data-price="299">Blogger সেটআপ — ২৯৯৳</option>
           <option value="মাসিক সোশ্যাল প্যাকেজ" data-price="1499">মাসিক সোশ্যাল প্যাকেজ — ১,৪৯৯৳/মাস</option>
@@ -187,7 +188,7 @@ $('payMethod').addEventListener('change',paySync);
 calc();paySync();
 // Preselect service from homepage link like order.html?s=logo
 (function(){var s=new URLSearchParams(location.search).get('s');if(!s)return;
-  var map={hashtag:0,caption:1,logo:2,photo:3,thumbnail:4,cv:5,menu:6,invite:7,bizcard:8,presentation:9,admission:10,reel:11,video:12,blogger:13,monthly:14,starter:15,growth:16,business:17};
+  var map={hashtag:0,caption:1,logo:2,photo:3,thumbnail:4,cv:5,menu:6,invite:7,bizcard:8,presentation:9,admission:10,calendar:11,reel:12,video:13,blogger:14,monthly:15,starter:16,growth:17,business:18};
   if(s in map){$('service').selectedIndex=map[s]+1;calc();}
 })();
 // Order funnel (PostHog): no name/contact/TrxID ever sent, only service + amounts.
