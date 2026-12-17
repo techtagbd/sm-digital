@@ -52,4 +52,12 @@ document.addEventListener('click',function(e){
  try{var ctx=window._ac||(window._ac=new (window.AudioContext||window.webkitAudioContext)());var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(900,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(300,ctx.currentTime+.18);g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.35);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.36);}catch(err){}
  var el=e.target.closest('a,button,.card');if(el){var name=(el.innerText||'').trim().split('\n')[0].slice(0,60);if(name){try{var u=new SpeechSynthesisUtterance(name);u.lang='bn-BD';u.rate=.95;u.volume=.7;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(err){}}}
 });
+</script><div id="gojol" style="position:fixed;right:16px;bottom:16px;z-index:99;background:#fff;border-radius:99px;box-shadow:0 8px 28px rgba(0,0,0,.15);padding:8px 14px;display:flex;gap:8px;align-items:center">
+<button id="gojolBtn" style="background:#fa2d48;color:#fff;border:0;border-radius:99px;padding:10px 18px;font-weight:600">🎵 গজল শুনুন</button>
+<button id="gojolNext" style="background:#e9e9eb;border:0;border-radius:99px;padding:10px 14px">পরেরটা</button></div>
+<audio id="gojolAudio" loop preload="none"></audio>
+<script>
+var tracks=['/gojol-khodar-preme.mp3','/gojol-modhur-shorab.mp3'],ti=0,a=document.getElementById('gojolAudio'),b=document.getElementById('gojolBtn');
+b.onclick=function(){if(a.paused){a.src=tracks[ti];a.play();b.textContent='⏸️ থামান'}else{a.pause();b.textContent='🎵 গজল শুনুন'}};
+document.getElementById('gojolNext').onclick=function(){ti=(ti+1)%tracks.length;a.src=tracks[ti];a.play();b.textContent='⏸️ থামান'};
 </script></body></html>
