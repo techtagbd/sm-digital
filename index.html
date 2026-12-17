@@ -57,7 +57,7 @@ document.addEventListener('click',function(e){
 <button id="gojolNext" style="background:#e9e9eb;border:0;border-radius:99px;padding:10px 14px">পরেরটা</button></div>
 <audio id="gojolAudio" loop preload="none"></audio>
 <script>
-var tracks=['/gojol-khodar-preme.mp3','/gojol-modhur-shorab.mp3'],ti=0,a=document.getElementById('gojolAudio'),b=document.getElementById('gojolBtn');
+var tracks=['/gojol-khodar-preme.mp3','/gojol-modhur-shorab.mp3','/gojol-he-namazi.mp3','/gojol-ami-jodi.mp3'],ti=0,a=document.getElementById('gojolAudio'),b=document.getElementById('gojolBtn');
 b.onclick=function(){if(a.paused){a.src=tracks[ti];a.play();b.textContent='⏸️ থামান'}else{a.pause();b.textContent='🎵 গজল শুনুন'}};
 document.getElementById('gojolNext').onclick=function(){ti=(ti+1)%tracks.length;a.src=tracks[ti];a.play();b.textContent='⏸️ থামান'};
 </script><style>
