@@ -391,5 +391,14 @@ footer{background:#101820!important;color:#cbbd97!important}
 </script>
 <script>window.OWNER_POPUP={key:'smdigital-owner-popup-date',brand:'SM DIGITAL',tagline:'আপনার ডিজিটাল সেবার বিশ্বস্ত ঠিকানা।',button:'সেবা দেখুন →',accent:'#0a8a4a'};</script>
 <script src="owner-popup.js"></script>
-</body>
+<script id="flower-click">
+document.addEventListener('click',function(e){
+ for(var i=0;i<10;i++){
+  var f=document.createElement('div');f.textContent=['🌸','🌺','🌼','✿'][i%4];
+  f.style.cssText='position:fixed;left:'+e.clientX+'px;top:'+e.clientY+'px;font-size:'+(14+Math.random()*14)+'px;pointer-events:none;z-index:99999;transition:all 1.4s ease-out';
+  document.body.appendChild(f);
+  (function(el){requestAnimationFrame(function(){el.style.transform='translate('+((Math.random()-0.5)*220)+'px,'+(120+Math.random()*160)+'px) rotate('+(Math.random()*360)+'deg)';el.style.opacity='0'});setTimeout(function(){el.remove()},1500)})(f);
+ }
+});
+</script></body>
 </html>
