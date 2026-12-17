@@ -3,8 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#04150c">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>হাতের ইশারায় আঁকা | SM Digital</title>
 <meta name="description" content="ক্যামেরার সামনে হাত নাড়িয়ে, আঙুলে চিমটি দিয়ে আকাশে ছবি আঁকুন — সম্পূর্ণ বাংলায়, ফ্রি।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -120,7 +118,17 @@ posthog.init('phc_mnUpaf8GsHPs78gHFdboUtDZRi3i4sCodjaKRkP4kucr',{api_host:'https
 </script>
 <script src="https://js.sentry-cdn.com/3cab89d6caab91769360c9672ff78360.min.js" crossorigin="anonymous"></script>
 <script>window.Sentry&&Sentry.onLoad(function(){Sentry.init({dsn:'https://3cab89d6caab91769360c9672ff78360@o4512601433767936.ingest.us.sentry.io/4512601435602944'});});</script>
-</head>
+<style id="royal-theme">
+:root{--royal-gold:#bfa05a;--royal-cream:#f7f3ea;--royal-navy:#101820}
+body{background:linear-gradient(180deg,#0d0d0f 0,#101820 340px,#f7f3ea 341px)!important;color:#2b2418!important;font-family:Georgia,'Noto Serif Bengali',serif!important}
+header,nav,.nav,.topbar{background:rgba(13,13,15,.96)!important;color:#e8dcc0!important;border-bottom:1px solid #8a7340!important}
+header a,nav a{color:#e8dcc0!important}
+h1,h2{letter-spacing:.5px}
+.card,.service,.item,.box,.package{background:#fffdf7!important;border:1px solid #d9c9a3!important;border-radius:14px!important;box-shadow:0 8px 28px rgba(90,70,20,.08)!important;color:#2b2418!important}
+button,.btn,a.btn,.cta{background:linear-gradient(90deg,#8a7340,#bfa05a)!important;color:#14100a!important;border:1px solid #8a7340!important;border-radius:99px!important;font-weight:700!important}
+a{color:#8a6d2f}
+footer{background:#101820!important;color:#cbbd97!important}
+</style></head>
 <body>
 <div class="aurora"><span></span><span></span><span></span></div>
 <div class="wrap">
@@ -131,8 +139,8 @@ posthog.init('phc_mnUpaf8GsHPs78gHFdboUtDZRi3i4sCodjaKRkP4kucr',{api_host:'https
       <p class="sub">ক্যামেরার সামনে চিমটি দিলেই আকাশে ছবি আঁকা হবে!</p>
     </div>
     <div class="head-btns">
-      <button class="icon-btn" id="mirrorBtn" title="মিরর অন/অফ" aria-label="মিরর অন/অফ">🪞</button>
-      <button class="icon-btn" id="themeBtn" title="ডার্ক/লাইট থিম" aria-label="ডার্ক/লাইট থিম">🌙</button>
+      <button class="icon-btn" id="mirrorBtn" title="মিরর অন/অফ">🪞</button>
+      <button class="icon-btn" id="themeBtn" title="ডার্ক/লাইট থিম">🌙</button>
     </div>
   </header>
 
@@ -158,11 +166,11 @@ posthog.init('phc_mnUpaf8GsHPs78gHFdboUtDZRi3i4sCodjaKRkP4kucr',{api_host:'https
     <div class="row">
       <span class="lbl">🎨 রঙ</span>
       <span id="swatches" class="row" style="gap:7px"></span>
-      <input type="color" id="customColor" value="#22d3ee" aria-label="ব্রাশের রঙ" title="নিজের রঙ বেছে নাও">
+      <input type="color" id="customColor" value="#22d3ee" title="নিজের রঙ বেছে নাও">
     </div>
     <div class="row">
       <span class="lbl">🖌️ ব্রাশ</span>
-      <input type="range" id="brushSize" aria-label="ব্রাশের সাইজ" min="2" max="40" value="8">
+      <input type="range" id="brushSize" min="2" max="40" value="8">
       <div class="brush-preview"><div id="brushDot"></div></div>
       <button class="btn" id="eraserBtn">🧽 ইরেজার</button>
     </div>
@@ -181,7 +189,7 @@ posthog.init('phc_mnUpaf8GsHPs78gHFdboUtDZRi3i4sCodjaKRkP4kucr',{api_host:'https
     </div>
     <div class="row">
       <span class="lbl">💾 সেভ</span>
-      <select id="saveBg" aria-label="সেভ করার পটভূমি">
+      <select id="saveBg">
         <option value="auto">যেমন দেখছি তেমনই</option>
         <option value="camera">ক্যামেরার ছবিসহ</option>
         <option value="white">সাদা পটভূমিতে</option>

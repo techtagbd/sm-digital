@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>অর্ডার ট্র্যাক করুন — SM DIGITAL</title>
 <meta name="description" content="SM DIGITAL অর্ডার নম্বর দিয়ে আপনার অর্ডারের অবস্থা দেখুন: পেমেন্ট যাচাই, কাজ চলছে, ডেলিভারি।">
-  <meta property="og:image" content="https://smdigital.dpdns.org/og.png">
 <link rel="canonical" href="https://smdigital.dpdns.org/track.html">
 <meta name="theme-color" content="#04150c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -46,7 +45,17 @@ input:focus{outline:2px solid var(--gold);outline-offset:1px}
 footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px}
 footer a{color:var(--green2)}
 </style>
-</head>
+<style id="royal-theme">
+:root{--royal-gold:#bfa05a;--royal-cream:#f7f3ea;--royal-navy:#101820}
+body{background:linear-gradient(180deg,#0d0d0f 0,#101820 340px,#f7f3ea 341px)!important;color:#2b2418!important;font-family:Georgia,'Noto Serif Bengali',serif!important}
+header,nav,.nav,.topbar{background:rgba(13,13,15,.96)!important;color:#e8dcc0!important;border-bottom:1px solid #8a7340!important}
+header a,nav a{color:#e8dcc0!important}
+h1,h2{letter-spacing:.5px}
+.card,.service,.item,.box,.package{background:#fffdf7!important;border:1px solid #d9c9a3!important;border-radius:14px!important;box-shadow:0 8px 28px rgba(90,70,20,.08)!important;color:#2b2418!important}
+button,.btn,a.btn,.cta{background:linear-gradient(90deg,#8a7340,#bfa05a)!important;color:#14100a!important;border:1px solid #8a7340!important;border-radius:99px!important;font-weight:700!important}
+a{color:#8a6d2f}
+footer{background:#101820!important;color:#cbbd97!important}
+</style></head>
 <body>
 <div class="orb g"></div><div class="orb r"></div>
 <div class="wrap">
@@ -57,12 +66,12 @@ footer a{color:var(--green2)}
 
 <div class="card">
   <label for="orderNo">আপনার অর্ডার নম্বর</label>
-  <input id="orderNo" placeholder="SMD-XXXXXXXX" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="search">
+  <input id="orderNo" placeholder="SMD-XXXXXXXX" autocomplete="off" autocapitalize="characters">
   <div class="hint">অর্ডার করার সময় পাওয়া SMD- দিয়ে শুরু নম্বরটি লিখুন।</div>
   <button class="btn btn-main" id="trackBtn" type="button">🔍 অবস্থা দেখুন</button>
-  <div class="err" id="err" role="alert" aria-live="assertive"></div>
+  <div class="err" id="err"></div>
 
-  <div id="result" aria-live="polite">
+  <div id="result">
     <div class="steps" aria-label="অর্ডারের ধাপ">
       <div class="step" id="st1"><div class="dot">১</div>পেমেন্ট যাচাই</div>
       <div class="step" id="st2"><div class="dot">২</div>কাজ চলছে</div>
