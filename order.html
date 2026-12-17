@@ -188,7 +188,7 @@ $('payMethod').addEventListener('change',paySync);
 calc();paySync();
 // Preselect service from homepage link like order.html?s=logo
 (function(){var s=new URLSearchParams(location.search).get('s');if(!s)return;
-  var map={hashtag:0,caption:1,logo:2,photo:3,thumbnail:4,cv:5,menu:6,invite:7,bizcard:8,presentation:9,admission:10,calendar:11,signboard:12,label:13,invoice:14,certificate:15,mahfil:16,adcreative:17,greeting:18,reel:19,video:20,blogger:21,idcard:22,bookcover:23,sticker:24,routine:25,tshirt:26,coverbanner:27,flyer:28,monthly:29,starter:30,growth:31,business:32};
+  var map={hashtag:0,caption:1,logo:2,photo:3,thumbnail:4,cv:5,menu:6,invite:7,bizcard:8,presentation:9,admission:10,calendar:11,signboard:12,label:13,invoice:14,certificate:15,mahfil:16,adcreative:17,greeting:18,reel:19,video:20,blogger:21,idcard:22,bookcover:23,sticker:24,routine:25,tshirt:26,coverbanner:27,flyer:28,letterhead:29,monthly:30,starter:31,growth:32,business:33};
   if(s in map){$('service').selectedIndex=map[s]+1;calc();}
 })();
 // Order funnel (PostHog): no name/contact/TrxID ever sent, only service + amounts.
