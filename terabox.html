@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeraBox লিংক ডাউনলোডার — লগইন ছাড়া ফ্রি টুল | SM DIGITAL</title>
+<meta name="description" content="লগইন ছাড়াই পাবলিক TeraBox লিংক দিয়ে ভিডিও ও ফাইল ডাউনলোড করুন। ফ্রি টুল, কোনো অ্যাপ লাগবে না — SM DIGITAL।">
+<meta property="og:title" content="TeraBox লিংক ডাউনলোডার — SM DIGITAL">
+<meta property="og:description" content="পাবলিক TeraBox লিংক বসান, লগইন ছাড়াই ভিডিও/ফাইল নামান।">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://smdigital.dpdns.org/og.png">
+<meta property="og:url" content="https://smdigital.dpdns.org/terabox.html">
+<link rel="canonical" href="https://smdigital.dpdns.org/terabox.html">
+<meta name="theme-color" content="#04150c">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+:root{--bg:#04150c;--card:#0a2e20;--card2:#0d3828;--text:#f2fff7;--muted:#a9d8bf;--line:rgba(120,255,190,.16);--green:#00c853;--green2:#00e676;--red:#f42a41;--gold:#ffd54f;--shadow:0 10px 30px rgba(0,0,0,.45);--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.55;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 40px}
+header{border-bottom:1px solid var(--line);margin-bottom:22px}
+.nav{display:flex;align-items:center;gap:10px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px}
+.logo-badge{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 42% 42%,var(--red) 0 34%,var(--green) 36% 100%);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:900;flex:none}
+.logo small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:1.6px}
+.back{margin-left:auto;color:var(--muted);font-weight:700;font-size:13.5px;padding:7px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+.hero{text-align:center;margin:8px 0 18px}
+.hero .ic{font-size:52px;line-height:1}
+.hero h1{font-size:clamp(24px,6vw,34px);font-weight:900;margin:8px 0 6px}
+.hero p{color:var(--muted);max-width:520px;margin:0 auto}
+.panel{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;box-shadow:var(--shadow)}
+label{font-weight:800;display:block;margin-bottom:8px}
+.row{display:flex;gap:9px}
+input{flex:1;min-width:0;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;color:var(--text);font:inherit;padding:13px 14px;outline:0}
+input:focus{border-color:rgba(0,230,118,.6);box-shadow:0 0 0 3px rgba(0,230,118,.16)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:13px 20px;border-radius:99px;font-weight:800;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+.btn-green{background:linear-gradient(135deg,var(--green2),var(--green));color:#03240f;box-shadow:0 8px 22px rgba(0,200,83,.35)}
+.btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.btn[disabled]{opacity:.55;cursor:wait}
+.hint{color:var(--muted);font-size:12.5px;margin-top:9px;word-break:break-all}
+#result{margin-top:16px}
+.msg{border-radius:var(--radius);padding:15px 16px;border:1px solid var(--line);background:var(--card)}
+.msg.err{border-color:rgba(255,213,79,.5)}
+.msg b{color:var(--gold)}
+.file{display:flex;gap:13px;align-items:center;background:linear-gradient(150deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-top:11px;box-shadow:var(--shadow)}
+.file img{width:76px;height:56px;object-fit:cover;border-radius:10px;flex:none;background:#000}
+.file .fic{font-size:38px;flex:none;width:56px;text-align:center}
+.file h3{font-size:15px;word-break:break-word}
+.file p{color:var(--muted);font-size:12.5px}
+.file .btn{margin-left:auto;flex:none;padding:11px 16px}
+@media(max-width:560px){.row{flex-direction:column}.file{flex-wrap:wrap}.file .btn{margin-left:0;width:100%}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px 12px;text-align:center}
+.step .n{width:36px;height:36px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--green),#006a4e)}
+.step p{font-size:12.5px;color:var(--muted)}
+.note{border:1px dashed rgba(255,213,79,.55);border-radius:var(--radius);padding:13px 15px;margin-top:16px;font-size:13px;color:var(--muted)}
+.note b{color:var(--gold)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px}
+.spin{display:inline-block;width:16px;height:16px;border:2.5px solid rgba(0,36,15,.3);border-top-color:#03240f;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="nav">
+  <a class="logo" href="/"><span class="logo-badge">SM</span><span>SM DIGITAL<small>DIGITAL SERVICE SHOP</small></span></a>
+  <a class="back" href="tools.html">← ফ্রি টুলস</a>
+</div></header>
+
+<div class="hero">
+  <div class="ic">⬇️</div>
+  <h1>TeraBox লিংক ডাউনলোডার</h1>
+  <p>লগইন ছাড়াই পাবলিক TeraBox লিংক দিয়ে ভিডিও ও ফাইল নামান। কোনো অ্যাপ বা অ্যাকাউন্ট লাগবে না।</p>
+</div>
+
+<div class="panel">
+  <label for="link">TeraBox লিংক বসান</label>
+  <div class="row">
+    <input id="link" type="url" inputmode="url" autocomplete="off" placeholder="https://1024terabox.com/s/1AbCdEf...">
+    <button class="btn btn-green" id="go" type="button">ডাউনলোড খুঁজুন</button>
+  </div>
+  <p class="hint">terabox.com, 1024terabox.com, terabox.app-সহ সব TeraBox শেয়ার লিংক চলবে। আপনার পাসওয়ার্ড বা লগইন আমরা কখনো চাই না।</p>
+  <div id="result" aria-live="polite"></div>
+</div>
+
+<div class="steps">
+  <div class="step"><div class="n">১</div><p>TeraBox শেয়ার লিংকটি কপি করুন</p></div>
+  <div class="step"><div class="n">২</div><p>উপরের বাক্সে লিংক বসিয়ে বাটনে চাপ দিন</p></div>
+  <div class="step"><div class="n">৩</div><p>ফাইলের পাশে ডাউনলোড বাটনে চাপ দিয়ে নামান</p></div>
+</div>
+
+<div class="note"><b>সতর্কতা:</b> শুধু নিজের ফাইল অথবা যেসব ফাইল ডাউনলোডের অনুমতি আপনার আছে, সেগুলোর জন্যই এই টুল ব্যবহার করুন। প্রাইভেট বা পাসওয়ার্ড-দেওয়া লিংক এই টুলে খুলবে না — সেগুলো অফিসিয়াল TeraBox পেজে কোড দিয়ে খুলতে হবে। এই টুল TeraBox-এর অফিসিয়াল সেবা নয়।</div>
+
+<footer>SM DIGITAL — সবার উপকারের জন্য ফ্রি টুল 💚</footer>
+</div>
+
+<script>
+const input=document.getElementById('link'),go=document.getElementById('go'),result=document.getElementById('result');
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmtSize(n){if(!n)return '';const u=['B','KB','MB','GB','TB'];let i=0;while(n>=1024&&i<u.length-1){n/=1024;i++}return n.toFixed(i?1:0)+' '+u[i]}
+function icon(name,isDir){if(isDir)return '📁';const e=(name.split('.').pop()||'').toLowerCase();
+  if(['mp4','mkv','mov','avi','webm','m4v','3gp'].includes(e))return '🎬';
+  if(['jpg','jpeg','png','gif','webp'].includes(e))return '🖼️';
+  if(['mp3','wav','m4a','ogg'].includes(e))return '🎵';
+  if(['pdf'].includes(e))return '📕';
+  if(['zip','rar','7z'].includes(e))return '🗜️';
+  if(['apk'].includes(e))return '📱';
+  return '📄'}
+async function run(){
+  const url=input.value.trim();
+  if(!url){result.innerHTML='<div class="msg err">আগে TeraBox লিংক বসান।</div>';return}
+  go.disabled=true;go.innerHTML='<span class="spin"></span> খুঁজছি...';
+  result.innerHTML='';
+  try{
+    const res=await fetch('/api/terabox',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url})});
+    const data=await res.json();
+    if(data.ok&&Array.isArray(data.files)&&data.files.length){
+      result.innerHTML=data.files.map(f=>{
+        const media=f.thumb?'<img src="'+esc(f.thumb)+'" alt="" loading="lazy">':'<div class="fic">'+icon(f.name,f.isDir)+'</div>';
+        const btn=f.download
+          ?'<a class="btn btn-green" href="'+esc(f.download)+'" rel="noopener">⬇️ ডাউনলোড</a>'
+          :'<a class="btn btn-ghost" href="'+esc(data.officialUrl)+'" target="_blank" rel="noopener">TeraBox-এ খুলুন</a>';
+        return '<div class="file">'+media+'<div><h3>'+esc(f.name)+'</h3><p>'+(f.isDir?'ফোল্ডার':esc(fmtSize(f.size)))+'</p></div>'+btn+'</div>';
+      }).join('');
+    }else{
+      const name=data.shareName?'<div class="file" style="margin:0 0 12px">'+(data.thumb?'<img src="'+esc(data.thumb)+'" alt="" loading="lazy">':'<div class="fic">'+icon(data.shareName,false)+'</div>')+'<div><h3>'+esc(data.shareName)+'</h3></div></div>':'';
+      const official=data.officialUrl?'<p style="margin-top:12px"><a class="btn btn-green" href="'+esc(data.officialUrl)+'" target="_blank" rel="noopener">অফিসিয়াল TeraBox পেজে খুলুন →</a></p>':'';
+      result.innerHTML='<div class="msg err">'+name+esc(data.message||'কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।')+official+'</div>';
+    }
+  }catch(e){
+    result.innerHTML='<div class="msg err">সংযোগে সমস্যা হয়েছে। ইন্টারনেট দেখে আবার চেষ্টা করুন।</div>';
+  }finally{
+    go.disabled=false;go.textContent='ডাউনলোড খুঁজুন';
+  }
+}
+go.addEventListener('click',run);
+input.addEventListener('keydown',e=>{if(e.key==='Enter')run()});
+</script>
+<script>window.OWNER_POPUP={key:'smdigital-owner-popup-date',brand:'SM DIGITAL',tagline:'আপনার ডিজিটাল সেবার বিশ্বস্ত ঠিকানা।',button:'সেবা দেখুন →',accent:'#0a8a4a'};</script>
+<script src="owner-popup.js"></script>
+</body>
+</html>
