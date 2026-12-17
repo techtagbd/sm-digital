@@ -143,18 +143,20 @@ posthog.init('phc_mnUpaf8GsHPs78gHFdboUtDZRi3i4sCodjaKRkP4kucr',{api_host:'https
 <script>window.Sentry&&Sentry.onLoad(function(){Sentry.init({dsn:'https://3cab89d6caab91769360c9672ff78360@o4512601433767936.ingest.us.sentry.io/4512601435602944'});});</script>
 <style id="royal-theme">
 *{text-shadow:none!important}
-body{background:#08090a!important;color:#f7f8f8!important;font-family:system-ui,'Noto Sans Bengali',sans-serif!important}
-header,nav,.nav,.topbar{background:rgba(8,9,10,.95)!important;color:#f7f8f8!important;border-bottom:1px solid #23252a!important}
-header a,nav a{color:#f7f8f8!important}
+body{background:#f5f5f7!important;color:#1d1d1f!important;font-family:system-ui,'Noto Sans Bengali',sans-serif!important}
+header,nav,.nav,.topbar{background:rgba(245,245,247,.9)!important;color:#1d1d1f!important;border-bottom:1px solid #e5e5e7!important;backdrop-filter:blur(12px)}
+header a,nav a{color:#1d1d1f!important}
 section,main,div{background-image:none!important}
-h1,h2,h3{color:#f7f8f8!important;letter-spacing:-.5px}
-p,span,li{color:#b4b8c0}
-.card,.service,.item,.box,.package{background:#101112!important;border:1px solid #23252a!important;border-radius:14px!important;color:#f7f8f8!important;box-shadow:none!important}
-button,.btn,a.btn,.cta{background:#f7f8f8!important;color:#08090a!important;border:0!important;border-radius:10px!important;font-weight:600!important}
-a{color:#d6d9de}
-input,select,textarea{background:#101112!important;color:#f7f8f8!important;border:1px solid #23252a!important}
-footer{background:#08090a!important;color:#8a8f98!important;border-top:1px solid #23252a}
-footer *{color:#8a8f98!important}
+h1,h2,h3{color:#1d1d1f!important;letter-spacing:-.5px}
+p,span,li{color:#6e6e73}
+.card,.service,.item,.box,.package{background:#fff!important;border:0!important;border-radius:20px!important;color:#1d1d1f!important;box-shadow:0 6px 24px rgba(0,0,0,.07)!important;transition:transform .25s}
+.card:hover,.service:hover{transform:translateY(-3px)}
+button,.btn,a.btn,.cta{background:#fa2d48!important;color:#fff!important;border:0!important;border-radius:99px!important;font-weight:600!important;transition:transform .15s}
+button:active,.btn:active{transform:scale(.96)}
+a{color:#fa2d48}
+input,select,textarea{background:#e9e9eb!important;color:#1d1d1f!important;border:0!important;border-radius:99px!important}
+footer{background:#f5f5f7!important;color:#6e6e73!important;border-top:1px solid #e5e5e7}
+footer *{color:#6e6e73!important}
 </style></head>
 <body>
 <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -590,6 +592,13 @@ document.addEventListener('click',function(e){
   document.body.appendChild(f);
   (function(el){requestAnimationFrame(function(){el.style.transform='translate('+((Math.random()-0.5)*220)+'px,'+(120+Math.random()*160)+'px) rotate('+(Math.random()*360)+'deg)';el.style.opacity='0'});setTimeout(function(){el.remove()},1500)})(f);
  }
+});
+</script><script id="click-sound">
+document.addEventListener('click',function(){
+ try{var ctx=window._ac||(window._ac=new (window.AudioContext||window.webkitAudioContext)());
+ var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(900,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(300,ctx.currentTime+.18);
+ g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.35);
+ o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.36);}catch(e){}
 });
 </script></body>
 </html>
