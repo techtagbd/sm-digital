@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>আমার অ্যাকাউন্ট — SM DIGITAL</title>
-<meta name="description" content="SM DIGITAL অ্যাকাউন্ট ও ড্যাশবোর্ড: অর্ডার ট্র্যাকিং, ডেলিভারি ফাইল ও নিজের পেমেন্ট গেটওয়ে।">
-<link rel="canonical" href="https://smdigital.dpdns.org/dashboard.html">
+
+
 <meta name="theme-color" content="#04150c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://clerk.smdigital.dpdns.org" crossorigin>
@@ -61,22 +61,7 @@ input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid va
 footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px}
 footer a{color:var(--green2)}
 </style>
-<style id="royal-theme">
-*{text-shadow:none!important}
-body{background:#f5f5f7!important;color:#1d1d1f!important;font-family:system-ui,'Noto Sans Bengali',sans-serif!important}
-header,nav,.nav,.topbar{background:rgba(245,245,247,.92)!important;color:#1d1d1f!important;border-bottom:1px solid #e5e5e7!important}
-header a,nav a{color:#1d1d1f!important}
-section,main,div,article,aside{background-color:transparent!important;background-image:none!important}
-h1,h2,h3,h4{color:#1d1d1f!important}
-p,span,li,td,th,label{color:#3a3a3c!important}
-.card,.service,.item,.box,.package,.panel{background:#fff!important;border:0!important;border-radius:20px!important;color:#1d1d1f!important;box-shadow:0 6px 24px rgba(0,0,0,.07)!important}
-button,.btn,a.btn,.cta,[type=submit]{background:#fa2d48!important;color:#fff!important;border:0!important;border-radius:99px!important;font-weight:600!important}
-button *, .btn *{color:#fff!important}
-a{color:#fa2d48}
-input,select,textarea{background:#e9e9eb!important;color:#1d1d1f!important;border:0!important;border-radius:14px!important}
-footer{background:#f5f5f7!important;color:#6e6e73!important;border-top:1px solid #e5e5e7}
-footer *{color:#6e6e73!important}
-</style></head>
+<meta name="description" content="SM DIGITAL অ্যাকাউন্ট: আপনার অর্ডার ও পেমেন্টের অবস্থা দেখুন।"><link rel="canonical" href="https://smdigital.dpdns.org/dashboard.html"><meta property="og:title" content="আমার অ্যাকাউন্ট — SM DIGITAL"><meta property="og:description" content="SM DIGITAL অ্যাকাউন্ট: আপনার অর্ডার ও পেমেন্টের অবস্থা দেখুন।"><meta property="og:type" content="website"><meta property="og:url" content="https://smdigital.dpdns.org/dashboard.html"><meta property="og:image" content="https://smdigital.dpdns.org/og.png"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/assets/theme-dark.css"></head>
 <body>
 <div class="orb g"></div><div class="orb r"></div>
 <div class="wrap">
@@ -129,27 +114,8 @@ footer *{color:#6e6e73!important}
       <label for="service">সার্ভিস বাছুন (দামসহ) <span class="req">*</span></label>
       <select id="service">
         <option value="">— বাছুন —</option>
-        <optgroup label="সার্ভিস (অর্ডারযোগ্য ১০টি)">
-          <option value="হ্যাশট্যাগ/SEO" data-price="20">হ্যাশট্যাগ/SEO — ২০৳</option>
-          <option value="ক্যাপশন/বায়ো" data-price="20">ক্যাপশন/বায়ো — ২০৳</option>
-          <option value="লোগো/কভার" data-price="30">লোগো/কভার — ৩০৳</option>
-          <option value="YouTube থাম্বনেইল" data-price="30">YouTube থাম্বনেইল — ৩০৳</option>
-          <option value="CV তৈরি" data-price="50">CV তৈরি — ৫০৳</option>
-          <option value="রিল/পোস্ট" data-price="50">রিল/পোস্ট — ৫০৳</option>
-          <option value="মাহফিল পোস্টার" data-price="99">মাহফিল পোস্টার — ৯৯৳</option>
-          <option value="সাইনবোর্ড/ব্যানার" data-price="80">সাইনবোর্ড/ব্যানার — ৮০৳</option>
-          <option value="প্রেজেন্টেশন" data-price="60">প্রেজেন্টেশন — ৬০৳</option>
-          <option value="Blogger সেটআপ" data-price="100">Blogger সেটআপ — ১০০৳</option>
-        </optgroup>
-        <optgroup label="Legacy Packages">
-          <option value="পণ্যের ছবি প্রিমিয়াম এডিট" data-price="30">পণ্যের ছবি প্রিমিয়াম এডিট — ৩০৳</option>
-          <option value="AI অ্যাড ভিডিও" data-price="80">AI অ্যাড ভিডিও — ৮০৳</option>
-          <option value="মাসিক সোশ্যাল প্যাকেজ" data-price="499">মাসিক সোশ্যাল প্যাকেজ — ৪৯৯৳/মাস</option>
-          <option value="Starter প্যাকেজ" data-price="50">Starter প্যাকেজ — ৫০৳</option>
-          <option value="Growth প্যাকেজ" data-price="150">Growth প্যাকেজ — ১৫০৳</option>
-          <option value="Business প্যাকেজ" data-price="599">Business প্যাকেজ — ৫৯৯৳</option>
-        </optgroup>
-      </select>
+<!-- options built from assets/services.js (canonical) -->
+</select>
     </div>
     <div>
       <label for="qty">পরিমাণ <span class="req">*</span></label>
@@ -201,6 +167,7 @@ footer *{color:#6e6e73!important}
 </div>
 
 <script async crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsuc21kaWdpdGFsLmRwZG5zLm9yZyQ" src="https://clerk.smdigital.dpdns.org/npm/@clerk/ui@1/dist/ui.browser.js"></script><script async crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsuc21kaWdpdGFsLmRwZG5zLm9yZyQ" src="https://clerk.smdigital.dpdns.org/npm/@clerk/clerk-js@6.50.4/dist/clerk.browser.js"></script>
+<script src="/assets/services.js"></script>
 <script>
 (function(){
   var BN = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
@@ -327,6 +294,7 @@ footer *{color:#6e6e73!important}
     }
   }
 
+  if(window.smBuildServiceOptions)smBuildServiceOptions($('service'));
   $('service').addEventListener('change', calc);
   $('qty').addEventListener('change', calc);
   $('payMethod').addEventListener('change', paintPay);
@@ -348,7 +316,7 @@ footer *{color:#6e6e73!important}
       'অর্ডার নম্বর: ' + orderNo,
       'নাম: ' + (user ? user.name : ''),
       'ইমেইল: ' + (user ? user.email : ''),
-      'সার্ভিস: ' + $('service').value + ' × ' + bn(c.qty),
+      'সার্ভিস: ' + ((window.smServiceById&&smServiceById($('service').value)||{}).name||$('service').value) + ' × ' + bn(c.qty),
       'মোট: ' + bn(c.total) + '৳ · অর্ধেক অগ্রিম: ' + bn(c.half) + '৳ · বাকি: ' + bn(c.rest) + '৳',
       'পেমেন্ট: ' + p.method + ' ' + p.num + ' (Send Money)',
       'TrxID: ' + (trxid || 'পরে জানাবো')
@@ -356,7 +324,7 @@ footer *{color:#6e6e73!important}
     var text = lines.join('\n');
     $('summary').textContent = text;
     $('summaryBox').style.display = 'block';
-    var rec = { orderNo: orderNo, service: $('service').value, qty: c.qty, total: c.total, half: c.half,
+    var rec = { orderNo: orderNo, service: ((window.smServiceById&&smServiceById($('service').value)||{}).name||$('service').value), serviceId: $('service').value, qty: c.qty, total: c.total, half: c.half,
       method: p.method, trxid: trxid, date: new Date().toLocaleString('bn-BD') };
     var list = loadRecords().filter(function(r){ return r.orderNo !== orderNo; });
     list.unshift(rec);

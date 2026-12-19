@@ -1,0 +1,7 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://clerk.smdigital.dpdns.org https://*.clerk.accounts.dev https://us.i.posthog.com https://*.sentry.io https://browser.sentry-cdn.com https://cdn.jsdelivr.net; connect-src 'self' https://clerk.smdigital.dpdns.org https://*.clerk.accounts.dev https://us.i.posthog.com https://*.sentry.io https://*.supabase.co; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-src https://clerk.smdigital.dpdns.org https://*.clerk.accounts.dev; worker-src 'self' blob:; media-src 'self'

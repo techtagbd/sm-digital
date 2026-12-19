@@ -1,49 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title></title>
-<style id="royal-theme">
-*{text-shadow:none!important}
-body{background:#f5f5f7!important;color:#1d1d1f!important;font-family:system-ui,'Noto Sans Bengali',sans-serif!important}
-header,nav,.nav,.topbar{background:rgba(245,245,247,.92)!important;color:#1d1d1f!important;border-bottom:1px solid #e5e5e7!important}
-header a,nav a{color:#1d1d1f!important}
-section,main,div,article,aside{background-color:transparent!important;background-image:none!important}
-h1,h2,h3,h4{color:#1d1d1f!important}
-p,span,li,td,th,label{color:#3a3a3c!important}
-.card,.service,.item,.box,.package,.panel{background:#fff!important;border:0!important;border-radius:20px!important;color:#1d1d1f!important;box-shadow:0 6px 24px rgba(0,0,0,.07)!important}
-button,.btn,a.btn,.cta,[type=submit]{background:#fa2d48!important;color:#fff!important;border:0!important;border-radius:99px!important;font-weight:600!important}
-button *, .btn *{color:#fff!important}
-a{color:#fa2d48}
-input,select,textarea{background:#e9e9eb!important;color:#1d1d1f!important;border:0!important;border-radius:14px!important}
-footer{background:#f5f5f7!important;color:#6e6e73!important;border-top:1px solid #e5e5e7}
-footer *{color:#6e6e73!important}
-</style></head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>প্রিমিয়াম — SM DIGITAL</title>
+
+
+
+
+
+
+
+<link rel="stylesheet" href="assets/theme-dark.css">
+<meta name="description" content="SM DIGITAL Premium: ফ্রি ও প্রিমিয়াম সুবিধার তুলনা, FAQ ও সাপোর্ট।"><link rel="canonical" href="https://smdigital.dpdns.org/premium.html"><meta property="og:title" content="প্রিমিয়াম — SM DIGITAL"><meta property="og:description" content="SM DIGITAL Premium: ফ্রি ও প্রিমিয়াম সুবিধার তুলনা, FAQ ও সাপোর্ট।"><meta property="og:type" content="website"><meta property="og:url" content="https://smdigital.dpdns.org/premium.html"><meta property="og:image" content="https://smdigital.dpdns.org/og.png"><meta name="twitter:card" content="summary_large_image"><style>.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.table-wrap table{min-width:420px;width:100%}@media(max-width:560px){.table-wrap table{min-width:360px}}</style></head>
 <body>
-<script id="flower-click">
-document.addEventListener('click',function(e){
- for(var i=0;i<10;i++){
-  var f=document.createElement('div');f.textContent=['🌸','🌺','🌼','✿'][i%4];
-  f.style.cssText='position:fixed;left:'+e.clientX+'px;top:'+e.clientY+'px;font-size:'+(14+Math.random()*14)+'px;pointer-events:none;z-index:99999;transition:all 1.4s ease-out';
-  document.body.appendChild(f);
-  (function(el){requestAnimationFrame(function(){el.style.transform='translate('+((Math.random()-0.5)*220)+'px,'+(120+Math.random()*160)+'px) rotate('+(Math.random()*360)+'deg)';el.style.opacity='0'});setTimeout(function(){el.remove()},1500)})(f);
- }
-});
-</script><script id="click-sound">
-document.addEventListener('click',function(){
- try{var ctx=window._ac||(window._ac=new (window.AudioContext||window.webkitAudioContext)());
- var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(900,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(300,ctx.currentTime+.18);
- g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.35);
- o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.36);}catch(e){}
-});
-</script><script id="option-voice">
-document.addEventListener('click',function(e){
- var el=e.target.closest('a,button,.card,.service,[onclick]');
- if(!el)return;
- var name=(el.innerText||el.textContent||'').trim().split('\n')[0].slice(0,60);
- if(!name)return;
- try{var u=new SpeechSynthesisUtterance(name);u.lang='bn-BD';u.rate=.95;u.volume=.7;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(err){}
-});
-</script></body>
+<div class="wrap">
+<header style="padding:14px 0"><strong>SM DIGITAL</strong> · <a href="/">হোম</a> · <a href="/order.html">অর্ডার</a> · <a href="/tools.html">ফ্রি টুলস</a></header>
+<h1>SM DIGITAL Premium</h1>
+<p class="muted">যারা নিয়মিত ডিজাইন সার্ভিস নেন, তাদের জন্য সাজানো প্যাকেজ। এখনই কোনো পেইড ফিচার চালু হয়নি — যা তৈরি, শুধু তাই নিচে বাস্তব হিসেবে দেখানো হয়েছে।</p>
+
+<h2>ফ্রি বনাম Premium</h2>
+<div class="table-wrap"><table>
+<tr><th>সুবিধা</th><th>ফ্রি</th><th>Premium</th></tr>
+<tr><td>মাহফিল ফটোকার্ড মেকার</td><td>✅</td><td>✅</td></tr>
+<tr><td>ফ্রি টুলস পেজ</td><td>✅</td><td>✅</td></tr>
+<tr><td>সার্ভিস অর্ডার (অর্ধেক অগ্রিম)</td><td>✅</td><td>✅</td></tr>
+<tr><td>অগ্রাধিকার ডেলিভারি</td><td>—</td><td>Coming Soon</td></tr>
+<tr><td>মাসিক প্যাকেজ ছাড়</td><td>—</td><td>Coming Soon</td></tr>
+<tr><td>ডেডিকেটেড সাপোর্ট</td><td>—</td><td>Coming Soon</td></tr>
+</table></div>
+
+<h2>সুবিধা</h2>
+<div class="grid">
+<div class="card" style="padding:18px"><h3>এক জায়গায় সব</h3><p>লোগো, পোস্টার, CV, রিল — ১২টি সার্ভিস এক প্ল্যাটফর্মে।</p></div>
+<div class="card" style="padding:18px"><h3>অর্ধেক অগ্রিম</h3><p>কাজ শুরুতে অর্ধেক, বাকি ডেলিভারির পর।</p></div>
+<div class="card" style="padding:18px"><h3>বাংলায় সাপোর্ট</h3><p>সহজ বাংলায় কথা বলে অর্ডার করা যায়।</p></div>
+</div>
+
+<h2>দাম</h2>
+<p>Premium প্যাকেজের দাম <strong>শীঘ্রই জানানো হবে</strong>। এখন প্রতিটি সার্ভিস আলাদাভাবে হোমপেজের দামেই অর্ডার করা যাচ্ছে (২০৳ থেকে শুরু)।</p>
+<p><a class="btn" href="/order.html">সার্ভিস অর্ডার করুন</a></p>
+
+<h2>সাধারণ প্রশ্ন</h2>
+<p><strong>Premium কি এখন কেনা যাবে?</strong><br><span class="muted">না, এখনো চালু হয়নি। চালু হলে এই পেজেই দাম ও শর্ত জানানো হবে।</span></p>
+<p><strong>পেমেন্ট কীভাবে?</strong><br><span class="muted">bKash/Nagad-এ অর্ধেক অগ্রিম, বাকি ডেলিভারির পর। পেমেন্ট মালিক যাচাই করলে তবেই confirmed।</span></p>
+<p><strong>যোগাযোগ?</strong><br><span class="muted">অর্ডার ফর্মের মাধ্যমে যোগাযোগ করুন: <a href="/order.html">অর্ডার পেজ</a>।</span></p>
+
+<footer style="margin-top:36px">SM DIGITAL · <a href="/privacy.html">গোপনীয়তা নীতি</a></footer>
+</div>
+</body>
 </html>
