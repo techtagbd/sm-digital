@@ -1,0 +1,32 @@
+:root{--primary:#7657FF;--accent:#00D6C9;--bg:#090D18;--bg2:#111827;--card:#151D2E;--text:#FFFFFF;--muted:#AAB4C8;--radius:16px}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:system-ui,'Noto Sans Bengali',sans-serif;margin:0;line-height:1.65}
+a{color:var(--accent)}
+header,nav,.topbar{background:rgba(17,24,39,.94);border-bottom:1px solid #232d45}
+.card,.service,.item,.box,.package,.panel,.stat,.step{background:var(--card);color:var(--text);border:1px solid #232d45;border-radius:var(--radius);box-shadow:none}
+.card p,.stat small,footer,.muted{color:var(--muted)}
+.price{color:var(--accent);font-weight:800}
+button,.btn,a.btn,.cta,[type=submit]{background:linear-gradient(90deg,var(--primary),#5b3df0);color:#fff;border:0;border-radius:99px;font-weight:700;padding:11px 22px;cursor:pointer;text-decoration:none;display:inline-block}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input,select,textarea{background:var(--bg2);color:var(--text);border:1px solid #2b3752;border-radius:12px;padding:11px 13px;width:100%}
+h1,h2,h3,h4{color:var(--text);line-height:1.3}
+.wrap{max-width:1000px;margin:auto;padding:20px 16px 44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--radius);overflow:hidden}
+th,td{padding:11px 13px;border-bottom:1px solid #232d45;text-align:left}
+th{background:var(--bg2)}
+@media(max-width:560px){h1{font-size:30px}.grid{grid-template-columns:1fr 1fr}th,td{padding:9px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Phase 1 preview overrides: coherent dark across legacy inline styles */
+body{background:#090D18!important;color:#FFFFFF!important}
+section,main,article,aside{background-color:transparent!important;background-image:none!important}
+h1,h2,h3,h4,strong,b{color:#FFFFFF!important}
+p,span,li,td,th,label,small{color:#AAB4C8!important}
+.card,.service,.item,.box,.package,.panel,.stat,.step{background:#151D2E!important;color:#FFFFFF!important;border:1px solid #232d45!important;box-shadow:none!important}
+header,nav,.nav,.topbar{background:rgba(17,24,39,.94)!important;color:#FFFFFF!important;border-bottom:1px solid #232d45!important}
+header a,nav a{color:#FFFFFF!important}
+button,.btn,a.btn,.cta,[type=submit]{background:linear-gradient(90deg,#7657FF,#5b3df0)!important;color:#fff!important}
+button *,a.btn *{color:#fff!important}
+a{color:#00D6C9}
+input,select,textarea{background:#111827!important;color:#FFFFFF!important;border:1px solid #2b3752!important}
+.price{color:#00D6C9!important}
