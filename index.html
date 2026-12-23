@@ -40,6 +40,41 @@ footer{text-align:center;color:#6e6e73;padding:26px;border-top:1px solid #e5e5e7
 <a class="card" data-sid="photocard" href="/mahfil.html"><div class="ic">🖼️</div><h3>মাহফিল ফটোকার্ড</h3><p>ফ্রি টুল, নিজে বানান</p><div class="price">ফ্রি</div></a>
 <a class="card" data-sid="free-tools" href="/tools.html"><div class="ic">🛠️</div><h3>ফ্রি টুলস</h3><p>সবার জন্য উন্মুক্ত</p><div class="price">ফ্রি</div></a>
 </div>
+<!-- SM DIGITAL MARKETPLACE bot products (API) -->
+<section id="bot-marketplace" style="max-width:1100px;margin:48px auto;padding:0 16px;font-family:inherit">
+  <div style="background:#090d18;border:1px solid rgba(118,87,255,.35);border-radius:20px;padding:24px 18px;color:#fff">
+    <div style="font-size:13px;color:#00d6c9;letter-spacing:1px">🔔 TELEGRAM BOT থেকে সরাসরি</div>
+    <h2 style="margin:6px 0 4px;font-size:26px">SM DIGITAL MARKETPLACE</h2>
+    <p style="margin:0 0 16px;color:#c8d2e6">দাম bot থেকে অটোমেটিক আসে — bot-এ বদলালে এখানেও বদলাবে। bKash / Nagad-এ Wallet ভরে সরাসরি কিনুন।</p>
+    <div id="bot-products" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
+      <p style="color:#8fa0bd">Product লোড হচ্ছে…</p>
+    </div>
+    <p style="font-size:12px;color:#8fa0bd;margin:14px 0 0">✨ SM DIGITAL — Technology with Trust.</p>
+  </div>
+</section>
+<script>
+(function () {
+  var box = document.getElementById('bot-products');
+  var icons = { 'Logo': '🎨', 'Thumbnail': '🖼️', 'Certificate': '🏆', 'CV': '📄', 'Mahfil': '🕌' };
+  function icon(name) { for (var k in icons) if (name.indexOf(k) > -1) return icons[k]; return '🛍️'; }
+  fetch('https://sm-digital-marketplace.qarisaidiahmed2.workers.dev/api/public/products')
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (!d.ok || !d.products.length) throw new Error('empty');
+      box.innerHTML = d.products.map(function (p) {
+        return '<div style="background:#141a2e;border:1px solid rgba(118,87,255,.35);border-radius:14px;padding:14px">' +
+          '<div style="font-size:24px">' + icon(p.name) + '</div>' +
+          '<div style="font-weight:700;margin:6px 0 2px">' + p.name + '</div>' +
+          '<div style="color:#d4af37;font-weight:800">৳' + p.price_bdt + '</div>' +
+          '<a href="' + p.buy_url + '" target="_blank" rel="noopener" style="display:block;text-align:center;background:#1db954;color:#fff;text-decoration:none;border-radius:9px;padding:8px;margin-top:10px;font-size:14px">🛒 Bot-এ কিনুন</a></div>';
+      }).join('');
+    })
+    .catch(function () {
+      box.innerHTML = '<p style="color:#c8d2e6">সব সার্ভিস bot-এ দেখুন: <a href="https://t.me/SMDigitalMarketBot" style="color:#00d6c9">https://t.me/SMDigitalMarketBot</a></p>';
+    });
+})();
+</script>
+<!-- /SM DIGITAL MARKETPLACE bot products -->
 <h2>কীভাবে অর্ডার করবেন</h2>
 <div class="steps"><div class="step">১. সার্ভিস বেছে অর্ডার ফর্ম পূরণ করুন।</div><div class="step">২. অর্ধেক টাকা বিকাশ/নগদে Send Money করে TrxID দিন।</div><div class="step">৩. কাজ শেষে ডেলিভারি, বাকি অর্ধেক তারপর।</div></div>
 <div class="pay">বিকাশ: <b>01567471920</b> · নগদ: <b>01330166146</b><br><a class="btn" href="/order.html">এখনই অর্ডার করুন</a></div>
